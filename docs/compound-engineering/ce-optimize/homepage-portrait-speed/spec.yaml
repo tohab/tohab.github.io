@@ -1,0 +1,59 @@
+name: homepage-portrait-speed
+description: Reduce the homepage portrait's first-view transfer size while preserving its appearance across screen sizes and retaining the original PNG fallback.
+
+metric:
+  primary:
+    type: hard
+    name: portrait_payload_bytes
+    direction: minimize
+    target: 350000
+  degenerate_gates:
+    - name: portrait_asset_available
+      check: "== 1"
+      description: The homepage portrait must remain available in either its responsive variants or the original fallback.
+    - name: png_fallback_available
+      check: "== 1"
+      description: Preserve the original PNG for browsers that do not support WebP.
+  diagnostics:
+    - name: responsive_variant_count
+    - name: largest_variant_width
+    - name: fallback_png_bytes
+
+measurement:
+  command: python3 docs/compound-engineering/ce-optimize/homepage-portrait-speed/measure.py
+  timeout_seconds: 10
+  working_directory: .
+  stability:
+    mode: stable
+
+scope:
+  mutable:
+    - assets/img/prof_pic-480.webp
+    - assets/img/prof_pic-800.webp
+  immutable:
+    - docs/compound-engineering/ce-optimize/homepage-portrait-speed/measure.py
+    - assets/img/prof_pic.png
+    - _pages/about.md
+    - _includes/figure.liquid
+    - _layouts/about.liquid
+
+execution:
+  mode: serial
+  backend: worktree
+  max_concurrent: 1
+
+dependencies:
+  approved: []
+
+constraints:
+  - Keep the original PNG intact as the fallback for browsers without WebP support.
+  - Preserve the portrait's composition, transparency, colors, and recognizable detail.
+  - Provide enough resolution for mobile, desktop, and high-density screens through responsive 480px and 800px sources.
+  - Do not change page content, crop, placement, or add dependencies.
+
+stopping:
+  max_iterations: 1
+  max_hours: 0.25
+  plateau_iterations: 1
+  target_reached: true
+  max_total_cost_usd: 0.1
