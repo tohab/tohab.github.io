@@ -264,6 +264,10 @@ exclude:
   - assets/**/*.map
   - assets/img/raw/
   - assets/img/defunct/
+  # RCG listing assets stay in the repo but are unpublished with the room search.
+  # To republish a future search: remove this line and drop `published: false`
+  # from `_pages/rcg.md` and `_pages/rcg-apply.html`.
+  - assets/rcg/
   - purgecss.config.js
   - README.md
   - readme_preview/

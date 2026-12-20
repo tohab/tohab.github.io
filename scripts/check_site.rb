@@ -27,8 +27,11 @@ class SiteCheck
   end
 
   def run
-    %w[index.html blog/index.html blog/page/2/index.html music/index.html work/index.html rcg/index.html feed.xml sitemap.xml].each do |path|
+    %w[index.html blog/index.html blog/page/2/index.html music/index.html work/index.html feed.xml sitemap.xml].each do |path|
       errors << "Missing required output: #{path}" unless @destination.join(path).file?
+    end
+    %w[rcg rcg/index.html rcg-apply rcg-apply/index.html assets/rcg].each do |path|
+      errors << "Unpublished RCG output: #{path}" if @destination.join(path).exist?
     end
     %w[bin scripts tests docs secret_plain requirements.txt Gemfile Gemfile.lock .ruby-version].each do |path|
       errors << "Development/private file in output: #{path}" if @destination.join(path).exist?
@@ -107,7 +110,7 @@ end
 if $PROGRAM_NAME == __FILE__
   check = SiteCheck.new(ARGV.fetch(0, '_site'))
   if check.run
-    puts "Site checks passed (including pagination, internal links, JavaScript syntax, and RCG payload preservation)."
+    puts "Site checks passed (including pagination, internal links, JavaScript syntax, and unpublished RCG output)."
   else
     warn check.errors.join("\n")
     exit 1
