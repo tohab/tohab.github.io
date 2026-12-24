@@ -1,4 +1,9 @@
 ---
+# Unpublished after the January 1, 2027 room was filled. Keep this file as the
+# reusable listing template. To republish a future search: remove `published: false`
+# here and on `_pages/rcg-apply.html`, and drop the `assets/rcg/` exclude in
+# `_config.yml`. Preview locally with `bin/serve --unpublished`.
+published: false
 layout: default
 permalink: /rcg/
 title: "Red Cedar Grove: room for rent in Berkeley"

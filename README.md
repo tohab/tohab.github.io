@@ -81,7 +81,7 @@ bash bin/build
 bundle exec ruby scripts/check_site.rb
 ```
 
-Every pull request runs these checks. They verify core routes, eight-post pagination, internal link targets, inline JavaScript syntax, excluded development/private files, and that `/rcg` stays out of the sitemap. PRs never deploy; a successful main-branch run publishes through Pages. The external-link audit remains a separate manual workflow because third-party sites can block CI requests.
+Every pull request runs these checks. They verify core routes, eight-post pagination, internal link targets, inline JavaScript syntax, excluded development/private files, that unpublished RCG listing output is absent, and that `/rcg` stays out of the sitemap. PRs never deploy; a successful main-branch run publishes through Pages. The external-link audit remains a separate manual workflow because third-party sites can block CI requests.
 
 The root npm dependencies remain formatting tools. RCG's browser code, encryption, and assets are owned by its separate workstream; this build migration does not add, update, or bundle its JavaScript dependencies. See [build validation](docs/build-validation.md) for scope and known limitations.
 
@@ -247,6 +247,7 @@ Password-protected essays are encrypted before publication; keep plaintext draft
 - The home/about layout (`_layouts/about.liquid`) wraps the profile image and page content in `.about-content.clearfix` so text wraps beside the floated image and then expands full-width once it clears the image. Adjust float direction via `profile.align` in front matter and sizing in `_sass/_base.scss` (`.profile`).
 - `_projects` and `_news` behave like mini-blogs using their own layouts; drop Markdown files with the relevant metadata.
 - Unused al-folio sample pages (`cv`, `teaching`, `repositories`, `publications`, `projects`/`/art/`, `news`, `dropdown`) are kept with `published: false`. Remove that line once a page has real content. `_data/cv.yml`, `_data/repositories.yml` and `_bibliography/papers.bib` still hold the theme's sample data.
+- The Red Cedar Grove listing is unpublished after the January 1, 2027 room was filled. `_pages/rcg.md` and `_pages/rcg-apply.html` stay in the repo with `published: false`, and `assets/rcg/` is excluded in `_config.yml`. To spin up a future search: update the listing copy, remove those `published: false` flags, and remove `assets/rcg/` from `exclude`. Preview the unpublished pages locally with `bin/serve --unpublished`; restore the listing photos as well by temporarily dropping the `assets/rcg/` exclude.
 - `_bibliography` + `_bibliography/references.bib` (if present) work with `jekyll-scholar` should you need publications.
 - `_data/cv.yml`, `_data/coauthors.yml`, `_data/repositories.yml`, and `_data/venues.yml` feed the resume and publication components.
 

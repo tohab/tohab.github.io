@@ -53,7 +53,7 @@ Dir.mktmpdir('site-check') do |root|
   output = File.join(root, 'output')
   FileUtils.mkdir_p(File.join(source, '_pages'))
   File.write(File.join(source, '_pages/blog.md'), "---\npagination:\n  per_page: 1\n---\n")
-  %w[index.html blog/index.html blog/page/2/index.html music/index.html work/index.html rcg/index.html feed.xml sitemap.xml].each do |path|
+  %w[index.html blog/index.html blog/page/2/index.html music/index.html work/index.html feed.xml sitemap.xml].each do |path|
     FileUtils.mkdir_p(File.dirname(File.join(output, path)))
     File.write(File.join(output, path), '<html></html>')
   end
@@ -83,6 +83,21 @@ Dir.mktmpdir('site-check') do |root|
   result = check.call
   assert(!result.run && result.errors.include?('RCG must stay out of the sitemap'), 'RCG in the sitemap must fail')
   File.write(File.join(output, 'sitemap.xml'), '<urlset></urlset>')
+  FileUtils.mkdir_p(File.join(output, 'rcg'))
+  File.write(File.join(output, 'rcg/index.html'), '<html></html>')
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Unpublished RCG output') }, 'Published RCG pages must fail')
+  FileUtils.rm_r(File.join(output, 'rcg'))
+  FileUtils.mkdir_p(File.join(output, 'rcg-apply'))
+  File.write(File.join(output, 'rcg-apply/index.html'), '<html></html>')
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Unpublished RCG output') }, 'Published RCG apply page must fail')
+  FileUtils.rm_r(File.join(output, 'rcg-apply'))
+  FileUtils.mkdir_p(File.join(output, 'assets/rcg/room'))
+  File.write(File.join(output, 'assets/rcg/preview.html'), '<html></html>')
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Unpublished RCG output') }, 'Published RCG assets must fail')
+  FileUtils.rm_r(File.join(output, 'assets/rcg'))
   FileUtils.mkdir_p(File.join(output, 'secret_plain'))
   result = check.call
   assert(!result.run && result.errors.any? { |error| error.include?('secret_plain') }, 'Private draft directory must fail')
@@ -93,4 +108,4 @@ Dir.mktmpdir('site-check') do |root|
   assert(!result.run && result.errors.any? { |error| error.include?('posts per page') }, 'Disabled pagination must fail')
 end
 
-puts 'Build tests passed (duplicate outputs, authored/generated summaries, valid output, links/assets, JavaScript, RCG sitemap exclusion, private files, pagination).'
+puts 'Build tests passed (duplicate outputs, authored/generated summaries, valid output, links/assets, JavaScript, unpublished RCG output, RCG sitemap exclusion, private files, pagination).'
