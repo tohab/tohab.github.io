@@ -35,6 +35,19 @@ The horn is in **concert C**, so a written C sounds C. Leave the B♭ and E♭ h
 There is **no octave key**. Hole 2 is the left thumb on the back, and it is a tone hole. The cylindrical bore overblows at the **12th**, like a clarinet, not the octave.
 
 
+:::compare title="Sax transfer" left="Saxophone" right="Xaphoon"
+- Written pitch is transposed | Concert C: written C sounds C
+- Octave key selects the second register | No octave key; hole 2 is a tone hole
+- Pads forgive a loose finger | Skin is the pad; extra squeeze leaks
+- B is a simple left-hand lift | B4 is the cross-fingering 12-45----
+:::
+
+
+:::takeaway title="Concert C, no octave key"
+**Concert C.** A written C sounds C. Hole 2 is the left thumb on the back, and it is a tone hole. The first overblow is the **12th**.
+:::
+
+
 :::trap
 Your left thumb wants to hunt for a speaker key. On this instrument that thumb **is** the speaker of pitch. If hole 2 leaks, the whole left-hand register sags.
 :::
@@ -61,6 +74,11 @@ Cover each hole with the **pad of the finger**, not the tip, and feel the rim. E
 :::
 
 
+:::finger_explorer title="Left-hand map · G4–D5" note=G4 register=low audio=true
+Verified first-register fingerings. Start on G4 12345----. A4 keeps hole 1 down: 1234-----.
+:::
+
+
 :::check
 Play **G4** [[G4 · 12345----]]. If the tone is airy, roll the left ring and pinky onto holes **4** and **5**. Those holes sit twisted, and a sax-flat finger misses the rim.
 :::
@@ -68,6 +86,11 @@ Play **G4** [[G4 · 12345----]]. If the tone is airy, roll the left ring and pin
 
 :::try_this
 Hold G4 against a drone, bend the pitch down a quarter-step with the jaw, then return. If you cannot bend, you are biting. If the note cracks upward, a hole is leaking.
+:::
+
+
+:::drone title="G4 drone" root=G4 bpm=80
+Hold G4 against the drone. Bend a quarter-step with the jaw, then return. Listen for beats if the seal leaks.
 :::
 
 
@@ -103,6 +126,11 @@ A4 is **1234-----**. The chromatic list on xaphoon.com once printed `A234-----` 
 :::
 
 
+:::takeaway title="A4 keeps hole 1 down"
+**A4 is 1234-----.** Hole 1 stays closed. Do not use `A234-----`.
+:::
+
+
 ## B4 is a timed cross-fingering {#b4}
 
 
@@ -118,6 +146,16 @@ B♭4 is [[Bb4 · 123------]] and B4 is [[B4 · 12-45----]], so open **3**, clos
 
 :::trap
 On sax, B is a simple left-hand lift, but here lifting **3** alone gives B♭. If B4 sags or squeaks, holes **4 and 5** arrived late.
+:::
+
+
+:::takeaway title="B4 is one gesture"
+**B♭4 is 123------. B4 is 12-45----.** Open 3 and close 4 and 5 as one motion.
+:::
+
+
+:::finger_explorer title="B♭4 to B4 cross-fingering" note=B4 register=low audio=true
+Toggle B♭4 and B4. Hole 3 lifts; holes 4 and 5 close together.
 :::
 
 

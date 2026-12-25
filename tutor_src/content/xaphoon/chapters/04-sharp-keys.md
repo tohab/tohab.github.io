@@ -40,8 +40,25 @@ In A minor the signature is empty, so every G♯ is a written accidental. E mino
 :::
 
 
+:::finger_explorer title="Leading-tone fingerings" note=G#4 register=low audio=true
+G♯4 is 1234-67--. C♯4 is the half-hole 12345678|. C♯5 is 1-345----. D♯5 is -2345----.
+:::
+
+
+:::takeaway title="Finger the accidental before the beat"
+**Finger every accidental before the beat.** A late leading tone scoops. The half-hole and the cross-fingerings have to finish as one gesture.
+:::
+
+
 :::trap
 A leading tone that is fingered late sounds like a scoop. On the half-hole [[C#4 · 12345678|]], the roll has to be finished before the note speaks, and on the cross-fingerings the lifted hole and the two closed holes below it move as one gesture.
+:::
+
+
+:::compare title="Accidentals" left="Saxophone" right="Xaphoon"
+- Side keys and spatula fingerings | Cross-fingerings: F♯4 12345-78-, G♯4 1234-67--, B4 12-45----
+- C♯ is often a dedicated key | C♯4 is the half-hole 12345678|
+- Octave key for upper C♯ | C♯5 lifts thumb 2: 1-345----
 :::
 
 
@@ -91,6 +108,11 @@ K:Em
 
 
 C♯5 is [[C#5 · 1-345----]]. The thumb leaves hole 2 while 3, 4 and 5 land together.
+
+
+:::drone title="Minor tonic drones" root=A4 bpm=84
+Hold each harmonic-minor study against its tonic. G♯4, D♯5, and C♯5 should sit still before they resolve.
+:::
 
 
 :::score slug=ch4-d-harmonic-minor title="D harmonic minor, C♯5 leading tone"

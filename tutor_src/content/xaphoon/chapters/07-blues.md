@@ -25,10 +25,27 @@ sections:
 A concert-C lead sheet is read here exactly as written. The harmony is already on the page. The work is blues inflection, swing eighths, and ii–V lines on fingerings that can bend, including the notes that are cross-fingered.
 
 
+:::compare title="Lead-sheet reading" left="Saxophone" right="Xaphoon"
+- B♭ or E♭ transposition | Concert C: the page is already sounding
+- Octave key for upper blue notes | Hole 1 vent and the 12th overblow
+- Pads tolerate a squeeze bend | Bend with the jaw; squeeze breaks the seal
+:::
+
+
 ## Blue notes and bends {#blue}
 
 
 The blue notes in C are E♭, G♭/F♯, and B♭. Here E♭4 is [[Eb4 · 1234567-9]] with slightly less lip pressure, F♯4 is the cross-fingering [[F#4 · 12345-78-]], and B♭4 is [[Bb4 · 123------]]. Open holes also let the jaw bend a pitch down, which is the natural way to colour a blue note.
+
+
+:::finger_explorer title="C blues-note fingerings" note=D#4 register=low audio=true
+E♭4 / D♯4 is 1234567-9 with slightly less lip. F♯4 is 12345-78-. B♭4 is 123------.
+:::
+
+
+:::drone title="C blues drone" root=C4 bpm=92
+Hold the blues scale against C4. Place E♭4 and F♯4; do not slide past them.
+:::
 
 
 :::score slug=ch7-blues-scale title="C blues scale, low and into the second register"
@@ -47,6 +64,11 @@ _e2 c2 _B2 G2| ^F2 F2 _E2 C2| C2 _E2 G2 _B2| c8|
 
 :::trap
 Do not bend by squeezing the fingers, because on open holes that pressure breaks the seal. Bend with the jaw and, for a small drop, by shading the next open hole with the finger pad.
+:::
+
+
+:::takeaway title="Bend with the jaw"
+**Bend with the jaw, not the fingers.** On open holes, squeeze breaks the seal. Keep the core pitch centred when the line needs it.
 :::
 
 

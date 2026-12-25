@@ -53,6 +53,16 @@ On paper, a chromatic scale looks orderly. On a Xaphoon, it is mildly unhinged: 
 These follow the official two-page chart, and A4 keeps hole 1 closed.
 
 
+:::finger_explorer title="Chromatic map · C4 to F5" note=C4 register=low audio=true
+Walk C4 to F5 in order. Watch the half-hole, the two cross-fingerings, the thumb lift, and the hole-1 lift.
+:::
+
+
+:::takeaway title="Evenness, not new fingerings"
+**No new fingerings here. Just evenness.** C♯4, D♯4, and C♯5 are the usual late arrivals.
+:::
+
+
 :::score slug=ch6-chromatic-low title="Chromatic scale, C4 to F5 and back"
 ```abc
 X:1
@@ -69,6 +79,11 @@ D ^C C3 z3| C2 E2 ^F2 A2| _B2 c2 ^c2 _e2| e2 f2 e2 c2|
 
 :::trap
 Three places usually rush or drag: the half-hole C♯4, the lip-adjusted D♯4, and the thumb leaving on C♯5. Record one slow chromatic scale, then listen for those three notes arriving late or out of tune.
+:::
+
+
+:::drone title="C drone for the chromatic scale" root=C4 bpm=76
+Play the chromatic scale against C4. Keep C♯4, D♯4, and C♯5 from drifting.
 :::
 
 
@@ -96,6 +111,11 @@ _B2=B2 c2=B2 _B2A2 G2^F2| F2^F2 G2^G2 A2 ^c2 d2 c2|
 
 
 From F5 the line continues F♯5, G5, G♯5, A5, B♭5, and B5. F♯5 and G5 share [[G5 · -23456789]], and G♯5 is the half-hole [[G#5 · -2345678|]].
+
+
+:::finger_explorer title="Upper chromatic · F♯5 to B5" note=G#5 register=upper audio=true
+G♯5 is the half-hole -2345678| on hole 9, the same finger as low C♯4.
+:::
 
 
 :::score slug=ch6-chromatic-upper title="Chromatic line, E5 to B5"

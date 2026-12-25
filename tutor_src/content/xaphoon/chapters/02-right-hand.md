@@ -39,6 +39,11 @@ Leave the left hand down and add **6**, then **7**, then **8**, then **9**. The 
 :::
 
 
+:::finger_explorer title="Right-hand descent · G4 to C4" note=C4 register=low audio=true
+Leave the left hand down. Close 6, then 7, then 8, then 9. C4 is 123456789.
+:::
+
+
 :::score slug=ch2-descent title="Stepwise descent and return"
 Slur down. Tongue the return. If C4 jumps to the 12th, cover **every** hole and ease the lip.
 
@@ -66,6 +71,13 @@ A saxophonist squeezes when a low note fails. On open holes, squeeze **breaks** 
 :::
 
 
+:::compare title="Low-note seal" left="Saxophone" right="Xaphoon"
+- Squeeze when a low note fails | Squeeze spreads the pad and opens a leak
+- Pads cover the tone hole | Finger pad must meet the rim
+- Right thumb often works a key | Right thumb only supports
+:::
+
+
 :::check
 Play C4, then lift only hole 9. If D4 was already leaking, the C was never closed. Check the pinky from the side, and the hole should disappear.
 :::
@@ -83,6 +95,16 @@ Play C4, then lift only hole 9. If D4 was already leaking, the C was never close
 
 
 C♯4 is [[C#4 · 12345678|]]. Roll, slide, or flick, and pick **one** landing. A half-hole that wanders makes a quarter-tone, not a leading tone.
+
+
+:::finger_explorer title="Half-hole C♯4" note=C#4 register=low audio=true
+C♯4 is 12345678|. Roll, slide, or flick, and pick one landing.
+:::
+
+
+:::takeaway title="One half-hole landing"
+**C♯4 is 12345678|.** Finish the roll before the note speaks. D♯4 / E♭4 is 1234567-9 with slightly less lip pressure.
+:::
 
 
 :::tip
@@ -111,6 +133,11 @@ Low notes want a warmer voicing. **Subtone** is air with less core, not a collap
 
 :::try_this
 Hold C4 on a drone. Play **pp** subtone, then open to **mf** without a scoop. If the tuner jumps sharp on the crescendo, the jaw closed.
+:::
+
+
+:::drone title="C4 drone" root=C4 bpm=72
+Hold C4, then E♭4, F4, and G4 against the drone. Soften to subtone without letting the pitch jump sharp.
 :::
 
 

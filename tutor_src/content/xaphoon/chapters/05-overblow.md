@@ -27,6 +27,18 @@ On saxophone the octave key selects the second harmonic, an octave above. The Xa
 This chapter adds six notes: **F♯5, G5, G♯5, A5, B♭5 and B5**. C6 waits for Chapter 8.
 
 
+:::compare title="Second register" left="Saxophone" right="Xaphoon"
+- Octave key selects the second harmonic | Closed cylindrical bore overblows at the 12th
+- Same fingering, plus speaker | Upper fingerings are a different shape
+- Register key does the jump | Hole 1 is the register vent from F♯5 through A5
+:::
+
+
+:::register_visual title="12th overblow and the hole-1 vent"
+The Xaphoon has no octave key. The first overblow is a twelfth above the fundamental. From F♯5 through A5, hole 1 stays open as the register vent.
+:::
+
+
 ## The second-register map {#overblow}
 
 
@@ -40,11 +52,20 @@ This chapter adds six notes: **F♯5, G5, G♯5, A5, B♭5 and B5**. C6 waits fo
 :::
 
 
+:::finger_explorer title="Second-register map · F♯5–B5" note=G5 register=upper audio=true
+F♯5 and G5 share -23456789. Hole 1 is open through A5, then closed again for B♭5 and B5.
+:::
+
+
 Two facts from the chart matter more than the finger patterns:
 
 **F♯5 and G5 share one fingering**, [[G5 · -23456789]]. F♯5 is the same fingering with **less lip pressure**. The pitch difference is embouchure, not fingers.
 
 **Hole 1 is open from F♯5 through A5, and closed again for B♭5 and B5.** Treat hole 1 as the register vent at the bottom of the second register, and expect it to come back down as the register climbs.
+
+:::takeaway title="Lip, then hole 1"
+**F♯5 and G5 share -23456789.** F♯5 uses less lip pressure. Hole 1 is the register vent from F♯5 through A5, then closes for B♭5 and B5.
+:::
 
 The chart also notes that above G the right little finger is used only to support the instrument.
 
@@ -58,6 +79,11 @@ The sax reflex is to add octave key and keep the same fingering. Here the upper 
 
 
 Start from notes you already own, slur from the lower note to its twelfth without tonguing, and listen for the register change to happen on the air.
+
+
+:::drone title="Twelfth against the fundamental" root=G4 bpm=66
+Hold G4, then slur to its twelfth. The register change should happen on the air, with hole 1 open on G5.
+:::
 
 
 :::score slug=ch5-twelfths title="Twelfths into the second register"
