@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-setting="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards · Tutor · Rohan Prasad</title>
+  <meta name="description" content="Anki-style spaced repetition flashcards for the Tutor, saved in this browser.">
+  <link rel="canonical" href="https://www.rohanprasad.org/tutor/flashcards/">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./flashcards.css">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("tutor.flashcards.v1");
+        var setting = "system";
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.settings && parsed.settings.theme) setting = parsed.settings.theme;
+        }
+        var dark = setting === "dark" || (setting === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="/">Rohan Prasad</a>
+    <nav aria-label="Tutor">
+      <a href="/tutor/">Tutor</a>
+      <a href="./" aria-current="page">Flashcards</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </header>
+  <main id="main" class="wrap">
+    <p class="save-status" id="save-status" role="status">Saved in this browser · Export to back up or move devices</p>
+    <div id="app" aria-live="polite"></div>
+  </main>
+  <footer class="site-foot">
+    <p><a href="/">rohanprasad.org</a> · tutor flashcards · FSRS-6 via ts-fsrs (MIT)</p>
+  </footer>
+  <div id="modal-root"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
