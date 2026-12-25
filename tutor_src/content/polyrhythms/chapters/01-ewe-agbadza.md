@@ -39,6 +39,16 @@ status: first-edition-draft
 
 After 15 years of riding a drummer's cymbal and a bassist's quarter notes, counting "1" feels like gravity. Ewe dance-drumming disagrees. The center of the room is a seven-stroke iron bell, and **every part, song, and dance step is conceived in duet with it** (Locke). Stop counting "1." Start hearing the **timeline**.
 
+:::compare title="Where the time lives" left="Jazz combo" right="Ewe Agbadza"
+- Ride cymbal and bass quarter notes | Seven-stroke gankogui timeline
+- Counted ONE starts the bar | ONE is a landmark on a circle
+- Parts lock to the drummer | Every part is conceived in duet with the bell
+:::
+
+:::takeaway title="The bell is the conductor"
+**Listen to the bell.** Every part, song, and dance step is conceived in duet with the gankogui. Stop counting "1." Start hearing the **timeline**.
+:::
+
 ## The Agbadza ensemble
 
 Agbadza is the most widely played Ewe dance, heard at wake-keepings, memorials, funerals, and parties. It grew out of an older war dance called Atrikpui. Here is who plays what, and how each part maps to your body:
@@ -81,6 +91,24 @@ V:2 name="Feet"
 Fzz Fzz Fzz Fzz |]
 ```
 Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses between)
+:::
+
+:::compare title="Same pattern, two views" left="TUBS box-grid" right="Staff notation"
+- One cell per pulse, with X or O on a stroke | Beams and rests on a 12/8 staff
+- Feet sit in a row under the bell | A second voice under the bell
+- Easy to scan onsets 1, 3, 5, 6, 8, 10, 12 | Easy to hear duration and meter
+:::
+
+:::pulse_clock title="Standard bell" pulses=12 bpm=80 pattern="X . X . X X . X . X . X"
+:::
+
+:::tubs_player title="Play the gankogui standard pattern" pulses=12 bpm=80
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Bell:      O  .  X  .  X  X  .  X  .  X  .  X
+Feet:      F  .  .  F  .  .  F  .  .  F  .  .
+```
+Play the bell over the four-feel feet.
 :::
 
 **Speak it before you clap it.** Jerry Leake, who learned it from David Locke, teaches the Ewe children's phrase **"matekpo matekpo kple ku dza"** ("I jump, I jump" plus drum syllables). The bell phrase starts *after* ONE and lands on ONE:
@@ -223,6 +251,10 @@ Fzz Fzz Fzz Fzz |]
 Six-feel: `1 . 2 . 3 . 4 . 5 . 6 .` over four-feel `1 . . 2 . . 3 . . 4 . .`
 :::
 
+:::cross_rhythm title="Six against four" ratio=3:2 bpm=80
+Six-feel hands over four-feel feet. Same 12 pulses.
+:::
+
 :::tubs title="3:4: three-feel feet under the bell" pulses=12
 ```text
 Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
@@ -251,8 +283,16 @@ Czz Czz Czz Czz |]
 Three-feel: `1 . . . 2 . . . 3 . . .`
 :::
 
+:::cross_rhythm title="Three against four" ratio=3:4 bpm=80
+Three-feel feet against the four-feel chest. The bell rides on top.
+:::
+
 :::tip
 **Switch attention, not tempo.** Hold everything steady and move your listening from feet to hands to bell every 2 cycles. That's the core Ewe skill: **every layer stays true while your focus travels.**
+:::
+
+:::takeaway title="Switch attention, not tempo"
+**Every layer stays true while your focus travels.** Hold the tempo and move listening from feet to hands to bell.
 :::
 
 ## Displacement: rotate the bell
@@ -327,6 +367,9 @@ V:2 name="Feet"
 Fzzz Fzzz Fzzz Fzzz |]
 ```
 Count: `1 e & a 2 e & a 3 e & a 4 e & a`
+:::
+
+:::pulse_clock title="Gahu bell" pulses=16 bpm=100 pattern="X . . X . . X . . . X . . . X ."
 :::
 
 ## Listening

@@ -37,6 +37,10 @@ status: first-edition-draft
 
 In Ch 3 the dununs built the melody. Now step into the **lead djembe's** shoes. The lead gives the signal, drives the échauffement, talks to the dancers, and solos over a groove whose swing is **measurably structural**. Treat your horn as that lead voice.
 
+:::takeaway title="SML is structural"
+**The beat stays roughly even.** The three subpulses run short-medium-long. Treat that unevenness as meter.
+:::
+
 ## Manjanin: the piece Polak measured
 
 Rainer Polak's study (Music Theory Online 16.4, 2010) is the anchor.
@@ -58,6 +62,15 @@ Feet:      F  .  .  F  .  .  F  .  .  F  .  .
 Shaker:    s  s  s  s  s  s  s  s  s  s  s  s
 ```
 Shaker on all 12 subpulses, feet on the 4 beats. TUBS shows positions only. The SML timing is in the practice box.
+:::
+
+:::tubs_player title="Manjanin frame" pulses=12 bpm=120
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Feet:      F  .  .  F  .  .  F  .  .  F  .  .
+Shaker:    s  s  s  s  s  s  s  s  s  s  s  s
+```
+Positions only. Play the shaker short-medium-long by ear.
 :::
 
 :::notation title="Manjanin frame (play the shaker short-medium-long)" meter=12/8
@@ -113,6 +126,16 @@ Djembe 1:  X  .  T  X  .  .  X  .  T  X  .  .
 Same body mapping as Ch 3. Djembe 1: slap = clap X, tone = thigh T.
 :::
 
+:::tubs_player title="Fast Soli on the body" pulses=12 bpm=120
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Kenkeni:   .  .  .  .  s  s  .  .  .  .  s  s
+Sangban:   T  .  k  .  C  .  C  .  k  T  .  k
+Dundunba:  F  .  F  .  .  .  .  .  F  F  .  F
+Djembe 1:  X  .  T  X  .  .  X  .  T  X  .  .
+```
+:::
+
 :::notation title="Fast Soli body layers" meter=12/8
 ```abc
 X:1
@@ -149,6 +172,9 @@ Echauff:   T  T  X  X  X  X  X  X  X  X  X  X  X  X  X  X
 Feet:      F  .  .  .  F  .  .  .  F  .  .  .  F  .  .  .
 ```
 Tone = thigh T (soft o shown as T), slap = clap X. Play the signal once, the échauffement cell 2 to 4 times, then the signal again to end.
+:::
+
+:::pulse_clock title="Kuku signal cell" pulses=16 bpm=120 pattern="T . T T . T . T T . X X X . . ."
 :::
 
 :::notation title="Signal and échauffement cell" meter=4/4
@@ -233,6 +259,16 @@ V:2 name="Hands (Soli djembe 1)"
 czE czz czE czz |]
 ```
 Count: `1 . . 2 . . 3 . . 4 . .`
+:::
+
+:::compare title="Nested grids at one beat" left="Binary layer" right="Ternary layer"
+- 16-pulse shaker, lightly swung 16ths | 12-pulse hands, Soli djembe 1
+- Four sixteenths per beat | Three subpulses per beat
+- Same beat, same feet | Same beat, same feet
+:::
+
+:::takeaway title="Resolve to the sangban anchor"
+**End phrases on pulse 1 or pulse 10.** Those two fast-Soli sangban opens are the landmarks.
 :::
 
 :::practice title="Nesting drill" minutes=4

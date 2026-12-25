@@ -35,6 +35,10 @@ status: first-edition-draft
 
 The last chapter widens the map. **Adowa** brings in a fourth West African tradition (Akan). **Bembé and Abakuá** show 12-pulse bell music as living Cuban ritual practice. **Afro Blue** and **Footprints** show jazz musicians working with the same cross-rhythmic grammar. Treat these as related practices, each with its own history, not as "originals" and "copies".
 
+:::takeaway title="Related practices, not a family tree"
+**Keep each tradition rooted in its own history.** Practice the shared rhythmic grammar. Do not treat one as the original and another as the copy.
+:::
+
 ## Adowa: context and what's verified
 
 - **Adowa** is an **Akan funeral dance** from Ghana. Singing is led by a lead singer with a chorus (mostly middle-aged women), with **handclaps** and a **dawure (double bell) or atoke**.
@@ -56,6 +60,9 @@ Feet:      F  .  .  F  .  .  F  .  .  F  .  .
 Bell:      X  .  X  .  X  X  .  X  .  X  .  X
 ```
 Chest O = regulative beat on pulse 1. The bell is a stand-in to train the frame, not the Adowa bell.
+:::
+
+:::pulse_clock title="Stand-in bell on Anku's frame" pulses=12 bpm=96 pattern="X . X . X X . X . X . X"
 :::
 
 :::tubs title="Orientation shift: same bell, regulative beat now on bell pulse 6" pulses=12
@@ -133,6 +140,28 @@ Feet:      F  .  .  F  .  .  F  .  .  F  .  .
 ```
 :::
 
+:::compare title="Two 12-pulse timelines" left="Standard bell" right="6/8 clave"
+- Onsets 1, 3, 5, 6, 8, 10, 12 | Onsets 1, 3, 6, 8, 10
+- Seven strokes | Five strokes
+- Pulses 5 and 12 present | Standard pattern with pulses 5 and 12 removed
+:::
+
+:::pulse_clock title="Standard bell" pulses=12 bpm=110 pattern="X . X . X X . X . X . X"
+:::
+
+:::pulse_clock title="6/8 clave" pulses=12 bpm=110 pattern="X . X . . X . X . X . ."
+:::
+
+:::tubs_player title="Standard bell against 6/8 clave" pulses=12 bpm=110
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Standard:  X  .  X  .  X  X  .  X  .  X  .  X
+Clave6/8:  X  .  X  .  .  X  .  X  .  X  .  .
+Feet:      F  .  .  F  .  .  F  .  .  F  .  .
+```
+Mute one timeline to hear the other over the same feet.
+:::
+
 :::notation title="Standard bell vs 6/8 clave" meter=12/8
 ```abc
 X:1
@@ -187,12 +216,20 @@ Feet 4:    F  .  .  F  .  .  F  .  .  F  .  .
 Hands = the six cross-beats (bass idea), feet = the four main beats. Same as Ch 1's 3:2.
 :::
 
+:::cross_rhythm title="Afro Blue idea: 3:2" ratio=3:2 bpm=100
+Six cross-beats against four main beats. Conceptual rhythm only.
+:::
+
 :::tubs title="Coltrane idea: two against three in 3/4" pulses=6
 ```text
 Pulse:     1  2  3  4  5  6
 Hands 2:   X  .  .  X  .  .
 Feet 3:    F  .  F  .  F  .
 ```
+:::
+
+:::cross_rhythm title="Coltrane idea: 2:3" ratio=2:3 bpm=100
+Two cross-beats against three in 3/4. Conceptual rhythm only.
 :::
 
 :::tubs title="Hemiola: one 6/8 bar, then one 3/4 bar" pulses=12

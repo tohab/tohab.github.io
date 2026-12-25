@@ -37,6 +37,10 @@ status: first-edition-draft
 
 Last chapter the gankogui taught you to steer by the bell. Take those same seven strokes into a Yorùbá setting, where the bell rhythm has its own onomatopoeic name and the drums carry **speech**. This week's skill is **meter as a choice of listening**: hold 12/8 and 6/4 at once, then 4 against 3, then slide cells one pulse at a time.
 
+:::takeaway title="Meter is a choice of listening"
+**Hold 12/8 and 6/4 at once.** Same seven strokes, same 12 pulses. Then 4 against 3, then slide cells one pulse at a time.
+:::
+
 ## The Yorùbá frame: names and roles
 
 - **Agogo**: Yorùbá for "bell". An iron bell, single or multiple, and the **timeline** instrument. Body: **clap**, or a sung "kon".
@@ -82,6 +86,18 @@ V:2 name="Feet"
 Fzz Fzz Fzz Fzz |]
 ```
 Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses between)
+:::
+
+:::pulse_clock title="Konkonkolo bell" pulses=12 bpm=84 pattern="X . X . X X . X . X . X"
+:::
+
+:::tubs_player title="Play the 7-stroke konkonkolo" pulses=12 bpm=84
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Agogo:     X  .  X  .  X  X  .  X  .  X  .  X
+Feet:      F  .  .  F  .  .  F  .  .  F  .  .
+```
+Same onsets as Ch 1, now named konkonkolo.
 :::
 
 :::tip
@@ -150,6 +166,16 @@ Feet:      F  .  F  .  F  .  F  .  F  .  F  .
 Chest = 12/8 beats (four). Feet = 6/4 beats (six). The bell sits across both.
 :::
 
+:::compare title="One bell, two meters" left="12/8" right="6/4"
+- Pulses group in threes, four beats | Pulses group in twos, six beats
+- Dotted-quarter four-feel | Quarter-note six-feel
+- Count `1 . . 2 . . 3 . . 4 . .` | Count `1 & 2 & 3 & 4 & 5 & 6 &`
+:::
+
+:::cross_rhythm title="Four against six, heard as 3:2" ratio=3:2 bpm=84
+Chest keeps 12/8. Feet keep 6/4. The bell sits across both.
+:::
+
 :::notation title="12/8 chest against 6/4 feet (3:2) with the sung bell" meter=12/8
 ```abc
 X:1
@@ -206,6 +232,10 @@ gzz ggz gzg gzz |]
 Four: `1 . . 2 . . 3 . . 4 . .` | Three: `1 . . . 2 . . . 3 . . .`
 :::
 
+:::cross_rhythm title="Four against three" ratio=4:3 bpm=84
+Hands on the four-feel, feet on the three-feel. Sing the composite first.
+:::
+
 :::tubs title="4:3 under the agogo" pulses=12
 ```text
 Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
@@ -235,6 +265,10 @@ Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses bet
 
 :::trap
 **Letting the three-feel become a dotted rhythm.** The feet are perfectly even (every 4 pulses). If they start to swing toward the hands, slow to dotted quarter = 50 and sing the composite out loud.
+:::
+
+:::takeaway title="Keep the three-feel even"
+**The feet are perfectly even, every 4 pulses.** If they swing toward the hands, slow down and sing the composite.
 :::
 
 ## Displacement: the pulse-shift ladder

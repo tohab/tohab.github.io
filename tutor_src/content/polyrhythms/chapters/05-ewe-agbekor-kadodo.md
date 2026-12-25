@@ -37,6 +37,10 @@ status: first-edition-draft
 
 You already know the bell. Now meet the **conversation** on top of it. In Agbekor the lead drum doesn't just solo. It **calls the dancers into specific movements**, and the response drums answer in a two-timbre language. Then kadodo shows a bell that **stretches across two bars** and cuts the meter with three slow cross-beats. That's the furthest your 12/8 ear has had to reach so far.
 
+:::takeaway title="ONE is a destination"
+**Beat 1 is the destination of the phrase, not its origin.** Lead into it. Do not start a new idea there.
+:::
+
 ## Agbekor: context and ensemble
 
 - **What it is:** Agbekor (agbekɔ) is a music and dance of the **Ewe and Fon**. It's an ancient dance once called **Atamga**, "great oath", after the oath ancestors took before battle. Today it's associated with **Dzogadze**, a farming community near Akatsi in the southern Volta Region, and it's used mostly for cultural presentations.
@@ -78,6 +82,9 @@ V:3 name="Feet"
 Fzz Fzz Fzz Fzz |]
 ```
 Speech: `dza . ma tek po ma tek po . kple . ku`
+:::
+
+:::pulse_clock title="Agbekor bell" pulses=12 bpm=80 pattern="X . X . X X . X . X . X"
 :::
 
 ## Response-drum language: bounce and press
@@ -172,6 +179,12 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 **Bounce and press are pitch and length at once.** On your thighs, a bounce rings (lift the hand off) and a press is short and dark (leave the hand on). Give the press as much timing care as the bounce. In this language, a press is a note, not a rest.
 :::
 
+:::compare title="Response-drum language" left="Bounce" right="Press"
+- Open thigh slap `T` | Thigh press `C`
+- Rings: lift the hand off | Short and dark: leave the hand on
+- Resonant stroke | Dampened stroke, still a note
+:::
+
 ## Lead calls and landing points
 
 Agbekor's lead drummer calls movements, and the music hinges on **where a phrase lands against the bell**. The 2-cycle calls below are **training melodies** (sung, then played) that land on a chosen bell stroke.
@@ -246,6 +259,16 @@ Fzz Fzz Fzz Fzz | Fzz Fzz Fzz Fzz |]
 Two bars of 12/8: cross-beats on bar 1 pulses 1 and 9, then bar 2 pulse 5
 :::
 
+:::tubs_player title="Play the kadodo 24-pulse bell" pulses=24 bpm=96
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12  1  2  3  4  5  6  7  8  9 10 11 12
+Bell:      X  X  .  X  X  .  C  .  X  X  .  X  X  .  C  .  X  X  .  X  X  .  C  .
+3:8:       O  .  .  .  .  .  .  .  O  .  .  .  .  .  .  .  O  .  .  .  .  .  .  .
+Feet:      F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .
+```
+Open X, muted single C, chest on the three slow cross-beats.
+:::
+
 ## 1.5:4 inside a single bar
 
 Inside one bar, kadodo's slow cross-beat lands 1.5 times per four main beats: pulse 1, then pulse 9, then pulse 5 of the next bar. Feel it as a **half-time 3:2**: the cross-beat is twice as slow as the six-feel from Ch 1.
@@ -258,6 +281,10 @@ Six:       X  .  X  .  X  .  X  .  X  .  X  .  X  .  X  .  X  .  X  .  X  .  X  
 Feet:      F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .
 ```
 Every 4th six-feel clap is a 3:8 cross-beat.
+:::
+
+:::takeaway title="3:8 is half-time 3:2"
+**The cross-beat is twice as slow as the six-feel from Ch 1.** Pulse 1, then pulse 9, then pulse 5 of the next bar.
 :::
 
 :::notation title="Six-feel and 3:8 cross-beats over four-feel feet" meter=12/8

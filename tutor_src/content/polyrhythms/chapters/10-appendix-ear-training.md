@@ -23,6 +23,10 @@ sections:
 
 Use these drills as a 10-minute add-on, or swap one in for a chapter's warm-up. They use the same body legend and notation as the chapters. The metronome can read every ABC block's `M:` and `Q:`.
 
+:::takeaway title="Same legend, same clocks"
+**Use these as a 10-minute add-on, or swap one in for a warm-up.** The body legend and notation stay the same as the chapters.
+:::
+
 ## Drill A · Pulse-locking with drop-out bars
 
 The bell plays one bar, then drops out for a bar while your feet keep going. You win if bar 3 lands exactly on the bell's ONE.
@@ -34,6 +38,9 @@ Bell:      X  .  X  .  X  X  .  X  .  X  .  X  .  .  .  .  .  .  .  .  .  .  .  
 Feet:      F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .
 ```
 Bar 1: clap the standard bell. Bar 2: silence (hear it in your head), feet continue.
+:::
+
+:::pulse_clock title="Standard bell for drop-out" pulses=12 bpm=100 pattern="X . X . X X . X . X . X"
 :::
 
 :::notation title="Drop-out pair" meter=12/8
@@ -75,6 +82,20 @@ R6 (p10):  X  .  X  X  .  X  .  X  X  .  X  .
 R7 (p12):  X  X  .  X  .  X  X  .  X  .  X  .
 ```
 R1 is the usual orientation. Rn starts on the bell's stroke at pulse pn.
+:::
+
+:::tubs_player title="Hear the seven rotations" pulses=12 bpm=90
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+R1 (p1):   X  .  X  .  X  X  .  X  .  X  .  X
+R2 (p3):   X  .  X  X  .  X  .  X  .  X  X  .
+R3 (p5):   X  X  .  X  .  X  .  X  X  .  X  .
+R4 (p6):   X  .  X  .  X  .  X  X  .  X  .  X
+R5 (p8):   X  .  X  .  X  X  .  X  .  X  X  .
+R6 (p10):  X  .  X  X  .  X  .  X  X  .  X  .
+R7 (p12):  X  X  .  X  .  X  X  .  X  .  X  .
+```
+Solo one rotation at a time.
 :::
 
 :::notation title="Three rotations to compare" meter=12/8
@@ -209,6 +230,25 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 :::trap
 The two flips work differently. **12/8 → 6/4** keeps the pulse and regroups it, so the felt beat speeds up. **12/8 → 4/4** keeps the beat and changes the subdivision. Mixing them up is the most common way to lose the groove in Ch 8.
+:::
+
+:::compare title="Two kinds of flip" left="12/8 to 6/4" right="12/8 to 4/4"
+- Keep the pulse | Keep the beat
+- Felt beat speeds up | Subdivision changes from 3 to 4
+- Same 12 pulses, regrouped | 12 pulses become 16
+:::
+
+:::pulse_clock title="12/8 four-feel feet" pulses=12 bpm=100 pattern="F . . F . . F . . F . ."
+:::
+
+:::pulse_clock title="6/4 six-feel feet" pulses=12 bpm=100 pattern="F . F . F . F . F . F ."
+:::
+
+:::pulse_clock title="4/4 quarter-note feet" pulses=16 bpm=100 pattern="F . . . F . . . F . . . F . . ."
+:::
+
+:::takeaway title="Do not mix the two flips"
+**12/8 to 6/4 keeps the pulse. 12/8 to 4/4 keeps the beat.** Mixing them up is the most common way to lose the groove in Ch 8.
 :::
 
 ## Cross-tradition glossary
