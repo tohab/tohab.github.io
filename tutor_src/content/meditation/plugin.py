@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 
 from tutor_src.engine.course_directives import register_course_directives
+from tutor_src.engine.interactive_directives import register_meditation_directives
 from tutor_src.lib.flow import render_flow
 from tutor_src.lib.html import page, write
 
@@ -14,6 +15,7 @@ SRC = Path(__file__).resolve().parent
 
 def register_directives(registry) -> None:
     register_course_directives(registry)
+    register_meditation_directives(registry)
 
 
 def prepare_chapter(book: dict, chapter: dict, assets) -> dict:

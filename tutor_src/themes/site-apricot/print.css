@@ -258,3 +258,67 @@ h2, h3, h3 + p { page-break-after: avoid; }
   border: 0.7pt dashed var(--text-light);
   padding: 0 4pt;
 }
+.widget-live, .widget-controls, .breath-interactive, .breath-controls, .breath-orb, .breath-wave { display: none; }
+.widget-print { display: block; }
+.tutor-widget {
+  border: 1.2pt solid var(--theme);
+  border-left: 3.5pt solid var(--theme);
+  padding: 7pt 9pt;
+  margin: 7pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.tutor-widget h2 { color: var(--theme); margin-top: 0; }
+.tutor-widget button,
+.tutor-widget input,
+.tutor-widget select,
+.tutor-widget textarea,
+.widget-choice,
+.widget-toggle { display: none; }
+.widget-svg { max-width: 100%; height: auto; }
+.takeaway {
+  border-left: 4.5pt solid var(--theme);
+  background: var(--accent-soft);
+  padding: 6pt 8pt;
+  margin: 7pt 0;
+  font-weight: 700;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.takeaway .takeaway-label,
+.takeaway .callout-label {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--theme);
+  margin-bottom: 2pt;
+}
+.takeaway:not(:has(.takeaway-label)):not(:has(.callout-label))::before {
+  content: "Takeaway";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--theme);
+  margin-bottom: 2pt;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6pt;
+  margin: 6pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.compare > * {
+  border: 0.6pt solid var(--divider);
+  padding: 5pt 6pt;
+}
+.finger-explorer, .register-visual, .drone-trainer, .tubs-player, .pulse-clock, .cross-rhythm, .breath-compare, .posture-map, .session-builder, .safety-guide {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}

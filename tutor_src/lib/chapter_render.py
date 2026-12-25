@@ -22,6 +22,20 @@ from tutor_src.lib.components import (
 )
 from tutor_src.lib.flow import render_list, render_table
 from tutor_src.lib.markup import render_inline
+from tutor_src.lib.widgets import render_compare, render_takeaway, render_widget
+
+WIDGET_TYPES = {
+    "finger_explorer",
+    "register_visual",
+    "drone",
+    "tubs_player",
+    "pulse_clock",
+    "cross_rhythm",
+    "breath_compare",
+    "posture",
+    "session_builder",
+    "safety_guide",
+}
 
 
 def render_chapter(chapter: dict, *, music: dict[str, str], asset_prefix: str, for_pdf: bool = False) -> str:
@@ -109,6 +123,12 @@ def render_block(block: dict, *, music: dict[str, str], asset_prefix: str, for_p
         return exit_check(block["items"])
     if kind == "practice":
         return practice_card(block)
+    if kind == "takeaway":
+        return render_takeaway(block)
+    if kind == "compare":
+        return render_compare(block)
+    if kind in WIDGET_TYPES:
+        return render_widget(block, for_pdf=for_pdf)
     if kind == "html":
         return block.get("html", "")
     raise ValueError(f"Unknown chapter block type: {kind}")

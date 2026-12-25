@@ -5,17 +5,20 @@ from __future__ import annotations
 from html import escape
 
 from tutor_src.engine.directives import DirectiveRegistry, default_registry
+from tutor_src.engine.interactive_directives import register_polyrhythm_directives
 from tutor_src.engine.rhythm import register_rhythm_directives
 from tutor_src.lib.markup import render_inline
 
 
 def register_directives(registry: DirectiveRegistry) -> None:
     register_rhythm_directives(registry)
+    register_polyrhythm_directives(registry)
 
 
 def directive_registry() -> DirectiveRegistry:
     registry = default_registry()
     register_rhythm_directives(registry)
+    register_polyrhythm_directives(registry)
     return registry
 
 

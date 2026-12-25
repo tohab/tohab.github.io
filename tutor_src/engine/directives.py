@@ -294,4 +294,7 @@ def default_registry() -> DirectiveRegistry:
     registry.register("score", _score)
     registry.register("practice", _practice)
     registry.register("exit_check", _exit_check)
+    from tutor_src.engine.interactive_directives import register_general_directives
+
+    register_general_directives(registry)
     return registry

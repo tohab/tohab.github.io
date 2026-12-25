@@ -117,7 +117,10 @@ def _write_chapter_pages(dest: Path, book: dict, chapters: list[dict], music: di
 
 
 def _chapter_scripts(plugin) -> str:
-    scripts = ['<script src="../../assets/metronome.js" defer></script>']
+    scripts = [
+        '<script src="../../assets/metronome.js" defer></script>',
+        '<script src="../../assets/widgets.js" defer></script>',
+    ]
     if plugin and hasattr(plugin, "chapter_scripts"):
         scripts.extend(plugin.chapter_scripts())
     return "\n  ".join(scripts)
