@@ -189,6 +189,7 @@ def _book_body(book: dict) -> str:
         f'<span class="chip{" planned" if chip.get("planned") else ""}{" amber" if chip.get("amber") else ""}">{escape(chip["text"])}</span>'
         for chip in landing.get("chips") or []
     )
+    planned_grid = f'<div class="grid">{"".join(planned)}</div>' if planned else ""
     return f"""
     <p class="lede"><a href="/etc/tutor/">Tutor</a> · method book</p>
     <header class="hero">
@@ -209,7 +210,7 @@ def _book_body(book: dict) -> str:
     <section>
       <h2>{escape(landing.get("roadmap_title") or "Roadmap")}</h2>
       <p>{render_inline(landing.get("roadmap_lead") or "")}</p>
-      <div class="grid">{''.join(planned)}</div>
+      {planned_grid}
     </section>
     <section>
       <h2>Fingering chart</h2>
@@ -301,7 +302,7 @@ def _chart_html(asset_prefix: str, for_pdf: bool = False, include_upper: bool = 
 def _upper_block(asset_prefix: str, cells) -> str:
     return f"""
     <div class="upper-block">
-    <h3>Upper register · F♯5 to C6 · planned in Chapters 5 and 8</h3>
+    <h3>Upper register · F♯5 to C6</h3>
     <p class="note">Take a little more mouthpiece and slightly firmer lip. F♯5 uses less lip pressure. Hole 1 is the register vent. C6 uses the G4 fingering, overblown.</p>
     {cells(CHART_UPPER, 7)}
     </div>
@@ -378,7 +379,7 @@ def _chart_front_html(book: dict) -> str:
         <p class="cite">{render_inline(_plain_front(front.get("chart_a4") or ""))}</p>
       </div>
     </div>
-    {_chart_html(asset_prefix="assets", for_pdf=True, include_upper=False)}
+    {_chart_html(asset_prefix="assets", for_pdf=True, include_upper=True)}
   </section>
 """
 

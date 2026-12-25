@@ -22,6 +22,8 @@ sections:
     label: Songs
   - id: practice
     label: Practice
+  - id: challenges
+    label: Challenges
 ---
 
 ## Finish the C4–F5 map {#map}
@@ -388,4 +390,37 @@ tempos: ♩=66 | ♩=80 | ♩=100
 - 8 min — Amazing Grace in A and Loch Lomond in G.
 - 5 min — crossing study, swung, accents off the beat.
 note: Roadmap next: Chapter 4 takes Greensleeves and Auld Lang Syne into sharper minor keys. Chapter 5 opens the overblow for Shenandoah.
+:::
+
+
+## Optional challenges {#challenges}
+
+
+These are optional. They do not introduce new fingerings. Chapter 3 finishes the first register with [[F#4 · 12345-78-]], [[G#4 · 1234-67--]], [[C#5 · 1-345----]], [[Eb5 · -2345----]], [[E5 · -2-------]] and [[F5 · ---------]].
+
+
+:::try_this
+**Challenge 1 · Crossing study with the articulation reversed.** Play the Chapter 3 crossing study at ♩=100, swung. On the repeat, tongue every note that was slurred in your first pass and slur the rest, without changing the swing. Pass when B♭4/B4 and C♯5 stay in time through the switch.
+:::
+
+
+:::score slug=ch3-challenge-sharp-cycle title="Chapter 3 challenge · sharp-key cycle, G to D to A"
+Each scale turns back before it would pass F5.
+
+```abc
+X:1
+T:Sharp Key Cycle
+M:4/4
+L:1/8
+Q:1/4=92
+K:G
+G2 A2 B2 c2| d2 e2 d2 c2| B2 A2 G2 A2| B2 c2 d4|
+"D"D2 E2 ^F2 G2| A2 B2 ^c2 d2| e2 d2 ^c2 B2| A2 G2 ^F2 E2|
+"A"A2 B2 ^c2 d2| e2 d2 ^c2 B2| ^c2 B2 A2 B2| ^c2 d2 e4|
+```
+:::
+
+
+:::try_this
+**Challenge 2 · Sharp-key cycle without stopping.** Play the cycle above, G major to D major to A major, at ♩=92 and then ♩=108, with no pause at the key changes. Pass when F♯4, C♯5 and G♯4 [[G#4 · 1234-67--]] are in tune, and the thumb leaves hole 2 cleanly on every C♯5.
 :::

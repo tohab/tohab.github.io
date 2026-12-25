@@ -188,5 +188,5 @@ def chapter_nav(book: dict, index: int, *, prefix: str) -> str:
             f'Chapter {nxt["number"]} · {escape(nxt["title"])}</a>'
         )
     else:
-        next_html = '<span><span class="dir">Next</span>Chapters 4–8 are planned on the book roadmap.</span>'
+        next_html = '<span><span class="dir">Next</span>End of the method book.</span>'
     return f'<nav class="chapter-nav" aria-label="Chapter">{prev_html}{next_html}</nav>'
