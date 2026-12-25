@@ -76,8 +76,7 @@ body:has(.home) .navbar {
   }
 }
 
-// A faint paper grain over the whole page, so the flat color feels like a print.
-body:has(.home)::after,
+// A faint paper grain over the work page, so the flat color feels like a print.
 body:has(.work)::after {
   content: "";
   position: fixed;
@@ -89,14 +88,12 @@ body:has(.work)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0 0.05 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-html[data-theme="dark"] body:has(.home)::after,
 html[data-theme="dark"] body:has(.work)::after {
   opacity: 0.12;
   mix-blend-mode: screen;
 }
 
 @media print {
-  body:has(.home)::after,
   body:has(.work)::after {
     display: none;
   }
@@ -193,14 +190,14 @@ html[data-theme="dark"] body:has(.work)::after {
     z-index: -1;
     pointer-events: none;
     background-color: transparent;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22280%22%20height%3D%22280%22%3E%3Cfilter%20id%3D%22f%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.18%200%200%200%200.8982%200%200.18%200%200%200.7571%200%200%200.18%200%200.6276%200%200%200%200.55%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22280%22%20height%3D%22280%22%3E%3Cfilter%20id%3D%22f%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.18%200%200%200%200.9061%200%200.18%200%200%200.7610%200%200%200.18%200%200.6331%200%200%200%200.55%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E");
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 92%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 92%, transparent 100%);
   }
 }
 
 html[data-theme="dark"] .home-hero::before {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22280%22%20height%3D%22280%22%3E%3Cfilter%20id%3D%22f%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.05%200%200%200%20-0.0211%200%200.05%200%200%20-0.0211%200%200%200.05%200%20-0.0211%200%200%200%200.45%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22280%22%20height%3D%22280%22%3E%3Cfilter%20id%3D%22f%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.03%200%200%200%20-0.0150%200%200.03%200%200%20-0.0150%200%200%200.03%200%20-0.0150%200%200%200%200.16%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E");
 }
 
 .home-name {
