@@ -109,6 +109,22 @@ note: Stop while the seal is still honest.
 
 Unknown `:::` names are rejected. A new subject can register its own directive (`:::tubs`, `:::board`, `:::script`) in a tiny plugin without changing the theme.
 
+Course plugins may also register:
+
+```markdown
+:::warning
+A safety gate that stays visible.
+:::
+
+:::challenge title="Optional stretch" minutes=10
+A practice challenge.
+:::
+
+:::breath title="Box breathing" pattern="4-4-4-4" duration_min=4 cycles=15
+Inhale 4 · hold 4 · exhale 4 · hold 4.
+:::
+```
+
 ## Metronome
 
 A score with ABC `Q:` gets a metronome automatically.

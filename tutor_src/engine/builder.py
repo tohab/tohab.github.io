@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 from weasyprint import HTML
 
+from tutor_src.engine.directives import default_registry
 from tutor_src.engine.parser import parse_chapter
 from tutor_src.lib.abc import abc_to_lilypond, parse_abc
 from tutor_src.lib.chapter_render import render_chapter
@@ -49,9 +50,13 @@ def build_book(subject: str, out_root: Path, workdir: Path) -> dict:
     if plugin and hasattr(plugin, "write_static_assets"):
         plugin.write_static_assets(assets)
 
+    registry = default_registry()
+    if plugin and hasattr(plugin, "register_directives"):
+        plugin.register_directives(registry)
+
     chapters = []
     for meta in book.get("chapters") or []:
-        chapter = parse_chapter(src / meta["file"])
+        chapter = parse_chapter(src / meta["file"], registry=registry)
         for key in ("id", "number", "title", "summary", "range", "workout", "focus", "kicker"):
             chapter.setdefault(key, meta.get(key, chapter.get(key, "")))
         if plugin and hasattr(plugin, "prepare_chapter"):
@@ -61,6 +66,8 @@ def build_book(subject: str, out_root: Path, workdir: Path) -> dict:
     music = _render_music(assets, workdir / "lily", chapters)
     _write_chapter_pages(dest, book, chapters, music, plugin)
     _write_book_page(dest, book, plugin)
+    if plugin and hasattr(plugin, "write_extra_pages"):
+        plugin.write_extra_pages(dest, book, chapters)
     _write_pdf(dest, book, chapters, music, workdir, theme, plugin)
     return book
 
@@ -100,9 +107,16 @@ def _write_chapter_pages(dest: Path, book: dict, chapters: list[dict], music: di
             body=body,
             css_href="../../assets/tutor.css",
             canonical=f"https://www.rohanprasad.org/etc/tutor/{book['id']}/{chapter['id']}/",
-            extra_body='<script src="../../assets/metronome.js" defer></script>',
+            extra_body=_chapter_scripts(plugin),
         )
         write(dest / chapter["id"] / "index.html", html)
+
+
+def _chapter_scripts(plugin) -> str:
+    scripts = ['<script src="../../assets/metronome.js" defer></script>']
+    if plugin and hasattr(plugin, "chapter_scripts"):
+        scripts.extend(plugin.chapter_scripts())
+    return "\n  ".join(scripts)
 
 
 def _write_book_page(dest: Path, book: dict, plugin) -> None:

@@ -1,0 +1,105 @@
+id: meditation
+title: "Meditation & Breathwork: A Practical Course"
+subtitle: "Classical pranayama, modern breathwork, and holotropic theory, with mindfulness, compassion and open awareness"
+kicker: "Eight levels · about 70% breathwork, 30% meditation"
+instrument: "Breathwork and meditation"
+level: "Experienced meditator, mainly interested in breathing practices"
+audience: "experienced meditators interested in breathwork"
+pdf_name: meditation-course.pdf
+theme: site-apricot
+student: "Rohan Prasad (experienced meditator, mainly interested in breathing practices)"
+session_minutes: "10 min core daily + optional 20-30 min deeper sit"
+status: first-edition-draft
+version: 0.1
+chapters:
+  - id: chapter-1
+    number: 1
+    title: "Meet Your Breath: Awareness Before Control"
+    file: chapters/01-meet-your-breath.md
+    range: "Natural breathing, roughly 12-20 breaths per minute at rest"
+    workout: "10 min core: settle, belly breath, mindfulness of breathing · optional deeper sit 20-25 min with body scan"
+    summary: "Natural breath, belly and rib breathing, mindfulness of breathing."
+  - id: chapter-2
+    number: 2
+    title: "Downshifting: Box Breathing, the Physiological Sigh, and the Long Exhale"
+    file: chapters/02-downshifting.md
+    range: "Box breathing about 3-4 breaths per minute · cyclic sighing self-paced"
+    workout: "10 min core: box breathing + cyclic sighing · optional deeper sit 20-25 min"
+    summary: "Box breathing, cyclic sighing, the Stanford 2023 trial."
+  - id: chapter-3
+    number: 3
+    title: "Classical Calm: Ujjayi and Nadi Shodhana"
+    file: chapters/03-ujjayi-nadi-shodhana.md
+    range: "Ujjayi self-paced, slow · nadi shodhana about 4-6 rounds per minute"
+    workout: "10 min core: ujjayi + nadi shodhana · optional deeper sit 20-25 min"
+    summary: "Ocean breath, alternate nostril breathing, Vishnu mudra."
+  - id: chapter-4
+    number: 4
+    title: "Resonance: Coherence Breathing and the Body Scan"
+    file: chapters/04-resonance-body-scan.md
+    range: "About 4.5-6.5 breaths per minute · commonly 5.5-6"
+    workout: "10 min core: resonance breathing · optional deeper sit 25-30 min with body scan"
+    summary: "About 6 breaths per minute, personal pace, body scan."
+  - id: chapter-5
+    number: 5
+    title: "Activation: Kapalabhati and Bhastrika"
+    file: chapters/05-kapalabhati-bhastrika.md
+    range: "Kapalabhati about 1-2 sharp exhales per second · bhastrika moderate pace"
+    workout: "10 min core: gentle kapalabhati + slow bhastrika + calming close · optional deeper sit 20-25 min"
+    summary: "Skull-shining and bellows breath, with a safety gate."
+  - id: chapter-6
+    number: 6
+    title: "The Wim Hof Method, Safely"
+    file: chapters/06-wim-hof-method.md
+    range: "About 30-40 deep breaths per round · retention on empty lungs, self-paced"
+    workout: "10 min core: 3 gentle rounds · optional deeper sit 20-25 min"
+    summary: "Cyclic hyperventilation with retention, water and fainting warnings."
+  - id: chapter-7
+    number: 7
+    title: "Holotropic and Transformational Breathwork: Theory, Safety, and Solo Alternatives"
+    file: chapters/07-holotropic-transformational.md
+    range: "Gentle connected breathing, slightly deeper than normal, no pauses"
+    workout: "10 min core: gentle connected breathing + grounding · optional deeper sit 25-30 min"
+    summary: "Grof history, mechanisms, gentle connected breathing, when to find a facilitator."
+  - id: chapter-8
+    number: 8
+    title: "Retention, Compassion, and Open Awareness: Building Your Practice"
+    file: chapters/08-retention-compassion-open-awareness.md
+    range: "Short comfortable retentions, about 2-4 counts · slow pranayama ratios"
+    workout: "10 min core: slow pranayama with short retention + metta · optional deeper sit 25-30 min"
+    summary: "Gated kumbhaka, metta, open monitoring and inquiry, personal plan."
+cover:
+  kicker: "Meditation & Breathwork"
+  title: "Meditation & Breathwork"
+  subtitle: "A Practical Course"
+  deck: "Eight levels · about 70% breathwork, 30% meditation"
+  edition: "First edition draft · version 0.1"
+  blurb: "Classical pranayama, modern breathwork, and holotropic theory, with mindfulness, compassion and open awareness."
+  cite: "Start with the safety and contraindications chapter. This course is not medical care."
+  songs: "Every chapter has a 10-minute core practice, an optional deeper sit of 20-30 minutes, challenges, articles, videos, and a TED or TEDx talk."
+  toc:
+    - "Safety and Contraindications"
+    - "Course Roadmap"
+    - "Chapter 1. Meet Your Breath: Awareness Before Control"
+    - "Chapter 2. Downshifting: Box Breathing, the Physiological Sigh, and the Long Exhale"
+    - "Chapter 3. Classical Calm: Ujjayi and Nadi Shodhana"
+    - "Chapter 4. Resonance: Coherence Breathing and the Body Scan"
+    - "Chapter 5. Activation: Kapalabhati and Bhastrika"
+    - "Chapter 6. The Wim Hof Method, Safely"
+    - "Chapter 7. Holotropic and Transformational Breathwork: Theory, Safety, and Solo Alternatives"
+    - "Chapter 8. Retention, Compassion, and Open Awareness: Building Your Practice"
+front:
+  safety_title: Safety and Contraindications
+  roadmap_title: Course Roadmap
+landing:
+  hero_num: "8"
+  kicker: "Eight levels · about 70% breathwork, 30% meditation"
+  lead: "Classical pranayama, modern breathwork, and holotropic theory, with mindfulness, compassion and open awareness. About 70% breathwork and 30% complementary meditation."
+  safety_href: safety/
+  chips:
+    - text: Chapters 1–8 ready
+    - text: 10 min core daily
+    - text: Safety first
+      amber: true
+  roadmap_title: Course roadmap
+  roadmap_lead: "Suggested pacing: one chapter per week, with the 10-minute core daily. Move on when the exit checks feel easy. Spend longer on Chapters 5-8 if you like. See the safety page before Chapter 1, and again before Chapters 5, 6, 7 and 8."

@@ -58,16 +58,19 @@ jobs:
               collapsed = re.sub(r"\s+", " ", text).strip()
               return pages, collapsed
 
-          committed = Path("/tmp/committed-method-book.pdf")
-          rebuilt = Path("etc/tutor/xaphoon/xaphoon-method-book.pdf")
-          committed.write_bytes(
-              subprocess.check_output(["git", "show", "HEAD:etc/tutor/xaphoon/xaphoon-method-book.pdf"])
-          )
-          old_pages, old_text = pdf_info(committed)
-          new_pages, new_text = pdf_info(rebuilt)
-          if old_pages != new_pages or old_text != new_text:
-              raise SystemExit(
-                  f"PDF content drifted: committed {old_pages} pages, rebuilt {new_pages} pages"
+          pdfs = sorted(Path("etc/tutor").glob("*/*.pdf"))
+          if not pdfs:
+              raise SystemExit("no published tutor PDFs found")
+          for rebuilt in pdfs:
+              committed = Path("/tmp") / f"committed-{rebuilt.parent.name}.pdf"
+              committed.write_bytes(
+                  subprocess.check_output(["git", "show", f"HEAD:{rebuilt.as_posix()}"])
               )
-          print(f"PDF page count and text match ({new_pages} pages)")
+              old_pages, old_text = pdf_info(committed)
+              new_pages, new_text = pdf_info(rebuilt)
+              if old_pages != new_pages or old_text != new_text:
+                  raise SystemExit(
+                      f"{rebuilt}: PDF content drifted: committed {old_pages} pages, rebuilt {new_pages} pages"
+                  )
+              print(f"{rebuilt}: PDF page count and text match ({new_pages} pages)")
           PY
