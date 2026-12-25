@@ -31,7 +31,7 @@ Rohan
 
 **Graduation**
 
-It's hard to believe but in May I did graduate from UC Berkeley! I thouroughly enjoyed my time there, and I was especially grateful for this last year being in-person. ![](/assets/img/posts/2022-08-2022-07-semiannual-update/img01.png)  
+It's hard to believe but in May I did graduate from UC Berkeley! I thouroughly enjoyed my time there, and I was especially grateful for this last year being in-person. ![](/assets/img/posts/2022-08-2022-07-semiannual-update/img01.jpg)  
 
 
 Graduation was quite the riot. The stadium was unbearably hot, and the audio quality sucked. So all the famous people on-stage spoke to a fidgetty and distracted crowd of students on the field of Memorial Stadium. I had a great time nonetheless -- it was like a 6,000 person mixer! After graduation, I spent a week with my parents in Yosemite National Park.
@@ -68,7 +68,7 @@ Nonetheless, throughout the process I realized that academia is slow, solitary w
 
 I just moved to Taiwan! I'm teaching at an English "cram school" (after-school, supplementary education) called Schoolhouse Language Center in [Kaohsiung City](https://en.wikipedia.org/wiki/Kaohsiung) (pronounced: GAO-shiong). My friend from Berkeley, Leon, is also with me teaching at the same school.
 
-![](/assets/img/posts/2022-08-2022-07-semiannual-update/img03.png)
+![](/assets/img/posts/2022-08-2022-07-semiannual-update/img03.jpg)
 
 A lot people are thrown off to hear this update. People also sometimes confuse Taiwan with Thailand, Vietnam, or China. It's understandable. But Taiwan is a unique and remarkable island! Mandarin, English and Taiwanese are the main languages here. It's an incredibly safe and well-run democratic place. Public transport in the cities is extremely efficient, and there's a high-speed rail that runs from Taipei to Kaohsiung.  
 

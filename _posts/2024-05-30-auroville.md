@@ -35,13 +35,13 @@ Auroville brands itself as utopian society with free healthcare, free education,
 
 Even if Auroville exaggerates how great the town is, I can understand why people move there. It's a lot like a gated retirement community, or a private liberal arts college, except for adults of all ages. It's alright, if you can pay the price, which is very reasonable by Western standards, and when you compare Auroville to similar communities. Nonetheless, I wouldn't ever say that moving to such a community can drastically improve ones quality of life. It's just another place to be.
 
-![](/assets/img/posts/2024-05-auroville/img01.png)
+![](/assets/img/posts/2024-05-auroville/img01.jpg)
 the golden dome
-![](/assets/img/posts/2024-05-auroville/img02.png)
-![](/assets/img/posts/2024-05-auroville/img03.png)
+![](/assets/img/posts/2024-05-auroville/img02.jpg)
+![](/assets/img/posts/2024-05-auroville/img03.jpg)
 the making of red bricks, which are used all over Auroville
-![](/assets/img/posts/2024-05-auroville/img04.png)
+![](/assets/img/posts/2024-05-auroville/img04.jpg)
 farm for spirulina, the algae that has made Auroville millions
-![](/assets/img/posts/2024-05-auroville/img05.png)
+![](/assets/img/posts/2024-05-auroville/img05.jpg)
 the solar kitchen cafe
 

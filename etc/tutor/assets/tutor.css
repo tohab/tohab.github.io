@@ -123,7 +123,7 @@ h2 { font-size: 1.38rem; margin: 1.7rem 0 0.55rem; color: var(--text); }
 h3 { font-size: 1.12rem; margin: 1.15rem 0 0.4rem; }
 p, li { font-size: 1.03rem; }
 .lede { color: var(--text-light); }
-a { color: var(--theme); }
+a { color: var(--theme); overflow-wrap: anywhere; word-break: break-word; }
 a:hover, a:focus { color: var(--hover); }
 .btn {
   display: inline-block;
@@ -371,6 +371,7 @@ table.upper img { width: 74px; }
 }
 .score img, .score svg { width: 100%; height: auto; display: block; background: #ffffff; }
 .legend, .holemap { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.legend img, .holemap img { max-width: 100%; height: auto; }
 .note { color: var(--text-light); font-size: 0.95rem; }
 .section-nav {
   display: flex;

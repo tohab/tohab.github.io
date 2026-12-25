@@ -32,11 +32,11 @@ buffet-style restaurant, which is also all-vegan and open every day! 
 My
 friends, Don, Lily and Truman and I all went to a wonderful vegan
 late-night tea shop. They’re open till midnight and rest on
-Wednesdays. They have awesome noodles, a friendly ![](/assets/img/posts/2023-10-penghu-islands/img02.png)*laoban*,
+Wednesdays. They have awesome noodles, a friendly ![](/assets/img/posts/2023-10-penghu-islands/img02.jpg)*laoban*,
 and great books upstairs
 about all sorts of spiritual subjects.
 
-![](/assets/img/posts/2023-10-penghu-islands/img03.png)I went to a museum about early life in Penghu. I went by myself and I'm glad I did, because I go through museums at a blitz-pace (1 hour for 2 floors). I learned that Penghu has archeological remains that date even before Taiwan. But most people didn't settle in Penghu because they realized it's damn hard to grow anything there when it's so windy in the winter. Most people made voyages to greener pastures in Kaohsiung or Pingtung. Fruits and vegetables are still mostly shipped to Penghu from Kaohsiung.  
+![](/assets/img/posts/2023-10-penghu-islands/img03.jpg)I went to a museum about early life in Penghu. I went by myself and I'm glad I did, because I go through museums at a blitz-pace (1 hour for 2 floors). I learned that Penghu has archeological remains that date even before Taiwan. But most people didn't settle in Penghu because they realized it's damn hard to grow anything there when it's so windy in the winter. Most people made voyages to greener pastures in Kaohsiung or Pingtung. Fruits and vegetables are still mostly shipped to Penghu from Kaohsiung.  
 
 ![](/assets/img/posts/2023-10-penghu-islands/img04.png)
 
@@ -78,7 +78,7 @@ least with the people Mumin knew). Truman
 was a little scared off. I admired the kitesurfing from afar but had
 little desire to participate.
 
-![](/assets/img/posts/2023-10-penghu-islands/img05.png)![](/assets/img/posts/2023-10-penghu-islands/img06.png)
+![](/assets/img/posts/2023-10-penghu-islands/img05.jpg)![](/assets/img/posts/2023-10-penghu-islands/img06.jpg)
 On
 his break from the waves, Mumin told me about his life. He's Taiwanese and grew up in Taipei, but lived in
 America for 10 years doing college and his masters. Then
@@ -128,12 +128,12 @@ also other nearby islands. Maybe that has something to do with the
 
  
 
-![](/assets/img/posts/2023-10-penghu-islands/img07.png)Truman
+![](/assets/img/posts/2023-10-penghu-islands/img07.jpg)Truman
 and I pushed our way through the crowd. It wasn’t hard because
 people were sapped from the force of the Penghu sun. Inside
 the temple were three men dressed in red and gold gowns. Two
 were old and pudgy. One was
-young, relatively – maybe 40-50 years old. ![](/assets/img/posts/2023-10-penghu-islands/img08.png)They
+young, relatively – maybe 40-50 years old. ![](/assets/img/posts/2023-10-penghu-islands/img08.jpg)They
 all had blood flowing from their foreheads. They
 all were salivating. And they all looked like they were about to pass
 out. I was somewhat prepared for this but god, it was still
@@ -184,7 +184,7 @@ It sounded like an ideal childhood.
 **西嶼 (Shiyu)**.
 I only went past Baisha to the other islands once. 
 
-![](/assets/img/posts/2023-10-penghu-islands/img09.png)When
+![](/assets/img/posts/2023-10-penghu-islands/img09.jpg)When
 we gave up on taking the ferry to Niaoyu, Truman and I rode on his
 scooter out to where he was staying in Xiyu. Xiyu
 was beautiful. There are so many beaches there and natural sites.
@@ -232,7 +232,7 @@ should say a word about the
 *Penghu Lun’s* it’s
 predecessor, the Taihwa. 
 
-![](/assets/img/posts/2023-10-penghu-islands/img12.png)The
+![](/assets/img/posts/2023-10-penghu-islands/img12.jpg)The
 Taihwa was also often docked at the Kaohsiung port and to Lily, and
 another friend Penny, it sparked wonder and fascination. They dreamed
 one day it could take them to the far away island that is Penghu. It
@@ -251,7 +251,7 @@ beetelnut and oil. When you're on the boat, footing is unsteady in the
 subtlest of ways -- you can't quite tell which way the waves are going,
 but when you get on land things feel less sway-ey.
 
-![](/assets/img/posts/2023-10-penghu-islands/img13.png)![](/assets/img/posts/2023-10-penghu-islands/img14.png)On
+![](/assets/img/posts/2023-10-penghu-islands/img13.jpg)![](/assets/img/posts/2023-10-penghu-islands/img14.jpg)On
 the way back, I took an evening boat. I stood on top deck and other
 Kaohsiungers who went to Penghu for the long weekend. My friends Don and
 Lily watched the boat from Magong recede into the horizon. The sunset
