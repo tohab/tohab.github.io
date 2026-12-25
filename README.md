@@ -15,7 +15,7 @@ This fork of the **al-folio** theme powers [rohanprasad.org](https://www.rohanpr
 - `_config.yml` (site metadata, nav, toggles, permalinks)
 - `_pages/` (top-level pages)
 - `_posts/` (blog posts)
-- `_layouts/about.liquid` (home/about layout)
+- `_layouts/home.liquid` (home layout)
 - `_sass/_base.scss` (typography + profile styling)
 - `_sass/_layout.scss` (collapsible panels + layout)
 - `scripts/localize_images.py` (download + relink remote images)
@@ -27,7 +27,7 @@ This fork of the **al-folio** theme powers [rohanprasad.org](https://www.rohanpr
 ## Where to Edit What
 
 - Navigation labels/URLs: `_config.yml`
-- About page layout + profile image wrapping: `_layouts/about.liquid` + `_sass/_base.scss`
+- Home page layout: `_layouts/home.liquid` + `_sass/_home.scss`
 - Collapsible panel styling/behavior: `_sass/_layout.scss` + `assets/js/collapsible-panels.js`
 - Footnote tooltips: `assets/js/footnotes.js` + `_sass/_layout.scss`
 - Blog hover previews: `_includes/scripts/blog_hover_preview.liquid` + `assets/js/blog-hover-previews.js`
@@ -71,7 +71,7 @@ It puts mise's Ruby on PATH if your shell hasn't loaded it, rebuilds the tag/yea
 - Livereload watches `_pages`, `_posts`, `_sass`, `_layouts`, `_includes`, `_data`, and most assets. Restart the server if you touch `_config.yml` or `_plugins`.
 - Stop with `Ctrl+C`. If you see stale layouts, run `bundle exec jekyll clean` before restarting.
 
-**Docker option:** `docker compose up --build` uses the same Ruby version and locked gems, generates archives, and serves on `http://127.0.0.1:8080` with livereload. Rebuild the image after changing the Gemfile or lockfile. Restart after changing `_config.yml` or `_plugins`. The compatibility `docker-compose-slim.yml` uses the same build.
+**Docker option:** `docker compose up --build` uses the same Ruby version and locked gems, generates archives, and serves on `http://127.0.0.1:8080` with livereload. Rebuild the image after changing the Gemfile or lockfile. Restart after changing `_config.yml` or `_plugins`.
 
 ### Build and release checks
 
@@ -244,7 +244,7 @@ Password-protected essays are encrypted before publication; keep plaintext draft
 
 - `_pages/*.md` drive navigation. The front matter `permalink` decides the URL (`permalink: /about/`, `permalink: /blog/`, etc.).
 - `_pages/blog.md` lists posts and surfaces inline preview cards; `_pages/work.md`, `_pages/art.md`, etc. each call into layouts under `_layouts/`.
-- The home/about layout (`_layouts/about.liquid`) wraps the profile image and page content in `.about-content.clearfix` so text wraps beside the floated image and then expands full-width once it clears the image. Adjust float direction via `profile.align` in front matter and sizing in `_sass/_base.scss` (`.profile`).
+- The home page (`_pages/about.md`) uses `_layouts/home.liquid` and `_data/home.yml`.
 - `_projects` and `_news` behave like mini-blogs using their own layouts; drop Markdown files with the relevant metadata.
 - Unused al-folio sample pages (`cv`, `teaching`, `repositories`, `publications`, `projects`/`/art/`, `news`, `dropdown`) are kept with `published: false`. Remove that line once a page has real content. `_data/cv.yml`, `_data/repositories.yml` and `_bibliography/papers.bib` still hold the theme's sample data.
 - The Red Cedar Grove listing is unpublished after the January 1, 2027 room was filled. `_pages/rcg.md` and `_pages/rcg-apply.html` stay in the repo with `published: false`, and `assets/rcg/` is excluded in `_config.yml`. To spin up a future search: update the listing copy, remove those `published: false` flags, and remove `assets/rcg/` from `exclude`. Preview the unpublished pages locally with `bin/serve --unpublished`; restore the listing photos as well by temporarily dropping the `assets/rcg/` exclude.
