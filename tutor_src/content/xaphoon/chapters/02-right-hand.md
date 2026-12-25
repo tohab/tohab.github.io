@@ -8,7 +8,7 @@ range_low: C4
 range_high: D5
 workout: "25–30 min"
 focus: "low seal, half-hole, subtone"
-lead: "The left hand can already sing. Now the **right hand** has to seal, including the low pinky."
+lead: "Left hand can already sing. Now the **right hand** has to seal, including the low pinky."
 sections:
   - id: descent
     label: Descent
@@ -27,7 +27,7 @@ sections:
 ## One hole at a time, G4 down to C4 {#descent}
 
 
-Leave the left hand down. Add **6**, then **7**, then **8**, then **9**. The highlighted rings show only what changed.
+Leave the left hand down. Add **6**, then **7**, then **8**, then **9**. Highlighted rings show only what changed.
 
 
 :::cards
@@ -58,16 +58,16 @@ K:C
 ## Twisted holes, pinky, and the open palm {#seal}
 
 
-Holes **4 and 5** are already old news from Chapter 1, but low notes punish a lazy seal. Right ring **8** and pinky **9** are the usual leak on C4 [[C4 · 123456789]].
+Holes **4 and 5** are already old news from Chapter 1. Low notes still punish a lazy seal. Right ring **8** and pinky **9** are the usual leak on C4 [[C4 · 123456789]].
 
 
 :::trap
-A saxophonist squeezes when a low note fails. On open holes, squeeze **breaks** the seal. Flatten the pad, feel the rim, and let the right thumb only support.
+A saxophonist squeezes when a low note fails. On open holes, squeeze **breaks** the seal. Flatten the pad. Feel the rim. Right thumb only supports.
 :::
 
 
 :::check
-Play C4, then lift only hole 9. If D4 was already leaking, the C was never closed. Check the pinky from the side: the hole should disappear.
+Play C4, then lift only hole 9. If D4 was already leaking, the C was never closed. Check the pinky from the side. The hole should disappear.
 :::
 
 
@@ -82,11 +82,11 @@ Play C4, then lift only hole 9. If D4 was already leaking, the C was never close
 :::
 
 
-C♯4 is [[C#4 · 12345678|]]. Roll, slide, or flick — pick **one** landing and keep it. A half-hole that wanders makes a quarter-tone, not a leading tone.
+C♯4 is [[C#4 · 12345678|]]. Roll, slide, or flick. Pick **one** landing and keep it. A wandering half-hole makes a quarter-tone, not a leading tone.
 
 
 :::tip
-D♯4 / E♭4 is [[D#4 · 1234567-9]]. Close the pinky on an otherwise E4 fingering, then use **slightly less lip pressure**. The chart says so, and the tuner will agree.
+D♯4 / E♭4 is [[D#4 · 1234567-9]]. Close the pinky on an otherwise E4 fingering, then use **slightly less lip pressure**. The chart says so. The tuner will agree.
 :::
 
 
@@ -106,7 +106,7 @@ K:C
 :::
 
 
-Low notes want a warmer voicing. **Subtone** is air with less core, not a collapsed embouchure. Keep the pitch from going sharp as you soften, and do not choke the reed when you return to a full tone.
+Low notes want a warmer voicing. **Subtone** is air with less core, not a collapsed embouchure. Keep the pitch from going sharp as you soften. Do not choke the reed when you return to a full tone.
 
 
 :::try_this
@@ -117,7 +117,7 @@ Hold C4 on a drone. Play **pp** subtone, then open to **mf** without a scoop. If
 ## Public-domain songs in range {#songs}
 
 
-Amazing Grace in **F** sits from **C4 to C5** and uses the B♭ of the key signature. Loch Lomond in **F** spans a ninth, **C4 to D5**.
+Amazing Grace in **F** sits from **C4 to C5** and uses the B♭ of the key signature. Loch Lomond in **F** spans a ninth: **C4 to D5**.
 
 
 :::score slug=ch2-amazing-grace-f title="Amazing Grace in F"
@@ -155,7 +155,7 @@ K:F
 
 
 :::tip
-A short **G-major** Amazing Grace excerpt sits at **D4–D5**. The key signature asks for F♯, even though this phrase never lands on it. Chapter 3 teaches the F♯4 cross-fingering [[F#4 · 12345-78-]].
+A short **G-major** Amazing Grace excerpt sits at **D4–D5**. The signature asks for F♯. This phrase never lands on it. Chapter 3 teaches the F♯4 cross-fingering [[F#4 · 12345-78-]].
 :::
 
 
@@ -238,7 +238,7 @@ note: If the pinky fatigues, stop. A tired hole 9 is an open hole.
 ## Optional challenges {#challenges}
 
 
-These are optional. They do not introduce new fingerings. Chapter 2 adds [[F4 · 123456---]], [[E4 · 1234567--]], [[D4 · 12345678-]], [[C4 · 123456789]], the half-hole [[C#4 · 12345678|]] and [[Eb4 · 1234567-9]].
+Optional. No new fingerings. Chapter 2 adds [[F4 · 123456---]], [[E4 · 1234567--]], [[D4 · 12345678-]], [[C4 · 123456789]], the half-hole [[C#4 · 12345678|]] and [[Eb4 · 1234567-9]].
 
 
 :::try_this

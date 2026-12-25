@@ -8,7 +8,7 @@ range_low: C4
 range_high: B5
 workout: "30 min"
 focus: "every accidental C4–F5 at tempo, cross-finger timing, chromatic line"
-lead: "Every accidental from C4 to F5 is already known. This chapter puts them in chromatic order, at tempo, and carries the chromatic line up into the second register."
+lead: "Every accidental from C4 to F5 is already known. This chapter lines them up chromatically, at tempo, and carries the line into the second register."
 sections:
   - id: chromatic
     label: Chromatic
@@ -22,7 +22,7 @@ sections:
     label: Practice
 ---
 
-The chromatic scale on this instrument is a sequence of different finger problems: a half-hole, a pinky plus lip, two cross-fingerings, a thumb lift, and a hole-1 lift. Playing it evenly means each of those problems takes the same amount of time. This chapter does not add fingerings. It asks for **evenness**.
+On paper, a chromatic scale looks orderly. On a Xaphoon, it is mildly unhinged: a half-hole, a pinky-plus-lip negotiation, two cross-fingerings, a thumb lift, and a hole-1 lift, all pretending to be cousins. No new fingerings here. Just **evenness**. Six different finger problems, one exact clock.
 
 
 ## The chromatic map, C4 to F5 {#chromatic}
@@ -68,14 +68,14 @@ D ^C C3 z3| C2 E2 ^F2 A2| _B2 c2 ^c2 _e2| e2 f2 e2 c2|
 
 
 :::trap
-Three places usually rush or drag: the half-hole C♯4, the lip-adjusted D♯4, and the thumb leaving on C♯5. Record one slow chromatic scale and listen for those three notes arriving late or out of tune.
+Three places usually rush or drag: half-hole C♯4, lip-adjusted D♯4, and the thumb leaving on C♯5. Record one slow chromatic scale. Listen for those three notes arriving late or out of tune.
 :::
 
 
 ## Cross-finger timing {#timing}
 
 
-A cross-fingering changes several holes at once. If one hole moves early, a short unwanted pitch leaks out. Practise the change as a single motion, first slowly, then in rhythm.
+A cross-fingering moves several holes at once. One early hole leaks a short unwanted pitch. Practise the change as one motion. Slow first. Then in rhythm.
 
 
 :::score slug=ch6-cross-timing title="Cross-finger timing · B♭4–B4, F4–F♯4, G4–G♯4"
@@ -95,7 +95,7 @@ _B2=B2 c2=B2 _B2A2 G2^F2| F2^F2 G2^G2 A2 ^c2 d2 c2|
 ### Chromatic line into the second register
 
 
-From F5 the line continues F♯5, G5, G♯5, A5, B♭5, B5. F♯5 and G5 share [[G5 · -23456789]], and G♯5 is the half-hole [[G#5 · -2345678|]].
+From F5 the line continues F♯5, G5, G♯5, A5, B♭5, B5. F♯5 and G5 share [[G5 · -23456789]]. G♯5 is the half-hole [[G#5 · -2345678|]].
 
 
 :::score slug=ch6-chromatic-upper title="Chromatic line, E5 to B5"
@@ -113,7 +113,7 @@ e2 ^f2 ^g2 _b2| b2 _b2 ^g2 ^f2| e2 f2 e2 d2| c8|
 
 
 :::tip
-On G♯5, the half-hole is on hole 9, the same finger as the low C♯4 half-hole. Use the same landing you chose in Chapter 2.
+On G♯5 the half-hole is on hole 9, same finger as the low C♯4 half-hole. Use the landing you chose in Chapter 2.
 :::
 
 
@@ -123,7 +123,7 @@ On G♯5, the half-hole is on hole 9, the same finger as the low C♯4 half-hole
 ### Greensleeves, continued in E minor
 
 
-The same traditional tune, a whole step above the D minor setting in Chapter 4. The refrain now reaches **G5** [[G5 · -23456789]], and the leading tone is **D♯4** [[D#4 · 1234567-9]], the pinky-plus-lip note. Range **E4–G5**. Chords **Em, D, G, B7**.
+Same traditional tune, a whole step above the D minor setting in Chapter 4. Refrain now reaches **G5** [[G5 · -23456789]]. Leading tone: **D♯4** [[D#4 · 1234567-9]], the pinky-plus-lip note. Range **E4–G5**. Chords **Em, D, G, B7**.
 
 
 :::score slug=ch6-greensleeves-em title="Greensleeves in E minor"
@@ -145,7 +145,7 @@ K:Em
 ### Wayfaring Stranger in E minor
 
 
-American folk song, public domain, from the setting in **The Public Domain Song Anthology**. A minor pentatonic melody, **E4–D5**, good for long tones and for checking that the minor colour stays steady. The printed meter changes are written here in 4/4; the note values are unchanged, and the rests at the ends of phrases take the place of the printed short bars. Chords **Em, Am, B7, C, G**.
+American folk song, public domain, from **The Public Domain Song Anthology**. A minor pentatonic melody, **E4–D5**. Good for long tones, and for checking that the minor colour stays steady. Printed meter changes are written here in 4/4. Note values unchanged. Rests at phrase ends take the place of the printed short bars. Chords **Em, Am, B7, C, G**.
 
 
 :::score slug=ch6-wayfaring title="Wayfaring Stranger in E minor"

@@ -8,7 +8,7 @@ range_low: C4
 range_high: F5
 workout: "30 min"
 focus: "thumb 2, sharps, scales"
-lead: "The first register finishes here. **Thumb hole 2** becomes a moving tone hole, and the sharp keys stop being a surprise."
+lead: "First register finishes here. **Thumb hole 2** becomes a moving tone hole. Sharp keys stop being a surprise."
 sections:
   - id: map
     label: Compass
@@ -29,7 +29,7 @@ sections:
 ## Finish the C4–F5 map {#map}
 
 
-New colors: **F♯4, G♯4, C♯5, E♭5, E5, F5**. C♯5 is [[C#5 · 1-345----]] — hole **2 is open**. D5 is [[D5 · 1--------]]. E♭5 is [[Eb5 · -2345----]] — hole **1** lifts and the thumb returns.
+New colors: **F♯4, G♯4, C♯5, E♭5, E5, F5**. C♯5 is [[C#5 · 1-345----]]. Hole **2 is open**. D5 is [[D5 · 1--------]]. E♭5 is [[Eb5 · -2345----]]. Hole **1** lifts and the thumb returns.
 
 
 :::cards
@@ -43,14 +43,14 @@ New colors: **F♯4, G♯4, C♯5, E♭5, E5, F5**. C♯5 is [[C#5 · 1-345----]
 
 
 :::trap
-Left thumb leaves hole 2 **as a tone hole**. It is not hunting for a phantom octave key. If C♯5 or D5 cracks, the thumb uncovered late or the index leaked.
+Left thumb leaves hole 2 **as a tone hole**. It is not hunting a phantom octave key. If C♯5 or D5 cracks, the thumb uncovered late or the index leaked.
 :::
 
 
 ## Intervals across the break {#break}
 
 
-Octaves first: **C4–C5, D4–D5, E4–E5, F4–F5**. Same air, new length of tube. Then thirds, fourths, fifths, and sixths, straight and swung, slurred and crisp.
+Octaves first: **C4–C5, D4–D5, E4–E5, F4–F5**. Same air. New length of tube. Then thirds, fourths, fifths, and sixths: straight and swung, slurred and crisp.
 
 
 :::score slug=ch3-octaves title="Octaves across the break"
@@ -106,7 +106,7 @@ Read the signature before the first note. **C** has none. **G** adds F♯. **D**
 
 
 :::tip
-Finger-pad fluency means the accidental is already under the finger before the beat. Cross-fingerings fail when the hand waits to see the sharp.
+Finger-pad fluency: the accidental is already under the finger before the beat. Cross-fingerings fail when the hand waits to see the sharp.
 :::
 
 
@@ -171,14 +171,14 @@ K:Emin
 
 
 :::try_this
-Take a B♭ or E♭ sax shape you know by heart and name the **concert** pitches. Then play those concert pitches here, from C4 to F5. The page is already sounding.
+Take a B♭ or E♭ sax shape you know by heart. Name the **concert** pitches. Play those concert pitches here, from C4 to F5. The page is already sounding.
 :::
 
 
 ## Pentatonics and the three minor scales {#scales}
 
 
-Every engraved pitch stays inside **C4–F5**. Where a full octave would climb past F5, the fragment is labeled.
+Every engraved pitch stays inside **C4–F5**. If a full octave would climb past F5, the fragment is labeled.
 
 
 :::score slug=ch3-pentatonic-g-em title="G major / E minor pentatonic"
@@ -325,7 +325,7 @@ K:G
 :::
 
 
-Danny Boy in F does **not** stay inside C4–F5. The published climax is **A5**. The first strain below stays **D4–D5**. The upper strain waits for Chapters 5 and 8.
+Danny Boy in F does **not** stay inside C4–F5. Published climax: **A5**. The first strain below stays **D4–D5**. The upper strain waits for Chapters 5 and 8.
 
 
 :::score slug=ch3-danny-boy-strain title="Danny Boy · first strain in F"
@@ -351,7 +351,7 @@ These heads stay off the page. Use a legal lead sheet you already own.
 
 **What a Wonderful World** (Louis Armstrong) fits **F major, C4–F5**. Practice the low-to-top connection and the long lyric line.
 
-**The Moon Represents My Heart** (月亮代表我的心) wants **F major, C4–A5**, or **G major, D4–B5**. Save it until Chapter 5 unlocks the upper register.
+**The Moon Represents My Heart** (月亮代表我的心) wants **F major, C4–A5**, or **G major, D4–B5**. Save it until Chapter 5 opens the upper register.
 :::
 
 
@@ -396,7 +396,7 @@ note: Roadmap next: Chapter 4 takes Greensleeves and Auld Lang Syne into sharper
 ## Optional challenges {#challenges}
 
 
-These are optional. They do not introduce new fingerings. Chapter 3 finishes the first register with [[F#4 · 12345-78-]], [[G#4 · 1234-67--]], [[C#5 · 1-345----]], [[Eb5 · -2345----]], [[E5 · -2-------]] and [[F5 · ---------]].
+Optional. No new fingerings. Chapter 3 finishes the first register with [[F#4 · 12345-78-]], [[G#4 · 1234-67--]], [[C#5 · 1-345----]], [[Eb5 · -2345----]], [[E5 · -2-------]] and [[F5 · ---------]].
 
 
 :::try_this

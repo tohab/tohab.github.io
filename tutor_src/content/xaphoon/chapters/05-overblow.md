@@ -8,7 +8,7 @@ range_low: C4
 range_high: B5
 workout: "30 min"
 focus: "12th overblow, hole 1 vent, F♯5 lip drop, legato across registers"
-lead: "The cylindrical bore overblows at the twelfth, not the octave. This chapter opens F♯5 to B5 and teaches the voicing that gets there without a squeak."
+lead: "Cylindrical bore. First overblow is the twelfth, not the octave. This chapter opens F♯5 to B5 and the voicing that gets there without a squeak."
 sections:
   - id: overblow
     label: Overblow
@@ -22,9 +22,9 @@ sections:
     label: Practice
 ---
 
-On saxophone the octave key selects the second harmonic, an octave above. The Xaphoon is a closed cylindrical pipe, so the first overblow is the **third harmonic, a twelfth above** the fundamental, as on a clarinet. There is no octave key. The official fingering instructions say to take the mouthpiece a little further in and increase lip pressure a little, and the two-page chart labels this range **“second register — use higher overtone.”**
+On saxophone the octave key selects the second harmonic, an octave above. The Xaphoon is a closed cylindrical pipe. First overblow: the **third harmonic, a twelfth above** the fundamental, as on a clarinet. No octave key. Official fingering instructions: take the mouthpiece a little further in and increase lip pressure a little. The two-page chart labels this range **“second register — use higher overtone.”**
 
-This chapter adds six notes: **F♯5, G5, G♯5, A5, B♭5 and B5**. C6 waits for Chapter 8.
+Six new notes: **F♯5, G5, G♯5, A5, B♭5 and B5**. C6 waits for Chapter 8.
 
 
 ## The second-register map {#overblow}
@@ -40,24 +40,24 @@ This chapter adds six notes: **F♯5, G5, G♯5, A5, B♭5 and B5**. C6 waits fo
 :::
 
 
-Two facts from the chart matter more than the finger patterns:
+Two chart facts matter more than the finger patterns:
 
-**F♯5 and G5 share one fingering**, [[G5 · -23456789]]. F♯5 is the same fingering with **less lip pressure**. The pitch difference is embouchure, not fingers.
+**F♯5 and G5 share one fingering**, [[G5 · -23456789]]. F♯5 is that fingering with **less lip pressure**. Pitch difference: embouchure, not fingers.
 
-**Hole 1 is open from F♯5 through A5, and closed again for B♭5 and B5.** Treat hole 1 as the register vent at the bottom of the second register, and expect it to come back down as the register climbs.
+**Hole 1 is open from F♯5 through A5, and closed again for B♭5 and B5.** Hole 1 is the register vent at the bottom of the second register. Expect it to close again as the register climbs.
 
 The chart also notes that the right little finger is used only to support the instrument above G.
 
 
 :::trap
-The sax reflex is to add octave key and keep the same fingering. Here the upper fingering is a different shape, and the voicing does the octave key's job. If F♯5 or G5 cracks down to the lower register, the lip is too loose or the mouthpiece is too far out. If it squeaks to a higher squeal, you are biting. Aim for a firm but flexible lower lip.
+Sax reflex: add octave key, keep the same fingering. Here the upper fingering is a different shape, and voicing does the octave key's job. If F♯5 or G5 cracks down to the lower register, the lip is too loose or the mouthpiece is too far out. If it squeaks to a higher squeal, you are biting. Aim for a firm but flexible lower lip.
 :::
 
 
 ## Finding the overblow
 
 
-Start from notes you already own. Slur from the lower note to its twelfth without tonguing, and listen for the register change to happen on the air.
+Start from notes you already own. Slur to the twelfth. No tongue. Listen for the register to change on the air.
 
 
 :::score slug=ch5-twelfths title="Twelfths into the second register"
@@ -74,13 +74,13 @@ b2 a2| g2 ^f2| g a b a| g4|
 :::
 
 
-The last bar touches C6 only as a preview. Leave it until Chapter 8 if it does not speak cleanly.
+Last bar touches C6 only as a preview. Leave it until Chapter 8 if it does not speak cleanly.
 
 
 ### F♯5 against G5: lip only
 
 
-Hold the fingering [[G5 · -23456789]] and move between F♯5 and G5 with the lip alone. Then alternate F♯5 with F5 [[F5 · ---------]] so the ear hears the semitone.
+Hold [[G5 · -23456789]] and move between F♯5 and G5 with the lip alone. Then alternate F♯5 with F5 [[F5 · ---------]] so the ear hears the semitone.
 
 
 :::score slug=ch5-fsharp-g title="F♯5 and G5 on one fingering"
@@ -98,14 +98,14 @@ K:G
 
 
 :::tip
-Check F♯5 on a tuner. If it sits sharp, relax the lip a little more before you change anything else. The chart's note is “less lip pressure,” not a different fingering.
+Check F♯5 on a tuner. Sharp? Relax the lip a little more before you change anything else. The chart says “less lip pressure,” not a different fingering.
 :::
 
 
 ## Hole 1 and the climb to B5 {#vent}
 
 
-From A5 [[A5 · -2345678-]] to B♭5 [[Bb5 · 1234567--]], hole 1 closes and most of the lower hand returns. From B♭5 to B5 [[B5 · 123456---]], hole 7 lifts. Practise the seam slowly.
+From A5 [[A5 · -2345678-]] to B♭5 [[Bb5 · 1234567--]], hole 1 closes and most of the lower hand returns. From B♭5 to B5 [[B5 · 123456---]], hole 7 lifts. Practise that seam slowly.
 
 
 :::score slug=ch5-upper-scale title="Second register, F♯5 to B5"
@@ -125,7 +125,7 @@ K:C
 ### Legato across the register seam
 
 
-The seam is between F5 [[F5 · ---------]] and F♯5. Slur it in both directions. Keep the air speed steady and let the voicing change the register.
+The seam sits between F5 [[F5 · ---------]] and F♯5. Slur it both ways. Air speed stays steady. Voicing changes the register.
 
 
 :::score slug=ch5-seam-legato title="Legato across the F5–F♯5 seam"
@@ -148,7 +148,7 @@ K:G
 ### Auld Lang Syne in C
 
 
-Same traditional tune as Chapter 4, a fourth higher. The chorus now peaks on **A5** [[A5 · -2345678-]], so the line crosses from the first register into the second register and back. Range **G4–A5**. Chords **C, F, G7, Am**.
+Same traditional tune as Chapter 4, a fourth higher. Chorus peaks on **A5** [[A5 · -2345678-]], so the line crosses into the second register and back. Range **G4–A5**. Chords **C, F, G7, Am**.
 
 
 :::score slug=ch5-auld-lang-syne-c title="Auld Lang Syne in C, into the second register"
@@ -171,9 +171,9 @@ K:C
 ### Shenandoah in B♭
 
 
-American folk song, 19th century, public domain. In B♭ the melody runs from **F4 to B♭5**, and the peak B♭5 is [[Bb5 · 1234567--]]. The long notes are the point: one breath per phrase, and the register change inside the phrase must not bump.
+American folk song, 19th century, public domain. In B♭ the melody runs **F4 to B♭5**. Peak B♭5 is [[Bb5 · 1234567--]]. Long notes are the point: one breath per phrase. The register change inside the phrase must not bump.
 
-The source prints changing meters (4/4, 3/4 and 2/4). The durations below are unchanged, but the tune is barred in 3/4, with ties where a note crosses a barline, because the score engraver reads one meter per tune.
+The source prints changing meters (4/4, 3/4 and 2/4). Durations below are unchanged. The tune is barred in 3/4, with ties where a note crosses a barline, because the score engraver reads one meter per tune.
 
 
 :::score slug=ch5-shenandoah-bb title="Shenandoah in B♭"
@@ -195,7 +195,7 @@ K:Bb
 
 
 :::trap
-B♭5 uses a closed hole 1, unlike G5 and A5 below it. If the peak drops to the lower register, check that hole 1 is fully closed and that the lip pressure came back up after A5.
+B♭5 uses a closed hole 1, unlike G5 and A5 below it. If the peak drops to the lower register, check that hole 1 is fully closed and that lip pressure came back up after A5.
 :::
 
 

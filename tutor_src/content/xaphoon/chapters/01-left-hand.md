@@ -8,7 +8,7 @@ range_low: G4
 range_high: D5
 workout: "25–30 min"
 focus: "seal, B4 cross-fingering"
-lead: "You already hear pitch. This chapter retrains the **left hand** for open holes, then locks **G4–D5**."
+lead: "Pitch is already yours. This chapter retrains the **left hand** for open holes, then locks **G4–D5**."
 sections:
   - id: transfer
     label: Transfer
@@ -29,10 +29,10 @@ sections:
 ## What actually changes from saxophone {#transfer}
 
 
-The horn is in **concert C**. A written C sounds C. Leave the B♭ and E♭ habits at the door for a page or two.
+The horn is in **concert C**. Written C sounds C. Park the B♭ and E♭ habits for a page or two.
 
 
-There is **no octave key**. Hole 2 is the left thumb on the back, and it is a tone hole. The bore is cylindrical, so the first overblow speaks at the **12th**, like a clarinet, not the octave.
+**No octave key**. Hole 2 is the left thumb on the back. It is a tone hole. Cylindrical bore. First overblow speaks at the **12th**, like a clarinet, not the octave.
 
 
 :::trap
@@ -48,7 +48,7 @@ Pads used to forgive you. Skin does not.
 ## Seal first, then finger {#seal}
 
 
-Cover each hole with the **pad of the finger**, not the tip. Feel the rim. Extra squeeze spreads the flesh and opens a leak at the edge.
+Cover each hole with the **pad of the finger**, not the tip. Feel the rim. Extra squeeze spreads the flesh. A leak opens at the edge.
 
 
 :::cards from_previous=true
@@ -62,12 +62,12 @@ Cover each hole with the **pad of the finger**, not the tip. Feel the rim. Extra
 
 
 :::check
-Play **G4** [[G4 · 12345----]]. If the tone is airy, roll the left ring and pinky onto holes **4** and **5**. Those holes sit twisted; a sax-flat finger misses the rim.
+Play **G4** [[G4 · 12345----]]. Airy tone? Roll the left ring and pinky onto holes **4** and **5**. Those holes sit twisted. A sax-flat finger misses the rim.
 :::
 
 
 :::try_this
-Hold G4 against a drone. Bend the pitch down a quarter-step with the jaw, then return. If you cannot bend, you are biting. If the note cracks upward, a hole is leaking.
+Hold G4 against a drone. Bend down a quarter-step with the jaw, then return. No bend means you are biting. A crack upward means a hole is leaking.
 :::
 
 
@@ -77,7 +77,7 @@ Hold G4 against a drone. Bend the pitch down a quarter-step with the jaw, then r
 Long tones first. Four counts. Then the taper.
 
 
-Play **p < f > p** on G4, A4, and D5 against a tuner. Then **ff > pp** on B♭4. Keep the pitch still while the dynamic moves. Breath attack, then a clean tongue: the air starts the note; the tongue only shapes it.
+Play **p < f > p** on G4, A4, and D5 against a tuner. Then **ff > pp** on B♭4. Pitch stays still. Dynamic moves. Breath attack, then a clean tongue: air starts the note; the tongue only shapes it.
 
 
 :::score slug=ch1-dorian-walk title="Dorian walk · G4–D5"
@@ -106,7 +106,7 @@ A4 is **1234-----**. The chromatic list on xaphoon.com once printed `A234-----` 
 ## B4 is a timed cross-fingering {#b4}
 
 
-B♭4 is [[Bb4 · 123------]]. B4 is [[B4 · 12-45----]]. Open **3**, close **4 and 5**, and do it as one gesture.
+B♭4 is [[Bb4 · 123------]]. B4 is [[B4 · 12-45----]]. Open **3**, close **4 and 5**. One gesture.
 
 
 :::cards
@@ -178,7 +178,7 @@ K:G
 
 
 :::score slug=ch1-swing-riff title="G Dorian swing riff" swing=true
-Swing the 8ths. Accent the offbeats. B♭4 is the blue third; B4 is the leading snap into C5.
+Swing the 8ths. Accent the offbeats. B♭4 is the blue third. B4 is the leading snap into C5.
 
 ```abc
 X:1
@@ -214,7 +214,7 @@ K:G
 
 
 :::try_this
-Sing a B♭ concert phrase you know, then play the same sounding pitches here. Concert C means the shape in your ear is the shape on the page.
+Sing a B♭ concert phrase you know, then play the same sounding pitches here. Concert C: the shape in your ear is the shape on the page.
 :::
 
 
@@ -239,11 +239,11 @@ note: Stop while the seal is still honest. Tired fingers leak first.
 ## Optional challenges {#challenges}
 
 
-These are optional. They do not introduce new fingerings. Chapter 1 covers [[G4 · 12345----]], [[A4 · 1234-----]], [[Bb4 · 123------]], the cross-fingering [[B4 · 12-45----]], [[C5 · 12-------]] and [[D5 · 1--------]].
+Optional. No new fingerings. Chapter 1 covers [[G4 · 12345----]], [[A4 · 1234-----]], [[Bb4 · 123------]], the cross-fingering [[B4 · 12-45----]], [[C5 · 12-------]] and [[D5 · 1--------]].
 
 
 :::try_this
-**Challenge 1 · B4 cross-fingering, displaced accents.** Play the line below at ♩=96, then ♩=112. Accent the second eighth of beats 2 and 4, so the accent lands off the beat. The accents are not printed; place them yourself. Pass when B4 speaks with no grace-note blip from a late hole 4 or 5, and the accents do not pull the pulse.
+**Challenge 1 · B4 cross-fingering, displaced accents.** Play the line below at ♩=96, then ♩=112. Accent the second eighth of beats 2 and 4, so the accent lands off the beat. Accents are not printed. Place them yourself. Pass when B4 speaks with no grace-note blip from a late hole 4 or 5, and the accents do not pull the pulse.
 :::
 
 
@@ -262,5 +262,5 @@ A2 B2 c2 d2| c2 B2 A2 G2| B2 c2 B2 A2| G8|
 
 
 :::try_this
-**Challenge 2 · Dorian walk, pp, from memory.** Play the Chapter 1 Dorian walk from memory at ♩=72, entirely at **pp**, without letting G4 or A4 go airy. Then play it again at **ff** and compare the pitch of B♭4 on a tuner. Pass when B♭4 stays within a few cents between the two dynamics and no note drops out at pp.
+**Challenge 2 · Dorian walk, pp, from memory.** Play the Chapter 1 Dorian walk from memory at ♩=72, entirely at **pp**, without letting G4 or A4 go airy. Then play it again at **ff** and compare B♭4 on a tuner. Pass when B♭4 stays within a few cents between the two dynamics and no note drops out at pp.
 :::
