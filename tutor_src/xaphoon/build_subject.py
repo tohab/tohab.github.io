@@ -12,12 +12,12 @@ from weasyprint import HTML
 from tutor_src.engine.parser import parse_chapter
 from tutor_src.lib.abc import abc_to_lilypond, parse_abc
 from tutor_src.lib.chapter_render import render_chapter
-from tutor_src.lib.diagrams import changed_holes, fingering_svg, hole_map_svg, legend_svg
+from tutor_src.lib.diagrams import changed_holes, fingering_svg, hole_map_svg, legend_svg, set_palette
 from tutor_src.lib.generic_book import pdf_css
 from tutor_src.lib.html import page, write
 from tutor_src.lib.lilypond import render_lilypond, score
-from tutor_src.lib.markup import plain_text
-from tutor_src.lib.theme import theme_from_book, theme_style_tag
+from tutor_src.lib.markup import plain_text, render_inline
+from tutor_src.lib.theme import diagram_palette, render_cover, theme_from_book, theme_style_tag
 from tutor_src.lib.components import chapter_nav
 from tutor_src.xaphoon.fingerings import (
     CHART_LOW,
@@ -36,6 +36,8 @@ SRC = ROOT / "tutor_src" / "content" / "xaphoon"
 def build(out_root: Path, workdir: Path) -> dict:
     assert_verified()
     book = yaml.safe_load((SRC / "book.yaml").read_text(encoding="utf-8"))
+    theme = theme_from_book(book)
+    set_palette(diagram_palette(theme))
     dest = out_root / "xaphoon"
     assets = dest / "assets"
     if dest.exists():
@@ -139,7 +141,7 @@ def _write_chapter_pages(dest: Path, book: dict, chapters: list[dict], music: di
         )
         body += chapter_nav(book, index, prefix="../")
         html = page(
-            title=f"Chapter {chapter['number']} · {chapter['title']} · Standard C Xaphoon",
+            title=f"Chapter {chapter['number']} · {chapter['title']} · {book['title']}",
             description=plain_text(chapter.get("lead") or chapter.get("summary") or chapter["title"]),
             body=body,
             css_href="../../assets/tutor.css",
@@ -213,7 +215,7 @@ def _write_book_html(dest: Path, book: dict) -> None:
     </section>
     <section>
       <h2>Fingering chart</h2>
-      <p>Standard C Xaphoon, concert pitch. Fingerings follow the official Maui Xaphoon chart at <a href="{escape(book["source_url"])}">xaphoon.com</a>.</p>
+      <p>{escape(book["title"])}, concert pitch. Fingerings follow the official Maui Xaphoon chart at <a href="{escape(book["source_url"])}">xaphoon.com</a>.</p>
       {_chart_html(asset_prefix="assets")}
     </section>
     """
@@ -251,62 +253,12 @@ def _pdf_document(book: dict, chapters: list[dict], music: dict[str, str]) -> st
 <head>
   <meta charset="utf-8">
   <title>{escape(book["title"])} method book</title>
-  <style>{pdf_css()}</style>
+  <style>{pdf_css(book)}</style>
 </head>
 <body>
-  <section class="cover">
-    {_cover_svg()}
-    <p class="kicker">Standard C Xaphoon</p>
-    <h1>Standard C Xaphoon</h1>
-    <p class="subtitle">For Experienced Saxophonists</p>
-    <p>Concert pitch · treble clef · open holes · no octave key</p>
-    <p class="edition">Chapters 1–3 · Chapters 4–8 planned</p>
-    <p>Left-hand seal, low-register subtone, the thumb-hole break, and multi-key fluency through F5.</p>
-    <p class="cite">Fingerings checked against the official chart at xaphoon.com</p>
-    <p class="cite">Public-domain songs inside: Amazing Grace, Loch Lomond, and the first strain of Danny Boy.</p>
-    <div class="toc-on-cover">
-      <h2>Contents</h2>
-      <ol>
-        <li>Sax-to-Xaphoon transfer sheet and roadmap</li>
-        <li>Verified chromatic chart, C4 to F5</li>
-        <li>Chapter 1. Left Hand Reset, Sealing &amp; G4–D5</li>
-        <li>Chapter 2. Right Hand, Low Register &amp; Subtone</li>
-        <li>Chapter 3. The Break, Intervals &amp; Multi-Key Fluency</li>
-      </ol>
-    </div>
-  </section>
-  <section class="front">
-    <h1>Sax to Xaphoon transfer sheet</h1>
-    <p>You already read treble clef and shape a reed. What changes is the machine under the fingers.</p>
-    <ul>
-      <li><strong>Concert C.</strong> Written pitch is sounding pitch. A C on the page is C4 or C5, not a transposed sax C.</li>
-      <li><strong>No octave key.</strong> Hole 2 is the left thumb on the back. It is a tone hole.</li>
-      <li><strong>Cylindrical bore.</strong> The first overblow speaks at the 12th, like a clarinet.</li>
-      <li><strong>Open-hole seal.</strong> The finger pad is the pad. Extra squeeze breaks the seal, especially on twisted holes 4 and 5 and pinky 9.</li>
-      <li><strong>Cross-fingerings.</strong> B4 is 12-45----. F♯4 is 12345-78-. G♯4 is 1234-67--.</li>
-    </ul>
-    <h2>Roadmap</h2>
-    <ol>
-      <li>Chapter 1. Left hand, seal, G4–D5.</li>
-      <li>Chapter 2. Right hand, low register, F-major songs.</li>
-      <li>Chapter 3. The break, C4–F5, sharps, pentatonics, and the three minor scales.</li>
-      {planned}
-    </ol>
-    <p class="cite">Upper-register overblow control, F♯5–B5 and beyond, is planned for Chapters 5 and 8. Hole 1 becomes the register vent.</p>
-  </section>
-  <section class="front">
-    <h1>Verified chromatic chart · C4 to F5</h1>
-    <p class="small">Closed holes are filled. Open holes are empty. A half-hole is marked |. Hole 2 is the left thumb on the back. Holes 4 and 5 sit slightly to the right.</p>
-    <div class="legend-row">
-      <div class="holemap"><img src="assets/hole-map.svg" alt="Hole numbering"></div>
-      <div class="legend-copy">
-        <img src="assets/legend.svg" alt="Legend">
-        <p class="cite">Left hand: 1 index, 2 thumb (back), 3 middle, 4 ring, 5 pinky. Right hand: 6 index, 7 middle, 8 ring, 9 pinky. Right thumb supports only.</p>
-        <p class="cite"><strong>A4 typo:</strong> A4 is 1234-----, with hole 1 closed. Do not use A234-----, which drops hole 1.</p>
-      </div>
-    </div>
-    {_chart_html(asset_prefix="assets", for_pdf=True, include_upper=False)}
-  </section>
+  {_cover_html(book)}
+  {_front_html(book, planned)}
+  {_chart_front_html(book)}
   {''.join(chapter_sections)}
 </body>
 </html>
@@ -384,21 +336,71 @@ def _with_card_prefix(chapter: dict, prefix: str) -> dict:
     return clone
 
 
-def _cover_svg() -> str:
-    return """
-    <svg class="cover-motif" viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="0" y="0" width="640" height="180" fill="#E6F2EF"/>
-      <circle cx="80" cy="90" r="54" fill="#1B5E54" opacity="0.18"/>
-      <circle cx="560" cy="40" r="36" fill="#B36A14" opacity="0.22"/>
-      <rect x="292" y="18" width="36" height="144" rx="18" fill="#D7B27A" stroke="#1D2421" stroke-width="2"/>
-      <circle cx="310" cy="42" r="7" fill="#1D2421"/>
-      <circle cx="310" cy="64" r="7" fill="#FFFCF7" stroke="#1D2421"/>
-      <circle cx="310" cy="86" r="7" fill="#1D2421"/>
-      <circle cx="322" cy="108" r="7" fill="#1D2421"/>
-      <circle cx="310" cy="130" r="7" fill="#FFFCF7" stroke="#1D2421"/>
-      <text x="248" y="96" font-size="22" font-weight="700" fill="#1B5E54" font-family="Source Sans 3, sans-serif">2</text>
-    </svg>
-    """
+def _cover_html(book: dict) -> str:
+    cover = book.get("cover") or {}
+    toc = "".join(f"<li>{escape(item)}</li>" for item in cover.get("toc") or [])
+    theme = theme_from_book(book)
+    return render_cover(
+        theme,
+        {
+            "kicker": escape(cover.get("kicker") or book["title"]),
+            "title": escape(cover.get("title") or book["title"]),
+            "subtitle": escape(cover.get("subtitle") or book.get("subtitle") or ""),
+            "deck": escape(cover.get("deck") or ""),
+            "edition": escape(cover.get("edition") or ""),
+            "blurb": escape(cover.get("blurb") or ""),
+            "cite": escape(cover.get("cite") or ""),
+            "songs": escape(cover.get("songs") or ""),
+            "toc": toc,
+        },
+    )
+
+
+def _front_html(book: dict, planned: str) -> str:
+    front = book.get("front") or {}
+    items = "".join(f"<li>{render_inline(item)}</li>" for item in front.get("transfer_items") or [])
+    ready = "".join(f"<li>{escape(item)}</li>" for item in front.get("roadmap_ready") or [])
+    return f"""
+  <section class="front">
+    <h1>{escape(front.get("transfer_title") or "Transfer sheet")}</h1>
+    <p>{escape(front.get("transfer_lead") or "")}</p>
+    <ul>{items}</ul>
+    <h2>Roadmap</h2>
+    <ol>
+      {ready}
+      {planned}
+    </ol>
+    <p class="cite">{escape(front.get("roadmap_cite") or "")}</p>
+  </section>
+"""
+
+
+def _chart_front_html(book: dict) -> str:
+    front = book.get("front") or {}
+    return f"""
+  <section class="front">
+    <h1>{escape(front.get("chart_title") or "Chart")}</h1>
+    <p class="small">{escape(front.get("chart_lead") or "")}</p>
+    <div class="legend-row">
+      <div class="holemap"><img src="assets/hole-map.svg" alt="Hole numbering"></div>
+      <div class="legend-copy">
+        <img src="assets/legend.svg" alt="Legend">
+        <p class="cite">{escape(front.get("chart_hands") or "")}</p>
+        <p class="cite">{render_inline(_plain_front(front.get("chart_a4") or ""))}</p>
+      </div>
+    </div>
+    {_chart_html(asset_prefix="assets", for_pdf=True, include_upper=False)}
+  </section>
+"""
+
+
+def _plain_front(text: str) -> str:
+    return (
+        text.replace("<strong>", "**")
+        .replace("</strong>", "**")
+        .replace("<em>", "")
+        .replace("</em>", "")
+    )
 
 
 def _slug(note: str) -> str:

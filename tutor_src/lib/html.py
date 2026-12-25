@@ -7,6 +7,34 @@ from pathlib import Path
 
 SITE = "https://www.rohanprasad.org"
 
+THEME_BOOT = """
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        if (stored === "dark" || stored === "light") {
+          document.documentElement.setAttribute("data-theme", stored);
+        }
+      } catch (err) {}
+    })();
+  </script>
+"""
+
+THEME_TOGGLE = """
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">Theme</button>
+      <script>
+        (function () {
+          var btn = document.querySelector(".theme-toggle");
+          if (!btn) return;
+          btn.addEventListener("click", function () {
+            var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (err) {}
+          });
+        })();
+      </script>
+"""
+
 
 def page(
     *,
@@ -16,6 +44,7 @@ def page(
     css_href: str,
     canonical: str,
     extra_head: str = "",
+    extra_body: str = "",
 ) -> str:
     return f"""<!doctype html>
 <html lang="en">
@@ -29,6 +58,7 @@ def page(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700|Source+Sans+3:400,600,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{escape(css_href)}">
+  {THEME_BOOT}
   {extra_head}
 </head>
 <body>
@@ -37,6 +67,7 @@ def page(
     <a class="brand" href="/">Rohan Prasad</a>
     <nav aria-label="Tutor">
       <a href="/tutor/">Tutor</a>
+      {THEME_TOGGLE}
     </nav>
   </header>
   <main id="main" class="wrap">
@@ -45,6 +76,7 @@ def page(
   <footer class="site-foot">
     <p><a href="/">rohanprasad.org</a> · learning books</p>
   </footer>
+  {extra_body}
 </body>
 </html>
 """

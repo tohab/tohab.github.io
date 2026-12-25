@@ -10,7 +10,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700|Source+Sans+3:400,600,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/tutor.css">
-  <style>:root { --ink: #1D2421; --muted: #52605B; --paper: #FAF6EE; --paper-deep: #F3ECE0; --card: #FFFCF7; --line: #E2D6C4; --primary: #1B5E54; --primary-tint: #E6F2EF; --primary-dark: #134840; --amber: #B36A14; --amber-tint: #FDF3E3; --terracotta: #A6412B; --terracotta-tint: #FBEEEA; --slate: #345075; --slate-tint: #ECF1F7; --white: #FFFFFF; }</style>
+  
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        if (stored === "dark" || stored === "light") {
+          document.documentElement.setAttribute("data-theme", stored);
+        }
+      } catch (err) {}
+    })();
+  </script>
+
+  
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,6 +30,20 @@
     <a class="brand" href="/">Rohan Prasad</a>
     <nav aria-label="Tutor">
       <a href="/tutor/">Tutor</a>
+      
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">Theme</button>
+      <script>
+        (function () {
+          var btn = document.querySelector(".theme-toggle");
+          if (!btn) return;
+          btn.addEventListener("click", function () {
+            var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (err) {}
+          });
+        })();
+      </script>
+
     </nav>
   </header>
   <main id="main" class="wrap">
@@ -65,7 +91,7 @@
               <div class="caption-badge">all open</div>
             </div></div>
 
-    <aside class="callout sax_trap">
+    <aside class="callout trap">
       <div class="callout-label"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 14.4 13H1.6Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 6v3.2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="11.2" r="0.7" fill="currentColor"/></svg><span>Saxophonist trap</span></div>
       <p>Left thumb leaves hole 2 <strong>as a tone hole</strong>. It is not hunting for a phantom octave key. If C♯5 or D5 cracks, the thumb uncovered late or the index leaked.</p>
     </aside>
@@ -278,5 +304,6 @@
   <footer class="site-foot">
     <p><a href="/">rohanprasad.org</a> · learning books</p>
   </footer>
+  
 </body>
 </html>

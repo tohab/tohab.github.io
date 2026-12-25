@@ -11,7 +11,7 @@ from weasyprint import HTML
 
 from tutor_src.lib.chapter_render import render_chapter
 from tutor_src.lib.html import page, write
-from tutor_src.lib.pdf_css import PDF_CSS
+from tutor_src.lib.pdf_css import pdf_css_for
 from tutor_src.lib.theme import theme_from_book, theme_style_tag
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -134,7 +134,7 @@ def write_generic_book_page(dest: Path, book: dict) -> None:
         )
     first = book["chapters"][0]["id"] if book.get("chapters") else ""
     open_btn = (
-        f'<a class="btn" href="{escape(first)}/" style="background:#1a120c">Open Chapter {book["chapters"][0]["number"]}</a>'
+        f'<a class="btn secondary" href="{escape(first)}/">Open Chapter {book["chapters"][0]["number"]}</a>'
         if first
         else ""
     )
@@ -162,14 +162,10 @@ def write_generic_book_page(dest: Path, book: dict) -> None:
     write(dest / "index.html", html)
 
 
-def pdf_css() -> str:
-    return (
-        PDF_CSS.replace("FONT_REG", (FONTS / "LibreBaskerville-Regular.ttf").as_uri())
-        .replace("FONT_BOLD", (FONTS / "LibreBaskerville-Bold.ttf").as_uri())
-        .replace("FONT_ITALIC", (FONTS / "LibreBaskerville-Italic.ttf").as_uri())
-        .replace("FONT_SANS_BOLD", (FONTS / "SourceSans3-Bold.ttf").as_uri())
-        .replace("FONT_SANS", (FONTS / "SourceSans3-Regular.ttf").as_uri())
-    )
+def pdf_css(book: dict | None = None) -> str:
+    theme = theme_from_book(book)
+    title = (book or {}).get("title") or "Tutor"
+    return pdf_css_for(theme, book_title=title)
 
 
 def write_generic_pdf(dest: Path, book: dict, chapters: list[dict], workdir: Path) -> None:
@@ -184,7 +180,7 @@ def write_generic_pdf(dest: Path, book: dict, chapters: list[dict], workdir: Pat
 <head>
   <meta charset="utf-8">
   <title>{escape(book["title"])}</title>
-  <style>{pdf_css()}</style>
+  <style>{pdf_css(book)}</style>
 </head>
 <body>
   <section class="cover">

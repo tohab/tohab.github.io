@@ -29,6 +29,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tutor_src.lib.html import page, write  # noqa: E402
+from tutor_src.lib.theme import load_theme, screen_css  # noqa: E402
 from tutor_src.lib.theme import theme_from_book, theme_style_tag  # noqa: E402
 
 
@@ -50,7 +51,10 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     assets = OUT / "assets"
     assets.mkdir(exist_ok=True)
-    shutil.copyfile(SRC / "assets" / "tutor.css", assets / "tutor.css")
+    compiled = screen_css(load_theme())
+    (SRC / "assets").mkdir(exist_ok=True)
+    (SRC / "assets" / "tutor.css").write_text(compiled, encoding="utf-8")
+    (assets / "tutor.css").write_text(compiled, encoding="utf-8")
 
     built = []
     for subject in subjects:
@@ -145,7 +149,7 @@ def write_hub(books: list[dict]) -> None:
     """
     html = page(
         title="Tutor · Rohan Prasad",
-        description="Learning books and short courses, starting with Standard C Xaphoon.",
+        description="Learning books and short courses.",
         body=body,
         css_href="/tutor/assets/tutor.css",
         canonical="https://www.rohanprasad.org/tutor/",

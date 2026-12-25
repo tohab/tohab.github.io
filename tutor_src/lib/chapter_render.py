@@ -58,8 +58,7 @@ def render_block(block: dict, *, music: dict[str, str], asset_prefix: str) -> st
     if kind == "prose":
         return f"<p>{render_inline(block['text'])}</p>"
     if kind in {"tip", "sax_trap", "trap", "check", "try_this", "shelf"}:
-        css_kind = "sax_trap" if kind == "trap" else kind
-        return callout(css_kind, block["text"], title=block.get("title"))
+        return callout(kind, block["text"], title=block.get("title"))
     if kind == "fingering":
         card = {
             "note": block["note"],

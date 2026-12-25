@@ -6,23 +6,7 @@ level: 15-year advanced saxophonist; reads treble clef; new to open holes
 audience: experienced saxophonists
 pdf_name: xaphoon-method-book.pdf
 source_url: https://xaphoon.com/pages/fingering-charts
-theme:
-  ink: '#1D2421'
-  muted: '#52605B'
-  paper: '#FAF6EE'
-  paper_deep: '#F3ECE0'
-  card: '#FFFCF7'
-  line: '#E2D6C4'
-  primary: '#1B5E54'
-  primary_tint: '#E6F2EF'
-  primary_dark: '#134840'
-  amber: '#B36A14'
-  amber_tint: '#FDF3E3'
-  terracotta: '#A6412B'
-  terracotta_tint: '#FBEEEA'
-  slate: '#345075'
-  slate_tint: '#ECF1F7'
-  white: '#FFFFFF'
+theme: site-apricot
 chapters:
 - id: chapter-1
   number: 1
@@ -73,4 +57,45 @@ planned:
   focus: upper register through C6, phrasing, recital studies
   songs:
   - Shenandoah — full upper-register arc and breath control
-theme_name: warm-wood
+cover:
+  kicker: Standard C Xaphoon
+  title: Standard C Xaphoon
+  subtitle: For Experienced Saxophonists
+  deck: Concert pitch · treble clef · open holes · no octave key
+  edition: Chapters 1–3 · Chapters 4–8 planned
+  blurb: Left-hand seal, low-register subtone, the thumb-hole break, and multi-key
+    fluency through F5.
+  cite: Fingerings checked against the official chart at xaphoon.com
+  songs: 'Public-domain songs inside: Amazing Grace, Loch Lomond, and the first strain
+    of Danny Boy.'
+  toc:
+  - Sax-to-Xaphoon transfer sheet and roadmap
+  - Verified chromatic chart, C4 to F5
+  - Chapter 1. Left Hand Reset, Sealing & G4–D5
+  - Chapter 2. Right Hand, Low Register & Subtone
+  - Chapter 3. The Break, Intervals & Multi-Key Fluency
+front:
+  transfer_title: Sax to Xaphoon transfer sheet
+  transfer_lead: You already read treble clef and shape a reed. What changes is the
+    machine under the fingers.
+  transfer_items:
+  - '**Concert C.** Written pitch is sounding pitch. A C on the page is C4 or C5,
+    not a transposed sax C.'
+  - '**No octave key.** Hole 2 is the left thumb on the back. It is a tone hole.'
+  - '**Cylindrical bore.** The first overblow speaks at the 12th, like a clarinet.'
+  - '**Open-hole seal.** The finger pad is the pad. Extra squeeze breaks the seal,
+    especially on twisted holes 4 and 5 and pinky 9.'
+  - '**Cross-fingerings.** B4 is 12-45----. F♯4 is 12345-78-. G♯4 is 1234-67--.'
+  roadmap_ready:
+  - Chapter 1. Left hand, seal, G4–D5.
+  - Chapter 2. Right hand, low register, F-major songs.
+  - Chapter 3. The break, C4–F5, sharps, pentatonics, and the three minor scales.
+  roadmap_cite: Upper-register overblow control, F♯5–B5 and beyond, is planned for
+    Chapters 5 and 8. Hole 1 becomes the register vent.
+  chart_title: Verified chromatic chart · C4 to F5
+  chart_lead: Closed holes are filled. Open holes are empty. A half-hole is marked
+    |. Hole 2 is the left thumb on the back. Holes 4 and 5 sit slightly to the right.
+  chart_hands: 'Left hand: 1 index, 2 thumb (back), 3 middle, 4 ring, 5 pinky. Right
+    hand: 6 index, 7 middle, 8 ring, 9 pinky. Right thumb supports only.'
+  chart_a4: '**A4 typo:** A4 is 1234-----, with hole 1 closed. Do not use A234-----,
+    which drops hole 1.'
