@@ -1,7 +1,7 @@
 Tutor flashcards MVP
 ====================
 
-Static Anki-style spaced repetition at /tutor/flashcards/.
+Static Anki-style spaced repetition at /etc/tutor/flashcards/.
 No build step. Open index.html through any local HTTP server.
 
 Persistence

@@ -99,7 +99,7 @@ def _write_chapter_pages(dest: Path, book: dict, chapters: list[dict], music: di
             description=plain_text(chapter.get("lead") or chapter.get("summary") or chapter["title"]),
             body=body,
             css_href="../../assets/tutor.css",
-            canonical=f"https://www.rohanprasad.org/tutor/{book['id']}/{chapter['id']}/",
+            canonical=f"https://www.rohanprasad.org/etc/tutor/{book['id']}/{chapter['id']}/",
             extra_body='<script src="../../assets/metronome.js" defer></script>',
         )
         write(dest / chapter["id"] / "index.html", html)
@@ -115,7 +115,7 @@ def _write_book_page(dest: Path, book: dict, plugin) -> None:
         description=book.get("subtitle", book["title"]),
         body=body,
         css_href="../assets/tutor.css",
-        canonical=f"https://www.rohanprasad.org/tutor/{book['id']}/",
+        canonical=f"https://www.rohanprasad.org/etc/tutor/{book['id']}/",
     )
     write(dest / "index.html", html)
 
@@ -135,7 +135,7 @@ def _generic_book_body(book: dict) -> str:
         else ""
     )
     return f"""
-    <p class="lede"><a href="/tutor/">Tutor</a> · learning book</p>
+    <p class="lede"><a href="/etc/tutor/">Tutor</a> · learning book</p>
     <header class="hero">
       <span class="kicker">{escape(book.get("audience") or "Tutor book")}</span>
       <h1>{escape(book["title"])}</h1>

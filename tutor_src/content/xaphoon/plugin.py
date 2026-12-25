@@ -190,7 +190,7 @@ def _book_body(book: dict) -> str:
         for chip in landing.get("chips") or []
     )
     return f"""
-    <p class="lede"><a href="/tutor/">Tutor</a> · method book</p>
+    <p class="lede"><a href="/etc/tutor/">Tutor</a> · method book</p>
     <header class="hero">
       <div class="hero-num" aria-hidden="true">{escape(landing.get("hero_num") or "")}</div>
       <span class="kicker">{escape(landing.get("kicker") or book.get("instrument") or "")}</span>

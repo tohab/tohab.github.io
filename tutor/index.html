@@ -2,80 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tutor · Rohan Prasad</title>
-  <meta name="description" content="Learning books and short courses.">
-  <link rel="canonical" href="https://www.rohanprasad.org/tutor/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700|Source+Sans+3:400,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/tutor/assets/tutor.css">
-  
-  <script>
-    (function () {
-      try {
-        var stored = localStorage.getItem("theme");
-        if (stored === "dark" || stored === "light") {
-          document.documentElement.setAttribute("data-theme", stored);
-        }
-      } catch (err) {}
-    })();
-  </script>
-
-  
+  <title>Redirecting to Tutor</title>
+  <link rel="canonical" href="https://www.rohanprasad.org/etc/tutor/">
+  <meta http-equiv="refresh" content="0; url=/etc/tutor/">
+  <script>location.replace('/etc/tutor/');</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-bar">
-    <a class="brand" href="/">Rohan Prasad</a>
-    <nav aria-label="Tutor">
-      <a href="/tutor/">Tutor</a>
-      
-      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">Theme</button>
-      <script>
-        (function () {
-          var btn = document.querySelector(".theme-toggle");
-          if (!btn) return;
-          btn.addEventListener("click", function () {
-            var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            document.documentElement.setAttribute("data-theme", next);
-            try { localStorage.setItem("theme", next); } catch (err) {}
-          });
-        })();
-      </script>
-
-    </nav>
-  </header>
-  <main id="main" class="wrap">
-    
-    <header class="hero">
-      <span class="kicker">Learning books</span>
-      <h1>Tutor</h1>
-      <p class="lead">Short method books with a contents page, phone-readable chapters, and one compiled PDF. Each subject can carry its own palette.</p>
-    </header>
-    <div class="grid">
-      
-            <article class="subject-card">
-              <span class="kicker">experienced saxophonists</span>
-              <h2><a href="/tutor/xaphoon/">Standard C Xaphoon</a></h2>
-              <p>For Experienced Saxophonists</p>
-              <div class="meta-row">
-                <span class="chip">3 chapters</span>
-                <span class="chip planned">5 planned</span>
-                <span class="chip slate">Standard C Xaphoon (Classic / Maui, concert pitch, treble clef)</span>
-              </div>
-              <div class="btn-row">
-                <a class="btn" href="/tutor/xaphoon/">Open the book</a>
-                <a class="btn secondary" href="/tutor/xaphoon/xaphoon-method-book.pdf">PDF</a>
-              </div>
-            </article>
-            
-    </div>
-    
-  </main>
-  <footer class="site-foot">
-    <p><a href="/">rohanprasad.org</a> · learning books</p>
-  </footer>
-  
+  <p>This page moved to <a href="/etc/tutor/">/etc/tutor/</a>.</p>
 </body>
 </html>

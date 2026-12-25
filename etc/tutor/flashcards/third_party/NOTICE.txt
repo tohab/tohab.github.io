@@ -1,0 +1,9 @@
+ts-fsrs 5.4.1 is bundled here for offline GitHub Pages use.
+
+- Project: https://github.com/open-spaced-repetition/ts-fsrs
+- Package: ts-fsrs@5.4.1 (implements FSRS-6.0)
+- License: MIT (see LICENSE-ts-fsrs.txt)
+- File used by the app and tests: ts-fsrs.js (unmodified ESM build)
+
+The npm package version 5.4.1 is distinct from the FSRS model version.
+This copy was taken from the published npm tarball and is unmodified.

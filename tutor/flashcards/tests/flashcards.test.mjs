@@ -136,7 +136,7 @@ test("TSV import reads front, back, and tags", () => {
 });
 
 test("sanitizer and markdown keep formatting while stripping XSS", () => {
-  const html = markdownToHtml("**Seal** the hole\n\n![G4](/tutor/xaphoon/assets/fingerings/G4.svg)");
+  const html = markdownToHtml("**Seal** the hole\n\n![G4](/etc/tutor/xaphoon/assets/fingerings/G4.svg)");
   assert.match(html, /<strong>Seal<\/strong>/);
   assert.match(html, /fingerings\/G4\.svg/);
   const dirty = sanitizeHtml('<p>ok</p><img src="x" onerror="alert(1)"><script>alert(1)</script>');

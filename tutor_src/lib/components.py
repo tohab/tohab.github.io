@@ -144,10 +144,10 @@ def score_block(src: str, title: str, notes: str = "", metronome: dict | None = 
     caption = f'<p class="note">{render_inline(notes)}</p>' if notes else ""
     metro = "" if for_pdf else metronome_bar(metronome or {}, slug)
     return f"""
+    {metro}
     <div class="score-wrap">
       <h3>{escape(title)}</h3>
       {caption}
-      {metro}
       <p class="score-hint">scroll →</p>
       <div class="score"><img src="{escape(src)}" alt="{escape(title)} in treble clef"></div>
     </div>

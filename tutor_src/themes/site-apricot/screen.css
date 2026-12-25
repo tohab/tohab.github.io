@@ -5,6 +5,7 @@ body {
   color: var(--text);
   font-family: var(--font-serif);
   line-height: 1.5;
+  padding-top: 56px;
 }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 8px; top: 8px; background: var(--card); padding: 6px 10px; z-index: 5; }
