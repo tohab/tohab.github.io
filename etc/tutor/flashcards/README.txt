@@ -18,4 +18,4 @@ See third_party/NOTICE.txt and third_party/LICENSE-ts-fsrs.txt.
 
 Tests
 -----
-node --test tutor/flashcards/tests/*.test.mjs
+node --test etc/tutor/flashcards/tests/*.test.mjs

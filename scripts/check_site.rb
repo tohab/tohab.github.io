@@ -27,7 +27,11 @@ class SiteCheck
   end
 
   def run
-    %w[index.html blog/index.html blog/page/2/index.html music/index.html work/index.html feed.xml sitemap.xml].each do |path|
+    %w[
+      index.html blog/index.html blog/page/2/index.html music/index.html work/index.html
+      etc/index.html etc/tutor/index.html etc/games/index.html etc/films/index.html
+      resume/index.html secret/index.html feed.xml sitemap.xml
+    ].each do |path|
       errors << "Missing required output: #{path}" unless @destination.join(path).file?
     end
     %w[rcg rcg/index.html rcg-apply rcg-apply/index.html assets/rcg].each do |path|
@@ -60,6 +64,9 @@ class SiteCheck
     check_javascript
     check_pagination
     check_rcg_sitemap
+    check_beacon
+    check_published_tests
+    check_tutor_sitemap
     errors.empty?
   end
 
@@ -105,12 +112,47 @@ class SiteCheck
     sitemap = @destination.join('sitemap.xml')
     errors << 'RCG must stay out of the sitemap' if sitemap.file? && Nokogiri::XML(sitemap.read).xpath('//*[local-name()="loc"]').any? { |loc| URI(loc.text).path == '/rcg/' }
   end
+
+  def check_beacon
+    @destination.glob('**/*.html').each do |path|
+      relative = path.relative_path_from(@destination).to_s
+      next if relative.start_with?('assets/')
+
+      html = path.read
+      # Redirect stubs do not carry analytics: /meet/ and legacy /tutor/ pages.
+      next if relative == 'meet/index.html' || relative.start_with?('tutor/')
+      next if html.include?('http-equiv="refresh"') || html.include?("http-equiv='refresh'")
+      next if html.include?('cloudflareinsights.com/beacon.min.js')
+
+      errors << "Missing Cloudflare beacon: #{relative}"
+    end
+  end
+
+  def check_published_tests
+    @destination.glob('**/*.test.mjs').each do |path|
+      errors << "Published test file: #{path.relative_path_from(@destination)}"
+    end
+    @destination.glob('**/flashcards/tests/**/*').each do |path|
+      next unless path.file?
+      errors << "Published flashcards test path: #{path.relative_path_from(@destination)}"
+    end
+  end
+
+  def check_tutor_sitemap
+    sitemap = @destination.join('sitemap.xml')
+    return unless sitemap.file?
+
+    Nokogiri::XML(sitemap.read).xpath('//*[local-name()="loc"]').each do |loc|
+      path = URI(loc.text).path
+      errors << "Legacy Tutor redirect must stay out of the sitemap: #{path}" if path == '/tutor/' || path.start_with?('/tutor/')
+    end
+  end
 end
 
 if $PROGRAM_NAME == __FILE__
   check = SiteCheck.new(ARGV.fetch(0, '_site'))
   if check.run
-    puts "Site checks passed (including pagination, internal links, JavaScript syntax, and unpublished RCG output)."
+    puts "Site checks passed (including pagination, internal links, JavaScript syntax, unpublished RCG output, Cloudflare beacon, published tests, and Tutor sitemap)."
   else
     warn check.errors.join("\n")
     exit 1

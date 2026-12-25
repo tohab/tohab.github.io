@@ -306,6 +306,10 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: "tutor"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
