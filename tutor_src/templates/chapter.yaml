@@ -2,10 +2,27 @@ id: CHAPTER_ID
 number: CHAPTER_NUMBER
 title: Chapter CHAPTER_NUMBER
 summary: Replace this summary.
+kicker: CHAPTER CHAPTER_NUMBER
+range: ""
+workout: ""
+focus: ""
+lead: Replace this one-line lead.
+blocks:
+  - type: tip
+    text: A practical shortcut for this chapter.
+  - type: sax_trap
+    text: A habit from the previous instrument that backfires here.
+  - type: check
+    text: A diagnostic the player can run in thirty seconds.
+  - type: try_this
+    text: A short ear, drone, or application prompt.
+  - type: pull_quote
+    text: One bold takeaway.
 body: |
   ## Start here
 
-  Write the chapter in this file. Headings use ## and ###. Lists use -.
+  Write the chapter in this file. Prefer `blocks` for callouts, practice cards, and scores.
+  Headings in `body` still use ## and ###. Lists use -.
   Then rebuild with:
 
   python3 tutor_src/build.py --subject SUBJECT_ID
