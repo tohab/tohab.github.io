@@ -24,8 +24,12 @@ FRONTMATTER_KEYS = (
     "lead",
     "sections",
 )
-HEADING_ID_RE = re.compile(r"^(#{2,3})\s+(.*?)(?:\s+\{#([A-Za-z0-9_-]+)\})?\s*$")
+HEADING_ID_RE = re.compile(r"^(#{1,3})\s+(.*?)(?:\s+\{#([A-Za-z0-9_-]+)\})?\s*$")
 DIRECTIVE_OPEN_RE = re.compile(r"^:::([A-Za-z][A-Za-z0-9_]*)\s*(.*)$")
+UL_RE = re.compile(r"^(\s*)([-*])\s+(.*)$")
+OL_RE = re.compile(r"^(\s*)(\d+)[.)]\s+(.*)$")
+TABLE_ROW_RE = re.compile(r"^\|.+\|$")
+TABLE_SEP_RE = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$")
 ATTR_RE = re.compile(
     r"""([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|(\S+))"""
 )
@@ -105,9 +109,16 @@ def _normalize_sections(raw: Any, *, path: str | None) -> list[tuple[str, str]]:
             sections.append((str(item[0]), str(item[1])))
         elif isinstance(item, dict) and "id" in item:
             sections.append((str(item["id"]), str(item.get("label") or item.get("title") or item["id"])))
+        elif isinstance(item, str) and item.strip():
+            label = item.strip()
+            sections.append((_slug_section(label), label))
         else:
             raise ContentError(f"invalid section entry {item!r}", path=path, line=1)
     return sections
+
+
+def _slug_section(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
 
 
 def _parse_body(
@@ -164,6 +175,10 @@ def _parse_body(
         if heading:
             flush_paragraph()
             marks, title, sid = heading.group(1), heading.group(2).strip(), heading.group(3)
+            if marks == "#":
+                # Chapter openers already render the frontmatter title.
+                index += 1
+                continue
             if marks == "##":
                 block: dict[str, Any] = {"type": "h2", "text": title}
                 if sid:
@@ -176,6 +191,18 @@ def _parse_body(
 
         if FENCE_RE.match(stripped):
             raise ContentError("fenced code is only allowed inside :::score as ```abc", path=path, line=line_no)
+
+        if TABLE_ROW_RE.match(stripped):
+            flush_paragraph()
+            table, index = _read_table(lines, index, path=path, line_offset=line_offset)
+            blocks.append(table)
+            continue
+
+        if UL_RE.match(raw) or OL_RE.match(raw):
+            flush_paragraph()
+            list_block, index = _read_list(lines, index, path=path, line_offset=line_offset)
+            blocks.append(list_block)
+            continue
 
         paragraph.append(stripped)
         index += 1
@@ -245,6 +272,107 @@ def _reject_unsafe(line: str, *, path: str | None, line_no: int, in_fence: bool)
         raise ContentError("style= is not allowed in chapter content", path=path, line=line_no)
     if HTML_RE.search(line):
         raise ContentError("raw HTML is not allowed in chapter content", path=path, line=line_no)
+
+
+def _read_list(
+    lines: list[str],
+    start: int,
+    *,
+    path: str | None,
+    line_offset: int,
+) -> tuple[dict[str, Any], int]:
+    first = lines[start]
+    ordered = bool(OL_RE.match(first))
+    items: list[dict[str, Any]] = []
+    index = start
+    while index < len(lines):
+        raw = lines[index]
+        if not raw.strip():
+            nxt = index + 1
+            while nxt < len(lines) and not lines[nxt].strip():
+                nxt += 1
+            if nxt < len(lines) and (UL_RE.match(lines[nxt]) or OL_RE.match(lines[nxt])):
+                index = nxt
+                continue
+            break
+        match = OL_RE.match(raw) if ordered else UL_RE.match(raw)
+        other = UL_RE.match(raw) if ordered else OL_RE.match(raw)
+        if other and not match:
+            break
+        if not match:
+            if items and (raw.startswith(" ") or raw.startswith("\t")):
+                items[-1]["text"] = (items[-1]["text"] + " " + raw.strip()).strip()
+                index += 1
+                continue
+            break
+        indent = len(match.group(1).replace("\t", "    "))
+        text = match.group(3).strip()
+        _reject_unsafe(text, path=path, line_no=line_offset + index, in_fence=False)
+        item: dict[str, Any] = {"text": text, "children": []}
+        index += 1
+        child_lines: list[str] = []
+        while index < len(lines):
+            nxt = lines[index]
+            if not nxt.strip():
+                break
+            child_ul = UL_RE.match(nxt)
+            child_ol = OL_RE.match(nxt)
+            child_indent = 0
+            if child_ul or child_ol:
+                child_indent = len((child_ul or child_ol).group(1).replace("\t", "    "))
+            if child_ul or child_ol:
+                if child_indent > indent:
+                    child_lines.append(nxt)
+                    index += 1
+                    continue
+                break
+            if nxt.startswith(" ") or nxt.startswith("\t"):
+                if child_lines:
+                    child_lines.append(nxt)
+                else:
+                    item["text"] = (item["text"] + " " + nxt.strip()).strip()
+                index += 1
+                continue
+            break
+        if child_lines:
+            child_block, _ = _read_list(child_lines, 0, path=path, line_offset=line_offset)
+            item["children"] = child_block.get("items") or []
+            item["child_ordered"] = child_block.get("ordered", False)
+        items.append(item)
+    if not items:
+        raise ContentError("empty list", path=path, line=line_offset + start)
+    return {"type": "ol" if ordered else "ul", "items": items}, index
+
+
+def _split_table_row(line: str) -> list[str]:
+    body = line.strip()
+    if body.startswith("|"):
+        body = body[1:]
+    if body.endswith("|"):
+        body = body[:-1]
+    return [cell.strip() for cell in body.split("|")]
+
+
+def _read_table(
+    lines: list[str],
+    start: int,
+    *,
+    path: str | None,
+    line_offset: int,
+) -> tuple[dict[str, Any], int]:
+    rows: list[list[str]] = []
+    index = start
+    while index < len(lines) and TABLE_ROW_RE.match(lines[index].strip()):
+        raw = lines[index].strip()
+        _reject_unsafe(raw, path=path, line_no=line_offset + index, in_fence=False)
+        if TABLE_SEP_RE.match(raw):
+            index += 1
+            continue
+        rows.append(_split_table_row(raw))
+        index += 1
+    if len(rows) < 2:
+        raise ContentError("table needs a header and at least one row", path=path, line=line_offset + start)
+    return {"type": "table", "header": rows[0], "rows": rows[1:]}, index
 
 
 def _assign_section_ids(blocks: list[dict[str, Any]]) -> None:

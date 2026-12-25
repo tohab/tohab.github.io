@@ -143,6 +143,21 @@ p, li { margin: 0 0 5pt; }
 .callout.check .callout-label { color: var(--danger-text); }
 .callout.try_this, .callout.shelf { background: var(--accent-soft); border-left-color: var(--theme); }
 .callout.try_this .callout-label, .callout.shelf .callout-label { color: var(--theme); }
+.callout.warning { background: var(--danger-bg); border-left-color: var(--danger); }
+.callout.warning .callout-label { color: var(--danger-text); }
+.challenge-card, .listen-card, .breath-card {
+  border: 1.2pt solid var(--theme);
+  padding: 7pt 9pt;
+  margin: 7pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.challenge-card { border-style: dashed; }
+.breath-interactive, .breath-controls, .breath-visual { display: none; }
+.breath-card .breath-static { display: block; }
+table.course-table { width: 100%; border-collapse: collapse; margin: 4pt 0 7pt; }
+table.course-table th, table.course-table td { border: 0.6pt solid var(--divider); padding: 3pt 4pt; text-align: left; vertical-align: top; }
+table.course-table th { background: var(--accent-soft); }
 .pull-quote {
   border-left: 4pt solid var(--theme);
   background: var(--accent-soft);

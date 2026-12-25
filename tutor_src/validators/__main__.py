@@ -18,6 +18,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tutor_src.engine.errors import ContentError  # noqa: E402
+from tutor_src.engine.builder import load_plugin  # noqa: E402
+from tutor_src.engine.directives import default_registry  # noqa: E402
 from tutor_src.engine.parser import parse_chapter  # noqa: E402
 from tutor_src.engine.score_meta import ALLOWED_SUBDIVISION, BPM_MAX, BPM_MIN  # noqa: E402
 from tutor_src.lib.abc import CHORD_RE, parse_abc, validate_tune  # noqa: E402
@@ -88,8 +90,12 @@ def validate_subject(subject: str) -> list[str]:
             errors.append(f"{path.relative_to(ROOT)}: raw HTML is not allowed")
         if STYLE_RE.search(raw):
             errors.append(f"{path.relative_to(ROOT)}: style= is not allowed")
+        registry = default_registry()
+        plugin = load_plugin(subject)
+        if plugin and hasattr(plugin, "register_directives"):
+            plugin.register_directives(registry)
         try:
-            chapter = parse_chapter(path)
+            chapter = parse_chapter(path, registry=registry)
         except ContentError as exc:
             errors.append(str(exc))
             continue
