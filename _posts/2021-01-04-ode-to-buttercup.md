@@ -13,7 +13,7 @@ title: Ode to Buttercup
 
 She carried these things around the house in her every step. Up the stairs, down the stairs, facing off against her mirrored self on the wall. Wandering into the garden, ignoring the gawking chickens, who were enamored by her, as we all are. She searched for those spots where no others dared to go, filling the darkest corners with light.
 
-![](/assets/img/posts/2021-01-ode-to-buttercup/img01.png)
+![](/assets/img/posts/2021-01-ode-to-buttercup/img01.jpg)
 
 *Graceful. Care-free. Friendly.*
 
@@ -42,5 +42,5 @@ After a few weeks with living with us, she loses her appetite. She withdraws to 
 
 *Buttercup.*
 
-*![](/assets/img/posts/2021-01-ode-to-buttercup/img02.png)* *- Rohan Prasad, Jan 4th, 2020.*  
+*![](/assets/img/posts/2021-01-ode-to-buttercup/img02.jpg)* *- Rohan Prasad, Jan 4th, 2020.*  
 
