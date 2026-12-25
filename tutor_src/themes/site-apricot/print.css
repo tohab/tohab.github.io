@@ -306,17 +306,10 @@ h2, h3, h3 + p { page-break-after: avoid; }
   color: var(--theme);
   margin-bottom: 2pt;
 }
-.compare {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6pt;
+.compare-block {
   margin: 6pt 0;
   break-inside: avoid;
   page-break-inside: avoid;
-}
-.compare > * {
-  border: 0.6pt solid var(--divider);
-  padding: 5pt 6pt;
 }
 .finger-explorer, .register-visual, .drone-trainer, .tubs-player, .pulse-clock, .cross-rhythm, .breath-compare, .posture-map, .session-builder, .safety-guide {
   break-inside: avoid;

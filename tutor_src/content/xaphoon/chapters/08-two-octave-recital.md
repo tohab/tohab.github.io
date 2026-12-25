@@ -35,6 +35,16 @@ The official two-page chart gives fingerings from C4 to **C6**. C6 is the G4 fin
 :::
 
 
+:::finger_explorer title="C6 and the G4 fingering" note=C6 register=upper audio=true
+C6 is 12345----, the G4 fingering overblown. B5 keeps hole 1 closed: 123456---.
+:::
+
+
+:::takeaway title="C6 is G4, overblown"
+**C6 is 12345----.** Same holes as G4, second register. Nothing above C6 is printed on the official chart.
+:::
+
+
 Approach C6 from B5, then from G5, and check it against lower G4 so the ear hears the two octaves.
 
 
@@ -57,7 +67,29 @@ C6 uses the same holes as G4. If it drops to G4, the overblow is not set, so tak
 :::
 
 
+:::compare title="Two octaves" left="First register" right="Second register"
+- C4–F5, hole 1 mostly closed | F♯5–C6, hole 1 open through A5
+- Quieter air, first-register fingerings | A little more mouthpiece, slightly firmer lip
+- G4 is 12345---- | C6 is the same holes, overblown
+:::
+
+
 ## The full compass {#compass}
+
+
+:::register_visual title="12th overblow across the compass"
+No octave key. The first overblow is a twelfth. From F♯5 through A5, hole 1 is the register vent; B♭5, B5, and C6 close hole 1 again.
+:::
+
+
+:::finger_explorer title="Full compass · C4 to C6" note=C4 register=all audio=true
+Walk both registers. The seam is F5 to F♯5. C6 returns to the G4 fingering.
+:::
+
+
+:::drone title="C drone for the two-octave scale" root=C4 bpm=80
+Play C4 to C6 against the drone. Listen for the F5–F♯5 seam and keep C6 from dropping to G4.
+:::
 
 
 :::score slug=ch8-two-octave-c title="C major, two octaves"

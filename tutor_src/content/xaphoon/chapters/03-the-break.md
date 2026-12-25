@@ -42,8 +42,25 @@ New colors: **F♯4, G♯4, C♯5, E♭5, E5, F5**. C♯5 is [[C#5 · 1-345----]
 :::
 
 
+:::finger_explorer title="Break map · C♯5 to F5" note=C#5 register=low audio=true
+C♯5 is 1-345---- with hole 2 open. D5 is 1--------. E♭5 is -2345----: hole 1 lifts and the thumb returns.
+:::
+
+
 :::trap
 Left thumb leaves hole 2 **as a tone hole**. It is not hunting for a phantom octave key. If C♯5 or D5 cracks, the thumb uncovered late or the index leaked.
+:::
+
+
+:::takeaway title="Thumb 2 is a tone hole"
+**Hole 2 is a tone hole.** C♯5 opens the thumb. D5 keeps only hole 1 down. E♭5 puts the thumb back and lifts hole 1.
+:::
+
+
+:::compare title="The break" left="Saxophone" right="Xaphoon"
+- Octave key jumps the register | No octave key; thumb 2 moves as a tone hole
+- Same fingering, plus speaker | C5–D5 change the tube length with the thumb
+- Break is a register key | Break is C5, C♯5, D5, then E♭5 with hole 1 open
 :::
 
 
@@ -102,6 +119,11 @@ Read the signature before the first note: **C** has none, **G** adds F♯, **D**
 - C#5 | 1-345----
 - Eb4 | 1234567-9
 - Eb5 | -2345----
+:::
+
+
+:::finger_explorer title="Sharp-key accidentals" note=F#4 register=low audio=true
+F♯4 is 12345-78-. G♯4 is 1234-67--. C♯5 is 1-345----.
 :::
 
 
@@ -179,6 +201,11 @@ Take a B♭ or E♭ sax shape you know by heart and name the **concert** pitches
 
 
 Every engraved pitch stays inside **C4–F5**. Where a full octave would climb past F5, the fragment is labeled.
+
+
+:::drone title="G drone for pentatonics" root=G4 bpm=92
+Hold the pentatonic fragments against G4. Keep F♯4 and the thumb-2 notes centred.
+:::
 
 
 :::score slug=ch3-pentatonic-g-em title="G major / E minor pentatonic"
