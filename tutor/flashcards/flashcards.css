@@ -61,6 +61,7 @@ body {
   font-family: var(--font);
   line-height: 1.5;
   min-height: 100vh;
+  padding-top: 56px;
 }
 body.studying { padding-bottom: calc(var(--dock-h) + 12px); }
 .skip { position: absolute; left: -999px; }
@@ -75,7 +76,7 @@ body.studying { padding-bottom: calc(var(--dock-h) + 12px); }
   border-bottom: 1px solid var(--divider);
   background: var(--bg);
   position: sticky;
-  top: 0;
+  top: 56px;
   z-index: 20;
 }
 .tutor-back, .anki-nav a, .menu-btn, .theme-toggle, .menu button, .text-btn, .show-answer, .rate, .dock-link {

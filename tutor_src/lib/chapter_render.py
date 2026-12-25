@@ -26,17 +26,17 @@ def render_chapter(chapter: dict, *, music: dict[str, str], asset_prefix: str, f
     while index < len(blocks):
         block = blocks[index]
         if _starts_song_group(block):
-            group = [render_block(block, music=music, asset_prefix=asset_prefix)]
+            group = [render_block(block, music=music, asset_prefix=asset_prefix, for_pdf=for_pdf)]
             index += 1
             if index < len(blocks) and blocks[index].get("type") == "prose":
-                group.append(render_block(blocks[index], music=music, asset_prefix=asset_prefix))
+                group.append(render_block(blocks[index], music=music, asset_prefix=asset_prefix, for_pdf=for_pdf))
                 index += 1
             if index < len(blocks) and blocks[index].get("type") == "score":
-                group.append(render_block(blocks[index], music=music, asset_prefix=asset_prefix))
+                group.append(render_block(blocks[index], music=music, asset_prefix=asset_prefix, for_pdf=for_pdf))
                 index += 1
             parts.append(f'<div class="keep-with-song">{"".join(group)}</div>')
             continue
-        parts.append(render_block(block, music=music, asset_prefix=asset_prefix))
+        parts.append(render_block(block, music=music, asset_prefix=asset_prefix, for_pdf=for_pdf))
         index += 1
     return "\n".join(parts)
 
@@ -48,7 +48,7 @@ def _starts_song_group(block: dict) -> bool:
     return "song" in heading
 
 
-def render_block(block: dict, *, music: dict[str, str], asset_prefix: str) -> str:
+def render_block(block: dict, *, music: dict[str, str], asset_prefix: str, for_pdf: bool = False) -> str:
     kind = block.get("type")
     if kind == "h2":
         sid = f' id="{escape(block["id"])}"' if block.get("id") else ""
@@ -57,15 +57,30 @@ def render_block(block: dict, *, music: dict[str, str], asset_prefix: str) -> st
         return f"<h3>{escape(block['text'])}</h3>"
     if kind == "prose":
         return f"<p>{render_inline(block['text'])}</p>"
-    if kind in {"tip", "sax_trap", "check", "try_this", "shelf"}:
+    if kind in {"tip", "sax_trap", "trap", "check", "try_this", "shelf"}:
         return callout(kind, block["text"], title=block.get("title"))
+    if kind == "fingering":
+        card = {
+            "note": block["note"],
+            "pattern": block.get("pattern", ""),
+            "caption": block.get("caption"),
+            "src": block.get("src"),
+        }
+        return fingering_cards([card], asset_prefix)
     if kind == "pull_quote":
         return pull_quote(block["text"])
     if kind == "cards":
         return fingering_cards(block.get("cards") or block.get("notes") or [], asset_prefix)
     if kind == "score":
         src = music[block["slug"]]
-        return score_block(src, block["title"], block.get("notes", ""))
+        return score_block(
+            src,
+            block["title"],
+            block.get("notes", ""),
+            metronome=block.get("metronome"),
+            slug=block.get("slug", ""),
+            for_pdf=for_pdf,
+        )
     if kind == "exit_check":
         return exit_check(block["items"])
     if kind == "practice":

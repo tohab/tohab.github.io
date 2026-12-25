@@ -1,60 +1,13 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-theme-setting="system">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flashcards · Tutor · Rohan Prasad</title>
-  <meta name="description" content="Anki-style spaced repetition flashcards for the Tutor, saved in this browser.">
-  <link rel="canonical" href="https://www.rohanprasad.org/tutor/flashcards/">
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./flashcards.css">
-  <script>
-    (function () {
-      try {
-        var raw = localStorage.getItem("tutor.flashcards.v1");
-        var setting = "system";
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && parsed.settings && parsed.settings.theme) setting = parsed.settings.theme;
-        }
-        var dark = setting === "dark" || (setting === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.dataset.themeSetting = setting;
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
-      } catch (e) {}
-    })();
-  </script>
+  <title>Redirecting to Tutor</title>
+  <link rel="canonical" href="https://www.rohanprasad.org/etc/tutor/flashcards/">
+  <meta http-equiv="refresh" content="0; url=/etc/tutor/flashcards/">
+  <script>location.replace('/etc/tutor/flashcards/');</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="anki-bar">
-    <a class="tutor-back" href="/tutor/">← Tutor</a>
-    <nav class="anki-nav" aria-label="Flashcards">
-      <a href="#decks" data-nav="decks">Decks</a>
-      <a href="#add" data-nav="add">Add</a>
-      <a href="#browse" data-nav="browse">Browse</a>
-      <a href="#stats" data-nav="stats">Stats</a>
-    </nav>
-    <div class="anki-tools">
-      <div class="menu-wrap">
-        <button type="button" class="menu-btn" id="more-btn" aria-haspopup="true" aria-expanded="false">More ▾</button>
-        <div class="menu" id="more-menu" hidden>
-          <button type="button" data-action="export">Backup / Export JSON</button>
-          <button type="button" data-action="import-json">Import JSON</button>
-          <button type="button" data-action="import-table">Import TSV/CSV</button>
-          <button type="button" data-action="reset-starters">Reset starter decks</button>
-        </div>
-      </div>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Aa</button>
-    </div>
-  </header>
-  <main id="main" class="wrap">
-    <div id="app"></div>
-  </main>
-  <div id="study-dock" class="study-dock" hidden></div>
-  <div id="modal-root"></div>
-  <script type="module" src="./app.js"></script>
+  <p>This page moved to <a href="/etc/tutor/flashcards/">/etc/tutor/flashcards/</a>.</p>
 </body>
 </html>

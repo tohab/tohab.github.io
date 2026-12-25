@@ -22,17 +22,17 @@ export const VERIFIED_FINGERINGS = {
 };
 
 const FINGERING_IMG = {
-  G4: "/tutor/xaphoon/assets/fingerings/G4.svg",
-  A4: "/tutor/xaphoon/assets/fingerings/A4.svg",
-  Bb4: "/tutor/xaphoon/assets/fingerings/Bf4.svg",
-  B4: "/tutor/xaphoon/assets/fingerings/B4.svg",
-  C5: "/tutor/xaphoon/assets/fingerings/C5.svg",
-  D5: "/tutor/xaphoon/assets/fingerings/D5.svg",
-  C4: "/tutor/xaphoon/assets/fingerings/C4.svg",
-  "C#4": "/tutor/xaphoon/assets/fingerings/Cs4.svg",
-  "F#4": "/tutor/xaphoon/assets/fingerings/Fs4.svg",
-  "C#5": "/tutor/xaphoon/assets/fingerings/Cs5.svg",
-  F5: "/tutor/xaphoon/assets/fingerings/F5.svg",
+  G4: "/etc/tutor/xaphoon/assets/fingerings/G4.svg",
+  A4: "/etc/tutor/xaphoon/assets/fingerings/A4.svg",
+  Bb4: "/etc/tutor/xaphoon/assets/fingerings/Bf4.svg",
+  B4: "/etc/tutor/xaphoon/assets/fingerings/B4.svg",
+  C5: "/etc/tutor/xaphoon/assets/fingerings/C5.svg",
+  D5: "/etc/tutor/xaphoon/assets/fingerings/D5.svg",
+  C4: "/etc/tutor/xaphoon/assets/fingerings/C4.svg",
+  "C#4": "/etc/tutor/xaphoon/assets/fingerings/Cs4.svg",
+  "F#4": "/etc/tutor/xaphoon/assets/fingerings/Fs4.svg",
+  "C#5": "/etc/tutor/xaphoon/assets/fingerings/Cs5.svg",
+  F5: "/etc/tutor/xaphoon/assets/fingerings/F5.svg",
 };
 
 function fingeringBack(note, extra) {
