@@ -13,7 +13,7 @@ focus:
   - "Four-feel and six-feel held at once (3:2), then three-feel (3:4)"
   - "Displacement by rotating the bell against fixed feet"
   - "Moving Ewe time-feel into sax phrasing"
-lead: "Ewe teachers say it bluntly: listen to the bell. This chapter rebuilds your 12/8 around the gankogui, so the bell does the steering and your feet stop counting."
+lead: "Ewe teachers say it bluntly: listen to the bell. Rebuild your 12/8 around the gankogui. The bell steers. Your feet stop counting."
 sections:
   - "The Agbadza ensemble"
   - "The standard pattern, three ways"
@@ -37,11 +37,11 @@ status: first-edition-draft
 
 # The Bell Is the Conductor: Ewe Agbadza
 
-You've spent 15 years locking to a drummer's ride cymbal and a bassist's quarter notes. In Ewe dance-drumming the reference sits somewhere else. It's a seven-stroke iron bell phrase, and **every part, every song and every dance step is conceived in duet with it** (Locke). This week you stop counting "1" and start hearing the **timeline**.
+After 15 years of riding a drummer's cymbal and a bassist's quarter notes, counting "1" feels like gravity. Ewe dance-drumming disagrees. The center of the room is a seven-stroke iron bell, and **every part, song, and dance step is conceived in duet with it** (Locke). Stop counting "1." Start hearing the **timeline**.
 
 ## The Agbadza ensemble
 
-Agbadza is the most widely played Ewe dance. It's heard at wake-keepings, memorials, funerals and parties, and it grew out of an older war dance called Atrikpui. Here's who plays what and how each part maps to your body:
+Agbadza is the most widely played Ewe dance. Wake-keepings, memorials, funerals, parties. It grew out of an older war dance called Atrikpui. Who plays what, and how each part maps to your body:
 
 - **Gankogui** (double iron bell, struck with a stick): the **timeline**. One of its seven strokes may sound on the larger, lower bell. Locke treats that moment as **ONE**. Body: **chest thump** for the low-bell ONE, **clap** for the other six strokes.
 - **Axatse** (gourd rattle in a bead net): eleven strokes, down-up-down-down-up-down-up-down-up-down-down. Downstrokes hit the thigh in unison with the bell. Upstrokes hit the free hand between bell strokes. Body: **shaker**, or brush down on the thigh and slap up into the palm.
@@ -51,12 +51,12 @@ Agbadza is the most widely played Ewe dance. It's heard at wake-keepings, memori
 - **Asikpekpe** (handclaps): Locke notes the clap and rattle together push the **six-feel** front and center in the Afiadenyigba style.
 
 :::tip
-"Where does the bell phrase begin?" Locke answers with a proverb about unsolvable enigmas: **"Who can trace the footprints of an ant?"** Treat the bell as a circle. ONE is a landmark on it, not a starting gun.
+"Where does the bell phrase begin?" Locke answers with a proverb about unsolvable enigmas: **"Who can trace the footprints of an ant?"** Treat the bell as a circle. ONE is a landmark on it. It is not a starting gun.
 :::
 
 ## The standard pattern, three ways
 
-Seven strokes in 12 fast pulses, with durations **long-long-short-long-long-long-short** (2+2+1+2+2+2+1). Onsets fall on pulses **1, 3, 5, 6, 8, 10, 12**. Ewe musicians call this the most common gankogui part, and A. M. Jones's informant Desmond Tay gave it the name **standard pattern**. Pulse 1 is marked `O` (chest) for the optional low-bell ONE.
+Seven strokes in 12 fast pulses. Durations **long-long-short-long-long-long-short** (2+2+1+2+2+2+1). Onsets fall on pulses **1, 3, 5, 6, 8, 10, 12**. Ewe musicians call this the most common gankogui part. A. M. Jones's informant Desmond Tay gave it the name **standard pattern**. Pulse 1 is marked `O` (chest) for the optional low-bell ONE.
 
 :::tubs title="Gankogui standard pattern (Agbadza)" pulses=12
 ```text
@@ -116,7 +116,7 @@ Speech: `dza . ma tek po ma tek po . kple . ku`
 
 ## Layer 1: bell over the four-feel
 
-Feet step R-L-R-L on the four dotted-quarter beats. The hands clap the bell. Then flip which one you attend to: listen only to your feet for 4 cycles, then only to the bell for 4.
+Feet step R-L-R-L on the four dotted-quarter beats. Hands clap the bell. Then flip attention: listen only to your feet for 4 cycles, then only to the bell for 4.
 
 :::practice title="Bell + feet ladder" minutes=6
 1. Dotted quarter = 60. Speak matekpo while stepping. No hands. 2 min.
@@ -162,7 +162,7 @@ Axatse by pulse: `pa . pa ti pa pa ti pa ti pa ti pa` (the phrase starts on puls
 
 ## Layer 3: kagaŋ offbeats
 
-Locke's description of the **widely known generic kagaŋ figure**: two strokes on the 2nd and 3rd eighths of every dotted-quarter beat. Agbadza's own kagaŋ phrase is a more complex 6-pulse motive (a 3-note figure plus a 2-note figure) that players can start on either figure. I haven't transcribed that one here because I couldn't verify its exact pulse placements, so use the generic figure as the drill.
+Locke's description of the **widely known generic kagaŋ figure**: two strokes on the 2nd and 3rd eighths of every dotted-quarter beat. Agbadza's own kagaŋ phrase is a more complex 6-pulse motive (a 3-note figure plus a 2-note figure) that players can start on either figure. I haven't transcribed that one here. I couldn't verify its exact pulse placements. Use the generic figure as the drill.
 
 :::tubs title="Generic Ewe kagaŋ figure + bell + feet" pulses=12
 ```text
@@ -194,7 +194,7 @@ Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses bet
 
 ## Cross-pulse: 3:2 and 3:4
 
-The same 12 pulses hold three beat-streams: **four-feel** (every 3 pulses), **six-feel** (every 2) and **three-feel** (every 4). Locke stresses that Agbadza flows to both six-feel and four-feel. The rattle's motion feels like six, while hearing four takes more effort.
+The same 12 pulses hold three beat-streams: **four-feel** (every 3 pulses), **six-feel** (every 2) and **three-feel** (every 4). Locke stresses that Agbadza flows to both six-feel and four-feel. The rattle's motion feels like six. Hearing four takes more work.
 
 :::tubs title="3:2: six-feel hands over four-feel feet" pulses=12
 ```text
@@ -252,12 +252,12 @@ Three-feel: `1 . . . 2 . . . 3 . . .`
 :::
 
 :::tip
-**Switch attention, not tempo.** Hold everything steady and move your listening from feet to hands to bell every 2 cycles. That's the core Ewe skill: **every layer stays true while your focus travels.**
+**Switch attention, not tempo.** Hold everything steady. Move your listening from feet to hands to bell every 2 cycles. That's the core Ewe skill: **every layer stays true while your focus travels.**
 :::
 
 ## Displacement: rotate the bell
 
-Locke recalls his teacher Godwin Agbeli displacing the bell on purpose to test whether students could keep their place. Here's the training version. **Feet stay on their beats. You start the seven-stroke figure on a different stroke**, so the bell is shifted against the feet.
+Locke recalls his teacher Godwin Agbeli displacing the bell on purpose to test whether students could keep their place. Training version: **feet stay on their beats. You start the seven-stroke figure on a different stroke**, so the bell is shifted against the feet.
 
 :::tubs title="Rotation drill: bell started on stroke 2 (training only)" pulses=12
 ```text
@@ -292,7 +292,7 @@ Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses bet
 
 ## Horn transfer
 
-No horn first, then horn in hand.
+No horn first. Then horn in hand.
 
 :::practice title="Bell-to-horn transfer" minutes=5
 1. **Bell as melody:** sing the standard pattern on one pitch while stepping the four-feel. Then play it on concert G with a clean, short articulation. Then outline a Mixolydian lick using exactly those seven onsets.
@@ -303,7 +303,7 @@ No horn first, then horn in hand.
 
 ## Sidebar: Gahu, the 4/4 cousin
 
-Ewe music isn't all 12/8. The gankogui part for **Gahu** is a duple-pulse 16-pulse bell, with onsets on pulses **1, 4, 7, 11, 15** (`x . . x . . x . . . x . . . x .`). That's Toussaint's Gahu timeline, and it matches the audio file for duple Pattern 4 in Wikipedia's "Bell pattern" article. Don't mix it up with son clave (`x . . x . . x . . . x . x . . .`): they differ only in the last stroke. Preview it now. It gets a full chapter later.
+Ewe music isn't all 12/8. The gankogui part for **Gahu** is a duple-pulse 16-pulse bell, with onsets on pulses **1, 4, 7, 11, 15** (`x . . x . . x . . . x . . . x .`). That's Toussaint's Gahu timeline. It matches the audio file for duple Pattern 4 in Wikipedia's "Bell pattern" article. Don't mix it up with son clave (`x . . x . . x . . . x . x . . .`): they differ only in the last stroke. Preview it now. It gets a full chapter later.
 
 :::tubs title="Gahu gankogui (16-pulse)" pulses=16
 ```text

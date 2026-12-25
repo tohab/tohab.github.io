@@ -12,7 +12,7 @@ focus:
   - "Contrast the standard bell with 6/8 clave without treating either tradition as derived from the other"
   - "Map Afro Blue's 3:2 and Coltrane's 2:3 onto the body, conceptually"
   - "Move one 6/8 horn motif across Ewe bell, Adowa frame and Afro-6/8 jazz feel"
-lead: "The same 12-pulse world sounds in Akan funeral music, Cuban Lucumí and Abakuá ceremonies, and some of the most famous jazz of the 1960s. This chapter keeps each one rooted in its own tradition and practices the shared rhythmic grammar, not a family tree."
+lead: "The same 12-pulse world sounds in Akan funeral music, Cuban Lucumí and Abakuá ceremonies, and some of the most famous jazz of the 1960s. Keep each one rooted in its own tradition. Practice the shared rhythmic grammar. Not a family tree."
 sections:
   - "Adowa: context and what's verified"
   - "Anku's frame: regulative beat and set orientation"
@@ -33,7 +33,7 @@ status: first-edition-draft
 
 # Akan Adowa and the Afro-6/8 Bridge: Bembé, Abakuá and Jazz
 
-The last chapter widens the map. **Adowa** brings in a fourth West African tradition (Akan). **Bembé and Abakuá** show 12-pulse bell music as living Cuban ritual practice. **Afro Blue** and **Footprints** show jazz musicians working with the same cross-rhythmic grammar. Treat these as related practices, each with its own history, not as "originals" and "copies".
+The map widens. **Adowa** brings in a fourth West African tradition (Akan). **Bembé and Abakuá** show 12-pulse bell music as living Cuban ritual practice. **Afro Blue** and **Footprints** show jazz musicians working with the same cross-rhythmic grammar. Related practices. Each with its own history. Not "originals" and "copies".
 
 ## Adowa: context and what's verified
 
@@ -46,7 +46,7 @@ The last chapter widens the map. **Adowa** brings in a fourth West African tradi
 
 ## Anku's frame: regulative beat and set orientation
 
-Hold four felt beats on the feet and the regulative beat on the chest. Then let a 12-point pattern (here, the standard bell as a stand-in) shift its orientation against them.
+Hold four felt beats on the feet. Regulative beat on the chest. Then let a 12-point pattern (here, the standard bell as a stand-in) shift its orientation against them.
 
 :::tubs title="Frame: regulative beat + four felt beats + bell" pulses=12
 ```text
@@ -117,12 +117,12 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 - **Abakuá** is the Carabalí society modeled on **Ékpè of the Cross River region** (SE Nigeria / SW Cameroon). Its biankomeko ensemble includes **bonkó enchemiyá, obí apá, kuchí yeremá, biankomé, ekón** (bell), **itones** and **erikundi**. The ekón is often described as playing a triple-time counterpart of rumba clave.
 
 :::trap
-I'm not notating the **ekón** pattern: I couldn't verify its exact positions. Roots matter too. The Lucumí and Abakuá practices descend from specific Yorùbá and Cross River traditions, but the Ewe, Akan and Mandé music in this course isn't "the source" of Cuban music. Each tradition kept developing on its own.
+I'm not notating the **ekón** pattern. I couldn't verify its exact positions. Roots matter too. The Lucumí and Abakuá practices descend from specific Yorùbá and Cross River traditions. The Ewe, Akan and Mandé music in this course isn't "the source" of Cuban music. Each tradition kept developing on its own.
 :::
 
 ## Standard bell vs 6/8 clave
 
-Both are documented 12-pulse timelines (Wikipedia bell pattern MIDI, as in Ch 1): **standard pattern** 1,3,5,6,8,10,12 and **6/8 clave** 1,3,6,8,10. The 6/8 clave is the standard pattern with pulses 5 and 12 removed.
+Both are documented 12-pulse timelines (Wikipedia bell pattern MIDI, as in Ch 1): **standard pattern** 1,3,5,6,8,10,12 and **6/8 clave** 1,3,6,8,10. The 6/8 clave is the standard pattern with pulses 5 and 12 removed. Same pulses. Two strokes gone.
 
 :::tubs title="Standard bell vs 6/8 clave" pulses=12
 ```text
@@ -173,7 +173,7 @@ Switch between standard bell and 6/8 clave every 4 cycles **without the feet not
 
 ## Jazz bridge: Afro Blue and Footprints (conceptual)
 
-This section is about **rhythm only**. No melodies, chords or transcriptions are given.
+This section is about **rhythm only**. No melodies, chords, or transcriptions.
 
 - **Afro Blue** (Mongo Santamaría, first recorded 1959 with Cal Tjader's group) is described as the first jazz standard built on a typical African **3:2 cross-rhythm**: the bass plays six cross-beats per 12/8 measure against four main beats. **John Coltrane's** 1963 recordings (with Elvin Jones) put it in 3/4 with **2 cross-beats per measure (2:3)**.
 - **Footprints** (Wayne Shorter, on *Adam's Apple*, 1966, and Miles Davis's *Miles Smiles*, 1967) is often written in 3/4 or 6/8 but isn't a jazz waltz: the feel moves between simple and compound groupings. The *Miles Smiles* recording explores 12/8 against 4/4.
