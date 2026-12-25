@@ -14,6 +14,7 @@ _generated/
 assets/img/raw/
 secret_plain/
 __pycache__/
+tutor_src/.build/
 
 # Brainstorm mockups (local only)
 .superpowers/

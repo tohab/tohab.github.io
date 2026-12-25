@@ -1,0 +1,11 @@
+id: CHAPTER_ID
+number: CHAPTER_NUMBER
+title: Chapter CHAPTER_NUMBER
+summary: Replace this summary.
+body: |
+  ## Start here
+
+  Write the chapter in this file. Headings use ## and ###. Lists use -.
+  Then rebuild with:
+
+  python3 tutor_src/build.py --subject SUBJECT_ID

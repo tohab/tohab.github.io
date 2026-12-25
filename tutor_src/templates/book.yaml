@@ -1,0 +1,11 @@
+id: SUBJECT_ID
+title: SUBJECT_ID
+subtitle: A short learning book
+instrument: ""
+level: beginner
+pdf_name: SUBJECT_ID-method-book.pdf
+chapters:
+  - id: chapter-1
+    number: 1
+    title: Chapter 1
+    file: chapters/chapter-1.yaml
