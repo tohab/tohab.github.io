@@ -12,7 +12,7 @@ focus:
   - "Treat tingling and light-headedness as signals to ease off, not goals"
   - "Know why this practice is never done in or near water, driving, or standing"
   - "Separate the immune findings from broad health claims"
-lead: "The Wim Hof Method breathing is cyclic hyperventilation followed by breath retention. It has real physiology behind it and real risks. This chapter teaches a gentle version on dry land, lying down, with strict safety rules."
+lead: "Wim Hof Method breathing is cyclic hyperventilation followed by breath retention. Real physiology. Real risks. This chapter teaches a gentle version on dry land, lying down, with strict safety rules."
 sections:
   - "Safety gate: read before practicing"
   - "What the method is"
@@ -37,7 +37,7 @@ status: first-edition-draft
 
 # The Wim Hof Method, Safely
 
-This is the first practice in the course built around deliberate hyperventilation. It can feel intense: tingling, buzzing, warmth, light-headedness. Those sensations come from real changes in blood gases. They are not a sign that you are doing it "better".
+First practice in the course built around deliberate hyperventilation. It can feel intense: tingling, buzzing, warmth, light-headedness. Those sensations come from real changes in blood gases. They are not a sign you are doing it "better".
 
 ## Safety gate: read before practicing
 
@@ -59,7 +59,7 @@ The breathing part of the Wim Hof Method has three parts per round:
 2. **Retention:** after the last exhale, hold the breath out, with lungs comfortably empty, until you feel the urge to breathe.
 3. **Recovery breath:** inhale fully, hold for about 15 seconds, then release.
 
-Then the next round begins. Cold exposure is a separate part of the wider Wim Hof Method. This chapter covers only the breathing, and it does not ask you to combine it with cold water.
+Then the next round begins. Cold exposure is a separate part of the wider Wim Hof Method. This chapter covers only the breathing. No cold water required, and none invited.
 
 In the Stanford 2023 trial (Chapter 2), a related practice was studied as "cyclic hyperventilation with retention".
 
@@ -77,19 +77,19 @@ In the Stanford 2023 trial (Chapter 2), a related practice was studied as "cycli
 About 30 deep breaths · exhale and hold until the urge to breathe · full inhale, hold 15 seconds · release. Lying down, on dry land.
 :::
 
-Tingling in fingers, lips or face is common. If it becomes strong, or you feel dizzy, make the breaths smaller or stop.
+Tingling in fingers, lips or face is common. If it gets strong, or you feel dizzy, make the breaths smaller or stop.
 
 ## Why water is the hard line
 
-Your urge to breathe is driven mostly by rising carbon dioxide, not by falling oxygen. Hyperventilation lowers CO₂. Afterward, during a breath hold, oxygen can fall to dangerous levels before CO₂ rises enough to force a breath. On land, lying down, fainting is unpleasant but usually brief. In water, it can be fatal.
+Your urge to breathe is driven mostly by rising carbon dioxide, not by falling oxygen. Hyperventilation lowers CO₂. During a later breath hold, oxygen can fall to dangerous levels before CO₂ rises enough to force a breath. On land, lying down, fainting is unpleasant but usually brief. In water, it can be fatal.
 
 The Wim Hof Method's own safety page on shallow water blackout warns against practicing the breathing before or during immersion in or over water, while piloting a vehicle, or in any situation where losing consciousness could cause harm. In 2022, a Singapore coroner cautioned against prolonged underwater breath-holding after hyperventilation, following a drowning.
 
-Cold showers or plunges should be done with normal breathing, separately.
+Cold showers or plunges belong with normal breathing, separately.
 
 ## What the research shows
 
-- **Immune response:** Kox and colleagues (PNAS, 2014) trained 12 volunteers for 10 days in meditation, breathing techniques including cyclic hyperventilation followed by breath retention, and cold exposure. After an injected bacterial toxin, the trained group showed a faster rise in the anti-inflammatory cytokine IL-10 and lower levels of several pro-inflammatory cytokines than 12 untrained controls. This is a striking result, but the group was small, and the training combined breathing, meditation and cold, so it doesn't isolate breathing alone.
+- **Immune response:** Kox and colleagues (PNAS, 2014) trained 12 volunteers for 10 days in meditation, breathing techniques including cyclic hyperventilation followed by breath retention, and cold exposure. After an injected bacterial toxin, the trained group showed a faster rise in the anti-inflammatory cytokine IL-10 and lower levels of several pro-inflammatory cytokines than 12 untrained controls. Striking. Also small. The training combined breathing, meditation and cold, so it doesn't isolate breathing alone.
 - **Mental health:** Fincham and colleagues (Scientific Reports, 2024) ran a blinded randomized trial in 200 healthy young adults comparing 3 weeks of daily high-ventilation breathwork with retention against an active comparator. Both groups improved in stress, with no significant difference between them. So the specific benefit over a well-designed comparison is not established.
 - **Broad claims:** claims that the method cures disease, "alkalizes" the body in a lasting way, or replaces medical care are not supported.
 

@@ -38,7 +38,7 @@ status: first-edition-draft
 
 # Retention, Compassion, and Open Awareness: Building Your Practice
 
-You've practiced awareness, downshifting, classical calming breaths, resonance, activation, high-ventilation rounds and gentle connected breathing. This chapter adds the last classical element, **kumbhaka** (retention), with strict limits. It also develops the meditation side: compassion and open awareness.
+You've practiced awareness, downshifting, classical calming breaths, resonance, activation, high-ventilation rounds and gentle connected breathing. This chapter adds the last classical element, **kumbhaka** (retention), with strict limits. Then the meditation side: compassion and open awareness.
 
 ## Safety gate: read before practicing retentions
 
@@ -50,14 +50,14 @@ Retentions here are **short and comfortable**. Never hold until you strain, see 
 
 ## Kumbhaka: breath retention
 
-In pranayama, kumbhaka means holding the breath. There are two main kinds:
+In pranayama, kumbhaka means holding the breath. Two main kinds:
 
 - **Antara kumbhaka:** retention after inhaling, lungs full.
 - **Bahya kumbhaka:** retention after exhaling, lungs empty.
 
-Traditional texts describe long retentions and ratios such as 1:4:2 (inhale : retention : exhale). Those are advanced practices taught with a teacher. This course uses only **short retentions of 2 to 4 counts**, added to slow breathing you already know.
+Traditional texts describe long retentions and ratios such as 1:4:2 (inhale : retention : exhale). Advanced work, taught with a teacher. This course uses only **short retentions of 2 to 4 counts**, added to slow breathing you already know.
 
-Why be conservative? Holding the breath raises CO₂ and changes pressure in the chest, which affects heart rate and blood pressure. Gentle holds are fine for most healthy people. Long or strained holds are not needed for the benefits of slow breathing.
+Why be conservative? Holding the breath raises CO₂ and changes pressure in the chest, which affects heart rate and blood pressure. Gentle holds are fine for most healthy people. Long or strained holds are not required for the benefits of slow breathing.
 
 ## Short retention inside nadi shodhana
 
@@ -80,7 +80,7 @@ A simple alternative is box breathing from Chapter 2, which already includes sho
 
 ## Loving-kindness (metta)
 
-Metta is a Buddhist practice of deliberately cultivating goodwill. Modern research on loving-kindness meditation is encouraging but modest. Zeng and colleagues (2015) meta-analyzed studies and found loving-kindness meditation increased positive emotions, with effects ranging by study design.
+Metta is a Buddhist practice of deliberately cultivating goodwill. Modern research on loving-kindness meditation is encouraging, and modest. Zeng and colleagues (2015) meta-analyzed studies and found loving-kindness meditation increased positive emotions, with effects ranging by study design.
 
 Basic phrases, said silently:
 
@@ -97,13 +97,13 @@ Then extend to others, one at a time:
 4. **A difficult person**, only if it doesn't feel forced. You can skip this.
 5. **All beings.**
 
-If phrases feel sentimental, use a simple wish: "May you be well." If you feel nothing, that's fine; the practice is the intention, repeated.
+If the phrases feel sentimental, use a simple wish: "May you be well." Feel nothing? Fine. The practice is the intention, repeated.
 
 ## Open monitoring, Zen, and gentle inquiry
 
-**Open monitoring** means resting in awareness itself, noticing whatever arises without choosing a single anchor. Zen practice (*zazen*) often includes simply sitting, aware of posture and breath, letting thoughts come and go. Some Zen teachers count breaths or follow the breath; others emphasize "just sitting".
+**Open monitoring** means resting in awareness itself. Notice whatever arises. No single anchor required. Zen practice (*zazen*) often includes simply sitting, aware of posture and breath, letting thoughts come and go. Some Zen teachers count breaths or follow the breath. Others emphasize "just sitting".
 
-**Non-dual inquiry** asks questions like: "What is aware of this breath?" or "Can I find the one who is listening?" The aim is to look for the sense of a separate observer and notice what is found, which may be sensations, thoughts, or simple openness. Don't force an insight. If inquiry feels confusing or destabilizing, return to the breath or to metta.
+**Non-dual inquiry** asks questions like: "What is aware of this breath?" or "Can I find the one who is listening?" Look for the sense of a separate observer and notice what turns up: sensations, thoughts, or simple openness. Don't force an insight. If inquiry feels confusing or destabilizing, return to the breath or to metta.
 
 :::trap
 Chasing special states. After intense breathwork, it's tempting to treat meditation as a way to reproduce unusual experiences. Open awareness is about being present with ordinary experience, not collecting states.
@@ -118,7 +118,7 @@ A sustainable plan for the coming months:
 - **Activating practices:** kapalabhati, bhastrika or Wim Hof rounds, at most a few times a week, earlier in the day, always with the safety gates.
 - **Review monthly:** what did you actually do, and what helped?
 
-This fits a daily 10-minute meditation goal without requiring long sessions.
+A daily 10-minute meditation goal, without requiring long sessions.
 
 ## 10-minute core practice
 

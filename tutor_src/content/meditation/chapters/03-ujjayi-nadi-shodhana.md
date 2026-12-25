@@ -12,7 +12,7 @@ focus:
   - "Learn the Vishnu mudra hand position for alternate nostril breathing"
   - "Practice nadi shodhana without retentions first"
   - "Separate measured effects (blood pressure, HRV) from traditional nadi-clearing claims"
-lead: "Two classical pranayamas that slow and smooth the breath. Ujjayi adds a quiet sound that gives attention something steady to hold. Nadi shodhana alternates nostrils in a rhythm that many people find settling."
+lead: "Two classical pranayamas that slow and smooth the breath. Ujjayi adds a quiet sound for attention to hold. Nadi shodhana alternates nostrils in a rhythm many people find settling."
 sections:
   - "Pranayama in brief"
   - "Ujjayi: the ocean breath"
@@ -37,15 +37,15 @@ status: first-edition-draft
 
 # Classical Calm: Ujjayi and Nadi Shodhana
 
-Pranayama is the yogic family of breathing practices. The word is often translated as "extension" or "regulation" of *prana*, the traditional term for life energy. You don't need to accept the energy model to use the techniques. Mechanically, both practices in this chapter slow the breath and add a steady point of focus.
+Pranayama is the yogic family of breathing practices. The word is often translated as "extension" or "regulation" of *prana*, the traditional term for life energy. You don't need the energy model. Mechanically, both practices here slow the breath and give attention a steady place to sit.
 
 ## Pranayama in brief
 
-Classical pranayama includes gentle practices like the ones here, activating practices like kapalabhati and bhastrika (Chapter 5), and breath retentions called kumbhaka (Chapter 8). A traditional session often builds from easy to strong and ends in stillness. This course follows that order: calming first, activating later, retentions last and gated.
+Classical pranayama includes gentle practices like these, activating practices like kapalabhati and bhastrika (Chapter 5), and breath retentions called kumbhaka (Chapter 8). A traditional session often builds from easy to strong and ends in stillness. This course follows that order: calming first, activating later, retentions last and gated.
 
 ## Ujjayi: the ocean breath
 
-Ujjayi means "victorious" breath. You breathe through the nose while slightly narrowing the glottis, the opening between the vocal folds. That creates a soft sound like ocean waves or a whisper of "haaa".
+Ujjayi means "victorious" breath. You breathe through the nose while slightly narrowing the glottis, the opening between the vocal folds. Soft sound. Ocean waves, or a whisper of "haaa".
 
 1. Sit tall. Breathe in and out through the nose normally a few times.
 2. To find the narrowing, exhale through the open mouth with a whispered "haaa", as if fogging a mirror. Notice the slight constriction in the throat.
@@ -63,7 +63,7 @@ Inhale through the nose for 4 with a soft ocean sound · exhale through the nose
 
 ## Nadi shodhana: alternate nostril breathing
 
-Nadi shodhana means "channel cleaning" in the traditional vocabulary. You close one nostril at a time and breathe through the other, alternating.
+Nadi shodhana means "channel cleaning" in the traditional vocabulary. Close one nostril, breathe through the other, then switch.
 
 **Basic round, no retention:**
 
@@ -93,7 +93,7 @@ Press gently on the side of the nostril, not the bridge. If your arm gets tired,
 
 ## Traditional claims and measured effects
 
-Traditional texts say alternate nostril breathing balances the solar and lunar channels and calms the mind. Those are traditional claims; they aren't measured directly in modern studies.
+Traditional texts say alternate nostril breathing balances the solar and lunar channels and calms the mind. Those are traditional claims. Modern studies don't measure solar and lunar channels.
 
 What studies do measure:
 
@@ -101,7 +101,7 @@ What studies do measure:
 - **HRV and blood pressure in hypertension:** Upadhyay and colleagues (2023) ran a randomized trial of Nadishodhana and Bhramari in people with hypertension and measured HRV, reaction time and blood pressure.
 - **Overall:** reviews of pranayama find promising effects on stress and anxiety, but many studies are small.
 
-So: there is some evidence of calming, cardiovascular effects. The "nadi clearing" explanation remains a traditional framework.
+Some evidence of calming, cardiovascular effects. The "nadi clearing" explanation remains a traditional framework.
 
 ## 10-minute core practice
 

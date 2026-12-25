@@ -10,7 +10,7 @@ session_minutes: "10 core + optional 20-30 deeper"
 
 **Arc:** notice the breath, calm it, learn classical calming pranayama, settle into resonance, add activation carefully, study high-ventilation practice safely, understand holotropic breathwork with a gentle home version, then add gated retention, compassion and open awareness, and build a personal plan.
 
-Suggested pacing: **one chapter per week**, with the 10-minute core daily. Move on when the exit checks feel easy. Spend longer on Chapters 5-8 if you like.
+Suggested pacing: **one chapter per week**, with the 10-minute core daily. Move on when the exit checks feel easy. Chapters 5-8 can take longer if you like.
 
 | Week | Chapter | Breathwork | Meditation thread | Safety gate |
 | --- | --- | --- | --- | --- |
@@ -25,9 +25,9 @@ Suggested pacing: **one chapter per week**, with the 10-minute core daily. Move 
 
 ## After Chapter 8
 
-- Keep a daily 10-minute core built from your favorite practices.
+- Keep a daily 10-minute core built from practices you actually like.
 - Add deeper sits 2-3 times a week.
-- Revisit earlier chapters rather than chasing stronger techniques.
+- Revisit earlier chapters. Stronger techniques can wait.
 - If you want full holotropic breathwork, choose a trained facilitator with screening.
 
 ## Open questions for Rohan

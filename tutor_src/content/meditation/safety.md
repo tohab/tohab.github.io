@@ -7,7 +7,7 @@ status: first-edition-draft
 
 # Safety and Contraindications
 
-This course is for general education and practice. It is **not medical or mental health care**, and it does not diagnose, treat or cure any condition. If you have a health condition, are pregnant, or take medication, check with a qualified clinician before starting stronger breathing practices.
+This course is for general education and practice. It is **not medical or mental health care**. It does not diagnose, treat or cure any condition. If you have a health condition, are pregnant, or take medication, check with a qualified clinician before starting stronger breathing practices.
 
 ## General rules for every practice
 
@@ -73,7 +73,7 @@ Use caution with asthma or COPD, panic disorder, or a history of fainting. A pub
 
 ## Meditation-specific cautions
 
-Meditation is usually safe, but not always. The NCCIH notes that few studies have examined harms, and reviews have found reports of anxiety, depression, and other difficult experiences. Lindahl and colleagues (2017) documented a range of meditation-related challenges among Western Buddhist practitioners.
+Meditation is usually safe. Not always. The NCCIH notes that few studies have examined harms, and reviews have found reports of anxiety, depression, and other difficult experiences. Lindahl and colleagues (2017) documented a range of meditation-related challenges among Western Buddhist practitioners.
 
 - If you have PTSD, a trauma history, depression, bipolar disorder or psychosis, consider practicing with a qualified teacher or clinician, and keep sessions shorter.
 - If practice brings persistent distress, insomnia, dissociation or feeling unreal, stop and seek professional help.
