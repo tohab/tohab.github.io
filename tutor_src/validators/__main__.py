@@ -8,6 +8,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +22,7 @@ from tutor_src.engine.errors import ContentError  # noqa: E402
 from tutor_src.engine.builder import load_plugin  # noqa: E402
 from tutor_src.engine.directives import default_registry  # noqa: E402
 from tutor_src.engine.parser import parse_chapter  # noqa: E402
+from tutor_src.engine.rhythm import register_rhythm_directives  # noqa: E402
 from tutor_src.engine.score_meta import ALLOWED_SUBDIVISION, BPM_MAX, BPM_MIN  # noqa: E402
 from tutor_src.lib.abc import CHORD_RE, parse_abc, validate_tune  # noqa: E402
 
@@ -86,7 +88,7 @@ def validate_subject(subject: str) -> list[str]:
             errors.append(f"{subject}: missing chapter file {meta['file']}")
             continue
         raw = path.read_text(encoding="utf-8")
-        if HTML_RE.search(raw):
+        if HTML_RE.search(_without_fences(raw)):
             errors.append(f"{path.relative_to(ROOT)}: raw HTML is not allowed")
         if STYLE_RE.search(raw):
             errors.append(f"{path.relative_to(ROOT)}: style= is not allowed")
@@ -137,6 +139,18 @@ def validate_chapter(chapter: dict, verified: set[str]) -> list[str]:
                     pattern_for(item["note"])
                 except Exception:
                     errors.append(f"{label}: no fingering for card {item.get('note')}")
+        if block.get("type") == "tubs":
+            rows = block.get("rows") or []
+            widths = {len(row.get("cells") or []) for row in rows}
+            if len(widths) > 1:
+                errors.append(f"{label}: TUBS rows have unequal cell counts")
+            continue
+        if block.get("type") == "listen" and block.get("items"):
+            for item in block.get("items") or []:
+                url = item.get("url") or ""
+                if "youtube.com/watch" not in url:
+                    errors.append(f"{label}: listen URL is not YouTube: {url}")
+            continue
         if block.get("type") != "score":
             continue
         errors.extend(validate_metronome(block, label))
@@ -145,18 +159,72 @@ def validate_chapter(chapter: dict, verified: set[str]) -> list[str]:
         except Exception as exc:
             errors.append(f"{label}/{block.get('slug')}: ABC parse failed: {exc}")
             continue
-        for chord in tune.chords:
-            if not CHORD_RE.match(chord):
-                errors.append(f"{label}/{block.get('slug')}: bad chord {chord}")
-        if chapter.get("range_low") and chapter.get("range_high"):
-            errors.extend(
-                validate_tune(
-                    tune,
-                    low=chapter["range_low"],
-                    high=chapter["range_high"],
-                    label=f"{label}/{block['slug']}",
+        tunes = []
+        if tune.voices:
+            for voice in tune.voices:
+                clone = parse_abc(block["abc"])
+                clone.bars = voice.bars
+                clone.voices = []
+                tunes.append((voice.name, clone))
+        else:
+            tunes.append((block.get("slug"), tune))
+        for voice_label, voice_tune in tunes:
+            for chord in voice_tune.chords:
+                if not CHORD_RE.match(chord):
+                    errors.append(f"{label}/{block.get('slug')}: bad chord {chord}")
+            if _looks_like_note(chapter.get("range_low")) and _looks_like_note(chapter.get("range_high")):
+                errors.extend(
+                    validate_tune(
+                        voice_tune,
+                        low=chapter["range_low"],
+                        high=chapter["range_high"],
+                        label=f"{label}/{block['slug']}/{voice_label}",
+                    )
                 )
-            )
+            elif voice_tune.percussion or tune.voices:
+                errors.extend(_validate_bar_totals(voice_tune, f"{label}/{block['slug']}/{voice_label}"))
+    return errors
+
+
+def _registry_for(subject: str):
+    registry = default_registry()
+    plugin = load_plugin(subject)
+    if plugin and hasattr(plugin, "register_directives"):
+        plugin.register_directives(registry)
+    elif plugin and hasattr(plugin, "directive_registry"):
+        return plugin.directive_registry()
+    return registry
+
+
+def _without_fences(text: str) -> str:
+    kept = []
+    in_fence = False
+    for line in text.splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            kept.append(line)
+    return "\n".join(kept)
+
+
+def _looks_like_note(value: Any) -> bool:
+    return bool(value) and bool(re.fullmatch(r"[A-G][#b]?-?\d+", str(value).strip()))
+
+
+def _validate_bar_totals(tune, label: str) -> list[str]:
+    from fractions import Fraction
+
+    errors: list[str] = []
+    try:
+        num, den = tune.meter.split("/")
+        expected = Fraction(int(num), int(den)) * 4
+    except Exception:
+        return [f"{label}: invalid meter {tune.meter!r}"]
+    for index, bar in enumerate(tune.bars, start=1):
+        total = sum((n.duration for n in bar), Fraction(0))
+        if total != expected:
+            errors.append(f"{label}: bar {index} has {total} beats, expected {expected}")
     return errors
 
 

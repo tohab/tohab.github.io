@@ -38,7 +38,7 @@ TOKEN_RE = re.compile(
   | (?P<tuplet>\(\d(?::\d)?(?::\d)?)
   | (?P<sluropen>\()
   | (?P<slurclose>\))
-  | (?P<bar>\|+|\[\|\]|:\|:\||\|:|:\|)
+  | (?P<bar>\|+\]?|\[\|\]|:\|:\||\|:|:\|)
   | (?P<rest>[zx][\d/]*)
   | (?P<note>[\^=_]*[A-Ga-g][,']*[\d/]*)
   | (?P<tie>-)
@@ -72,6 +72,16 @@ class AbcTune:
     bars: list[list[AbcNote]] = field(default_factory=list)
     chords: list[str] = field(default_factory=list)
     source: str = ""
+    voices: list["AbcVoice"] = field(default_factory=list)
+    percussion: bool = False
+    clef: str = "treble"
+
+
+@dataclass
+class AbcVoice:
+    ident: str
+    name: str
+    bars: list[list[AbcNote]] = field(default_factory=list)
 
 
 class AbcError(ValueError):
@@ -81,6 +91,8 @@ class AbcError(ValueError):
 def parse_abc(source: str) -> AbcTune:
     headers: dict[str, str] = {}
     body_lines: list[str] = []
+    voice_chunks: list[tuple[str, str, list[str]]] = []
+    current_voice: tuple[str, str, list[str]] | None = None
     for raw in source.splitlines():
         line = raw.strip()
         if not line or line.startswith("%"):
@@ -88,27 +100,59 @@ def parse_abc(source: str) -> AbcTune:
         if line.startswith("w:") or line.startswith("W:"):
             continue
         match = HEADER_RE.match(line)
-        if match and match.group(1) in {"X", "T", "M", "L", "K", "Q", "C", "R"} and not body_lines:
+        if match and match.group(1) == "V":
+            if current_voice:
+                voice_chunks.append(current_voice)
+            ident, name = _parse_voice_header(match.group(2).strip())
+            current_voice = (ident, name, [])
+            continue
+        if match and match.group(1) in {"X", "T", "M", "L", "K", "Q", "C", "R"} and not body_lines and current_voice is None:
             headers[match.group(1)] = match.group(2).strip()
             continue
         if match and match.group(1) == "K":
             headers["K"] = match.group(2).strip()
             continue
-        body_lines.append(line.replace("!", " "))
+        cleaned = line.replace("!", " ")
+        if current_voice is not None:
+            current_voice[2].append(cleaned)
+        else:
+            body_lines.append(cleaned)
+    if current_voice:
+        voice_chunks.append(current_voice)
     if "K" not in headers:
         raise AbcError("ABC tune is missing K:")
+    key_field = headers.get("K", "C")
+    percussion = "clef=perc" in key_field.lower() or bool(voice_chunks)
     tune = AbcTune(
         title=headers.get("T", ""),
         meter=headers.get("M", "4/4"),
         unit=_parse_unit(headers.get("L", "1/8")),
-        key=headers.get("K", "C").split()[0],
+        key=key_field.split()[0],
         tempo=headers.get("Q", ""),
         source=source,
+        percussion=percussion,
+        clef="percussion" if percussion else "treble",
     )
+    if voice_chunks:
+        voices: list[AbcVoice] = []
+        for ident, name, lines in voice_chunks:
+            body = " ".join(lines)
+            notes = _tokenize_body(body, tune)
+            voices.append(AbcVoice(ident=ident, name=name, bars=_split_bars(notes)))
+        tune.voices = voices
+        tune.bars = voices[0].bars if voices else []
+        return tune
     body = " ".join(body_lines)
     notes = _tokenize_body(body, tune)
     tune.bars = _split_bars(notes)
     return tune
+
+
+def _parse_voice_header(raw: str) -> tuple[str, str]:
+    ident = raw.split()[0] if raw else "1"
+    name_match = re.search(r'name="([^"]*)"', raw)
+    name = name_match.group(1) if name_match else f"Voice {ident}"
+    return ident, name
 
 
 def validate_tune(
@@ -149,6 +193,8 @@ def validate_tune(
 
 
 def abc_to_lilypond(tune: AbcTune, *, swing: bool = False, rehearsal: list[tuple[int, str]] | None = None) -> str:
+    if tune.voices or tune.percussion:
+        return _voices_to_lilypond(tune)
     key_ly = _lily_key(tune.key)
     meter = tune.meter
     chord_bits: list[str] = []
@@ -498,3 +544,37 @@ def _lily_chord(chord: str, duration: Fraction) -> str:
 
 def _lily_skip(duration: Fraction) -> str:
     return "s" + _lily_dur(duration)
+
+
+def _voices_to_lilypond(tune: AbcTune) -> str:
+    voices = tune.voices or [AbcVoice(ident="1", name=tune.title or "Rhythm", bars=tune.bars)]
+    staves = []
+    for index, voice in enumerate(voices):
+        bits = [r"\clef percussion", rf"\time {tune.meter}"]
+        if tune.tempo and index == 0:
+            bits.append(_lily_percussion_tempo(tune.tempo))
+        for bar in voice.bars:
+            for note in bar:
+                bits.append(note.lily)
+            bits.append("|")
+        staff = " ".join(bits)
+        label = _lily_escape(voice.name)
+        staves.append(rf'\new Staff \with {{ instrumentName = "{label}" }} {{ {staff} }}')
+    joined = "\n    ".join(staves)
+    return f"\\score {{\n  <<\n    {joined}\n  >>\n  \\layout {{ }}\n}}\n"
+
+
+def _lily_escape(text: str) -> str:
+    return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def _lily_percussion_tempo(tempo: str) -> str:
+    match = re.search(r"(\d+)\s*/\s*(\d+)\s*=\s*(\d+)", tempo)
+    if match:
+        count, unit, bpm = match.group(1), match.group(2), match.group(3)
+        if count == "1":
+            return rf"\tempo {unit} = {bpm}"
+        if count == "3" and unit == "8":
+            return rf"\tempo 4. = {bpm}"
+        return rf"\tempo {unit} = {bpm}"
+    return _lily_tempo(tempo, swing=False)

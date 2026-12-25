@@ -131,6 +131,8 @@ def _parse_body(
     lines = body.splitlines()
     blocks: list[dict[str, Any]] = []
     paragraph: list[str] = []
+    list_items: list[str] = []
+    list_kind: str | None = None
     index = 0
 
     def flush_paragraph() -> None:
@@ -140,6 +142,17 @@ def _parse_body(
                 blocks.append({"type": "prose", "text": text})
             paragraph.clear()
 
+    def flush_list() -> None:
+        nonlocal list_kind
+        if list_items:
+            blocks.append({"type": list_kind or "ul", "items": list(list_items)})
+            list_items.clear()
+        list_kind = None
+
+    def flush_all() -> None:
+        flush_paragraph()
+        flush_list()
+
     while index < len(lines):
         raw = lines[index]
         line_no = line_offset + index
@@ -147,7 +160,7 @@ def _parse_body(
         _reject_unsafe(stripped, path=path, line_no=line_no, in_fence=False)
 
         if not stripped:
-            flush_paragraph()
+            flush_all()
             index += 1
             continue
 
@@ -156,7 +169,7 @@ def _parse_body(
 
         open_match = DIRECTIVE_OPEN_RE.match(stripped)
         if open_match:
-            flush_paragraph()
+            flush_all()
             name = open_match.group(1).lower()
             attrs = _parse_attrs(open_match.group(2), path=path, line=line_no)
             body_lines, next_index = _read_directive(lines, index + 1, path=path, line_offset=line_offset)
@@ -173,7 +186,7 @@ def _parse_body(
 
         heading = HEADING_ID_RE.match(stripped)
         if heading:
-            flush_paragraph()
+            flush_all()
             marks, title, sid = heading.group(1), heading.group(2).strip(), heading.group(3)
             if marks == "#":
                 # Chapter openers already render the frontmatter title.
@@ -207,7 +220,7 @@ def _parse_body(
         paragraph.append(stripped)
         index += 1
 
-    flush_paragraph()
+    flush_all()
     _assign_section_ids(blocks)
     return blocks
 
