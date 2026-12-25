@@ -13,7 +13,7 @@ import {
 } from "../lib/scheduler.js";
 import { VERIFIED_FINGERINGS, starterState } from "../lib/starter-decks.js";
 import { createMemoryAdapter, loadOrSeed, migrateState } from "../lib/storage.js";
-import { createEmptyCard } from "../vendor/ts-fsrs.js";
+import { createEmptyCard } from "../third_party/ts-fsrs.js";
 
 function reviewDeck() {
   const state = starterState(new Date("2026-01-01T12:00:00Z"));

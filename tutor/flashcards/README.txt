@@ -14,7 +14,7 @@ cross-device store without rewriting the review screens.
 Scheduler
 ---------
 Vendored ts-fsrs 5.4.1 (MIT), which implements FSRS-6.
-See vendor/NOTICE.txt and vendor/LICENSE-ts-fsrs.txt.
+See third_party/NOTICE.txt and third_party/LICENSE-ts-fsrs.txt.
 
 Tests
 -----

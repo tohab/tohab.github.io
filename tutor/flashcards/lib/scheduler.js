@@ -1,4 +1,4 @@
-import { fsrs, Rating, State } from "../vendor/ts-fsrs.js";
+import { fsrs, Rating, State } from "../third_party/ts-fsrs.js";
 import { CARD_LEARNING, CARD_NEW, CARD_RELEARNING, CARD_REVIEW, serializeFsrsCard, toFsrsCard } from "./model.js";
 import { todayBucket } from "./storage.js";
 import { endOfLocalDay, formatInterval, localDateKey, nextLocalMidnight, uid } from "./time.js";
