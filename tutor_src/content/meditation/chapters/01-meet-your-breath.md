@@ -12,7 +12,7 @@ focus:
   - "Find a low, easy belly-and-rib breath without forcing depth"
   - "Use the breath as an anchor, and treat wandering as the rep, not the failure"
   - "Learn the stop rules that apply to every later chapter"
-lead: "You have played saxophone for 15 years, so breath support is not new to you. This chapter separates the breath you perform with from the breath you live with, and builds the attention skill that every later technique depends on."
+lead: "Fifteen years of saxophone means breath support is old news. This chapter splits the breath you perform with from the breath you live with, and trains the attention skill every later technique depends on."
 sections:
   - "Before you start: safety in one minute"
   - "What the breath is doing"
@@ -37,9 +37,9 @@ status: first-edition-draft
 
 # Meet Your Breath: Awareness Before Control
 
-Most breathwork asks you to change the breath. Before that, it helps to know what your breath does on its own. This chapter is about **noticing**: where the breath moves, how fast it goes, what happens when attention drifts, and how to come back without a fight.
+Most breathwork wants you to change the breath. First, watch what it does unsupervised. This chapter is about **noticing**: where the breath moves, how fast it goes, what happens when attention leaves, and how to come back without a fight.
 
-That noticing skill is the 30% of this course that is meditation rather than breath control. It pays off later. When a technique asks for a 5-second inhale or a short retention, you'll already know what strain, dizziness and ease feel like from the inside.
+That noticing is the 30% of this course that is meditation rather than breath control. Later chapters will ask for a 5-second inhale or a short retention. Strain, dizziness, and ease will already feel familiar from the inside.
 
 ## Before you start: safety in one minute
 
@@ -49,15 +49,15 @@ Read [safety.md](safety.md) once before Chapter 1. The short version for this ch
 
 ## What the breath is doing
 
-At rest, most adults breathe somewhere around 12 to 20 times a minute, though the range varies. Each breath brings oxygen in and carries carbon dioxide out. Carbon dioxide is not just waste: its level in the blood is the main signal that sets your urge to breathe, and it also affects blood pH and the width of blood vessels in the brain.
+Unsupervised, most adults breathe 12 to 20 times a minute. Oxygen in, carbon dioxide out. Easy to assume CO₂ is just exhaust you're politely returning to the houseplants. It isn't. **Carbon dioxide sets the pace.** Its level in your blood triggers your urge to breathe, tweaks your blood pH, and adjusts the width of blood vessels in your brain.
 
-Three facts are worth holding onto for the whole course:
+Three facts worth keeping for the whole course:
 
-- **Slowing down** the breath tends to increase heart rate variability and shift the balance toward the parasympathetic ("rest and digest") side. This is one of the better-supported findings in breathwork research.
-- **Breathing out longer than you breathe in** is a common feature of calming techniques.
+- **Slowing down** the breath tends to raise heart rate variability and tilt the balance toward the parasympathetic ("rest and digest") side. This is one of the better-supported findings in breathwork research.
+- **Breathing out longer than you breathe in** shows up in a lot of calming techniques.
 - **Breathing much faster or deeper than needed** lowers carbon dioxide. That can cause tingling, light-headedness and, in extreme cases, fainting. Chapters 5 to 7 use this deliberately and carefully.
 
-As a saxophonist you may habitually take big, deliberate breaths and manage the exhale precisely. That control is useful, but it can also make you "perform" the breath. For meditation, let the breath be smaller and less managed than a phrase on the horn.
+As a saxophonist you may take big, deliberate breaths and manage the exhale with precision. Useful. It can also make you "perform" the breath. For meditation, let it be smaller and less managed than a phrase on the horn.
 
 ## Posture that lets the breath move
 
@@ -68,7 +68,7 @@ As a saxophonist you may habitually take big, deliberate breaths and manage the 
 
 ## Belly and rib breathing
 
-This is sometimes called diaphragmatic breathing. The diaphragm is the main breathing muscle. When it contracts, it moves down and the belly and lower ribs expand.
+Sometimes called diaphragmatic breathing. The diaphragm is the main breathing muscle. It contracts, drops, and the belly and lower ribs expand.
 
 1. Put one hand on your chest and one on your belly.
 2. Breathe in through the nose. Let the belly hand move outward. The chest hand should move little.
@@ -82,13 +82,13 @@ Don't chase the "biggest" breath. A comfortable breath that reaches the belly an
 
 ## Mindfulness of breathing
 
-Mindfulness of breathing is one of the oldest recorded meditation instructions. The early Buddhist text on it, the *Anapanasati Sutta*, starts simply: know a long breath as long, a short breath as short. Modern secular mindfulness keeps that core.
+Mindfulness of breathing is old. Older than most techniques later in this course. The early Buddhist text, the *Anapanasati Sutta*, starts simply: know a long breath as long, a short breath as short. Secular mindfulness kept that core.
 
 The basic loop:
 
 1. **Anchor.** Rest attention on one place where the breath is clear: the nostrils, the chest, or the belly.
 2. **Notice.** Feel the start, middle and end of an inhale, then of an exhale.
-3. **Wander.** Sooner or later attention leaves. This is normal and happens to everyone.
+3. **Wander.** Sooner or later attention leaves. This is normal. It happens to everyone.
 4. **Return.** Notice where the mind went, then come back to the breath. Each return is one repetition of the skill.
 
 :::trap
@@ -168,4 +168,4 @@ Optional log: note how many times you restarted. Don't compare days; the number 
 
 - **Well supported:** mindfulness-based programs produce small-to-moderate improvements in anxiety, depression and stress in many trials (Goyal et al. 2014).
 - **Honest caveat:** meditation is not risk-free. Reviews and the NCCIH note reports of anxiety, distress and other difficult experiences, especially with intensive practice or in people with trauma or psychiatric histories. See [safety.md](safety.md).
-- **Not claimed here:** that watching the breath "detoxifies" anything or changes your oxygen levels in a meaningful way.
+- **Not claimed here:** that watching the breath "detoxifies" anything, or that it meaningfully changes your oxygen levels.

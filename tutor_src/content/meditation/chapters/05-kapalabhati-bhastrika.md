@@ -12,7 +12,7 @@ focus:
   - "Make bhastrika active on both inhale and exhale, at a moderate pace"
   - "Keep rounds short and recover fully between them"
   - "Apply the contraindication gate before any activating practice"
-lead: "Kapalabhati and bhastrika are the activating pranayamas. They feel energizing, and they are also the first practices in this course that deliberately change blood gases. That makes the safety gate part of the technique, not an afterthought."
+lead: "Kapalabhati and bhastrika are the activating pranayamas. They feel energizing. They are also the first practices here that deliberately change blood gases. The safety gate is part of the technique."
 sections:
   - "Safety gate: read before practicing"
   - "Kapalabhati: skull-shining breath"
@@ -37,7 +37,7 @@ status: first-edition-draft
 
 # Activation: Kapalabhati and Bhastrika
 
-So far the practices have slowed you down. Kapalabhati and bhastrika do the opposite: short, forceful breathing that many people experience as energizing. In traditional yoga, kapalabhati is often classed as a cleansing practice (*shatkarma*), while bhastrika is a pranayama. Both are taught widely, and both deserve respect.
+So far the practices have slowed you down. Kapalabhati and bhastrika go the other way: short, forceful breathing that many people experience as energizing. In traditional yoga, kapalabhati is often classed as a cleansing practice (*shatkarma*). Bhastrika is a pranayama. Both are taught widely. Both deserve respect.
 
 ## Safety gate: read before practicing
 
@@ -49,7 +49,7 @@ So far the practices have slowed you down. Kapalabhati and bhastrika do the oppo
 
 ## Kapalabhati: skull-shining breath
 
-Kapalabhati means "skull-shining". The key mechanic: **the exhale is active and sharp; the inhale is passive.**
+Kapalabhati means "skull-shining". The key mechanic is simple and easy to reverse by accident: **the exhale is active and sharp; the inhale is passive.**
 
 1. Sit tall with a steady spine. Rest the hands on the knees.
 2. Take a normal breath in.
@@ -66,7 +66,7 @@ Sharp nasal exhale, belly in · passive inhale, belly relaxes. 20 strokes per ro
 
 ## Bhastrika: bellows breath
 
-Bhastrika means "bellows". Here **both the inhale and the exhale are active** and roughly equal in force.
+Bhastrika means "bellows". Here **both the inhale and the exhale are active**, and roughly equal in force.
 
 1. Sit tall.
 2. Inhale forcefully through the nose, expanding the belly and ribs.
@@ -75,7 +75,7 @@ Bhastrika means "bellows". Here **both the inhale and the exhale are active** an
 5. After the last exhale, breathe normally and rest for 30 to 60 seconds.
 6. Do 2 to 3 rounds.
 
-Traditional versions can be faster and may add retentions. Leave retentions out for now; they are covered cautiously in Chapter 8.
+Traditional versions can be faster and may add retentions. Leave retentions out for now. Chapter 8 covers them cautiously.
 
 :::breath title="Bhastrika" pattern="active-inhale active-exhale" phases="inhale_active,exhale_active" rate="about 1 breath per second or slower" cycles=12 rounds=3 rest_s=45
 Forceful nasal inhale · forceful nasal exhale. 10-15 breaths per round, 2-3 rounds, rest between rounds.
@@ -90,18 +90,18 @@ Forceful nasal inhale · forceful nasal exhale. 10-15 breaths per round, 2-3 rou
 | Traditional class | Often a cleansing practice | Pranayama |
 | Starting dose | 20 strokes | 10-15 breaths |
 
-Teachers vary in pace and details. If a video shows a much faster or longer version, stay with the beginner doses here until these feel easy for a couple of weeks.
+Teachers vary in pace and details. If a video races ahead, stay with the beginner doses here until these feel easy for a couple of weeks.
 
 ## What happens in the body
 
-Forceful fast breathing blows off carbon dioxide. Lower CO₂ raises blood pH (respiratory alkalosis) and narrows blood vessels in the brain, which can cause light-headedness or tingling. Short rounds with full recovery keep this mild.
+Forceful fast breathing blows off carbon dioxide. Lower CO₂ raises blood pH (respiratory alkalosis) and narrows blood vessels in the brain. Light-headedness or tingling can follow. Short rounds with full recovery keep this mild.
 
 Research is limited:
 
 - A small randomized controlled trial by Novaes and colleagues (2020) found that 4 weeks of bhastrika practice reduced anxiety and negative affect in healthy young adults, with exploratory brain-imaging findings. The authors called the imaging analyses preliminary.
 - A 2026 systematic review in *Annals of Neurosciences* looked at proposed neurophysiological mechanisms of kapalabhati. Proposed mechanisms are not the same as proven benefits.
 
-Traditional claims include "detoxifying" the body and awakening energy. There is no good evidence that these breaths remove toxins beyond normal breathing and metabolism.
+Traditional claims include "detoxifying" the body and awakening energy. No good evidence that these breaths remove toxins beyond ordinary breathing and metabolism.
 
 ## 10-minute core practice
 

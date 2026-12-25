@@ -12,7 +12,7 @@ focus:
   - "Learn the physiological sigh and repeat it as cyclic sighing"
   - "Feel the difference between a held breath and a strained breath"
   - "Pair breath control with the returning-attention skill from Chapter 1"
-lead: "Two modern, widely taught techniques with some of the best direct evidence in this course. Box breathing gives you a steady square to follow. Cyclic sighing leans on the long exhale, and in a 2023 Stanford trial it improved mood more than mindfulness meditation did."
+lead: "Two modern, widely taught techniques, with some of the best direct evidence in this course. Box breathing gives you a square to follow. Cyclic sighing leans on the long exhale. In a 2023 Stanford trial it improved mood more than mindfulness meditation did."
 sections:
   - "Why slow down and lengthen the exhale"
   - "Box breathing"
@@ -36,17 +36,17 @@ status: first-edition-draft
 
 # Downshifting: Box Breathing, the Physiological Sigh, and the Long Exhale
 
-Chapter 1 asked you to watch the breath. Now you start steering it, gently. Both techniques here are slow, quiet and easy to do in a chair, which makes them good candidates for a daily 10-minute core.
+Chapter 1 asked you to watch the breath. Now you start steering it. Gently. Both techniques here are slow, quiet, and easy in a chair. Solid candidates for a daily 10-minute core.
 
 ## Why slow down and lengthen the exhale
 
-Heart rate usually rises a little as you breathe in and falls as you breathe out. This is called respiratory sinus arrhythmia. When you breathe slowly, these swings tend to get larger, which shows up as higher heart rate variability (HRV). A 2022 meta-analysis by Laborde and colleagues found that voluntary slow breathing increases vagally mediated HRV during practice, right after it, and after multi-session training.
+Heart rate usually rises a little on the inhale and falls on the exhale. The name for that is respiratory sinus arrhythmia. Slow the breath, and those swings tend to get larger. That shows up as higher heart rate variability (HRV). A 2022 meta-analysis by Laborde and colleagues found that voluntary slow breathing increases vagally mediated HRV during practice, right after it, and after multi-session training.
 
-The exhale is the phase where heart rate tends to slow. That's one reason many calming practices make the exhale longer than the inhale. The physiological sigh takes a different route to a long exhale: two inhales, then one long breath out.
+Heart rate tends to slow on the exhale. That's one reason calming practices often make the out-breath longer than the in-breath. The physiological sigh gets to a long exhale another way: two inhales, then one long breath out.
 
 ## Box breathing
 
-Box breathing uses four equal parts: inhale, hold, exhale, hold. It is also called square breathing or tactical breathing, and it is taught in military and first-responder settings for staying steady under pressure.
+Four equal parts: inhale, hold, exhale, hold. Also called square breathing or tactical breathing. Military and first-responder settings teach it for staying steady under pressure.
 
 1. Sit upright. Breathe out gently.
 2. **Inhale** through the nose for a count of 4.
@@ -55,7 +55,7 @@ Box breathing uses four equal parts: inhale, hold, exhale, hold. It is also call
 5. **Hold** gently, lungs comfortably empty, for a count of 4.
 6. Repeat.
 
-Start with a count of 3 or 4. If 4 feels like effort, use 3. If it feels easy after a week, try 5. The count is in seconds only if your count is about one per second; what matters is that all four sides are equal and comfortable.
+Start with a count of 3 or 4. If 4 feels like effort, use 3. If it feels easy after a week, try 5. The count is in seconds only if your count is about one per second. What matters: all four sides equal and comfortable.
 
 :::breath title="Box breathing" pattern="4-4-4-4" phases="inhale,hold_in,exhale,hold_out" duration_min=4 cycles=15
 Inhale 4 · hold 4 · exhale 4 · hold 4. Easier variant: 3-3-3-3. Stronger variant: 5-5-5-5.
@@ -67,7 +67,7 @@ Holds in box breathing are short and gentle. Never hold to the point of strain, 
 
 ## The physiological sigh and cyclic sighing
 
-A physiological sigh is something your body already does on its own, often during sleep or stress: a deep breath in, a second smaller breath in on top, then a long relaxed breath out. The second inhale is thought to help reopen tiny air sacs in the lungs, and the long exhale lets a lot of air out slowly.
+Your body already does this one, often in sleep or under stress: a deep breath in, a second smaller breath on top, then a long relaxed breath out. The second inhale is thought to help reopen tiny air sacs in the lungs. The long exhale lets a lot of air out slowly.
 
 **One physiological sigh:**
 
@@ -75,7 +75,7 @@ A physiological sigh is something your body already does on its own, often durin
 2. At the top, take a second, shorter inhale through the nose to fill the lungs a bit more.
 3. Breathe out slowly and fully through the mouth, longer than both inhales together.
 
-**Cyclic sighing** means repeating that pattern for several minutes. In the Stanford study protocol, participants did it for 5 minutes, seated or lying down. Ideally both inhales were through the nose and the exhale through the mouth, but nose-only breathing was allowed.
+**Cyclic sighing** means repeating that pattern for several minutes. In the Stanford study protocol, participants did it for 5 minutes, seated or lying down. Ideally both inhales were through the nose and the exhale through the mouth. Nose-only breathing was allowed.
 
 :::breath title="Cyclic sighing (physiological sigh)" pattern="inhale-top-up-inhale-long-exhale" phases="inhale,inhale_top_up,exhale_long" duration_min=5 mode="self-paced"
 In through the nose · short second inhale through the nose · long, slow exhale through the mouth. No counting needed; keep the exhale longer than the inhales.
@@ -91,7 +91,7 @@ Balban, Neri, Kogon, Weed, Nouriani, Jo, Holl, Zeitzer, Spiegel and Huberman pub
 - **Result:** breathwork, and especially cyclic sighing, produced greater improvement in mood and a greater drop in breathing rate than mindfulness meditation.
 - **Limits to keep in mind:** the groups were modest in size, the study was remote, and one senior author became an advisor to WHOOP, the wearable company involved. It is one well-designed trial, not the last word.
 
-So the honest summary: cyclic sighing looks promising and is low-cost and low-risk for most people, and it beat a matched mindfulness practice on mood in this study. That doesn't make mindfulness useless; it makes cyclic sighing a strong daily tool.
+Honest summary: cyclic sighing looks promising. Low-cost, low-risk for most people. It beat a matched mindfulness practice on mood in this study. Mindfulness still has a job. Cyclic sighing is a strong daily tool.
 
 ## 10-minute core practice
 
@@ -129,7 +129,7 @@ No imposed pace.
 :::challenge title="Sigh vs. box: a one-week comparison" minutes=10
 For 7 days, do one technique for the whole 10-minute core: cyclic sighing on odd days, box breathing on even days.
 
-Before and after each session, rate your tension from 0 to 10. At the end of the week, look at which practice tended to lower your rating more, and which one you actually enjoyed doing. Preference matters, because the practice you'll keep is the one that works for you.
+Before and after each session, rate your tension from 0 to 10. At the end of the week, look at which practice tended to lower your rating more, and which one you actually enjoyed doing. Preference matters. The practice you'll keep is the one that works for you.
 
 Keep the ratings private and informal. This is self-observation, not a clinical measure.
 :::

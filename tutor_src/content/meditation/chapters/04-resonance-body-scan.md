@@ -12,7 +12,7 @@ focus:
   - "Find a personal pace between about 4.5 and 6.5 breaths per minute"
   - "Keep the breath smooth, nasal and quiet, without pauses"
   - "Use a body scan to notice the effects of slow breathing in the body"
-lead: "Around six breaths a minute, breathing and heart-rate rhythms tend to line up and amplify each other. This chapter teaches that pace, called resonance or coherence breathing, and pairs it with a body scan so you can feel what changes."
+lead: "Around six breaths a minute, breathing and heart-rate rhythms tend to line up and amplify each other. This chapter teaches that pace, called resonance or coherence breathing, then pairs it with a body scan so you can feel what changes."
 sections:
   - "What resonance means"
   - "The basic pace: 5 in, 5 out"
@@ -37,11 +37,11 @@ status: first-edition-draft
 
 # Resonance: Coherence Breathing and the Body Scan
 
-In Chapter 2 you slowed down with counts and sighs. This chapter settles on one specific slow pace that has been studied closely: about **6 breaths per minute**.
+Chapter 2 slowed you down with counts and sighs. This chapter picks one slow pace that has been studied closely: about **6 breaths per minute**.
 
 ## What resonance means
 
-Your heart rate, blood pressure and breathing are linked by feedback loops, including the baroreflex, which helps keep blood pressure stable. These loops have a natural rhythm of about 10 seconds. When you breathe at about 6 breaths per minute, each breath takes about 10 seconds, and the breathing rhythm lines up with that natural rhythm. The heart-rate swings with each breath become larger. This is called **resonance**.
+Heart rate, blood pressure and breathing talk to each other through feedback loops. One of them is the baroreflex, which helps keep blood pressure stable. Those loops have a natural rhythm of about 10 seconds. At about 6 breaths per minute, each breath takes about 10 seconds. The rhythms line up. Heart-rate swings with each breath get larger. This is called **resonance**.
 
 **Coherence** is a related word, often used by HeartMath and others, for a smooth, sine-wave-like heart-rate pattern that tends to appear at this pace. In practice, "resonance breathing", "coherence breathing" and "slow-paced breathing at 6 per minute" usually mean nearly the same exercise.
 
@@ -59,11 +59,11 @@ Lehrer and Gevirtz (2014) describe how HRV biofeedback works and why breathing n
 Inhale 5 seconds · exhale 5 seconds. No holds. Smooth transitions.
 :::
 
-Some teachers make the exhale slightly longer, such as 4 in and 6 out. That is fine if it feels better. The total cycle should stay around 10 seconds.
+Some teachers make the exhale slightly longer, such as 4 in and 6 out. Fine if it feels better. Keep the total cycle around 10 seconds.
 
 ## Finding your own pace
 
-Resonance frequency differs between people, usually somewhere between about 4.5 and 6.5 breaths per minute. Taller people and men tend, on average, to resonate at slightly slower rates, but the only reliable way to know is to test.
+Resonance frequency differs between people, usually somewhere between about 4.5 and 6.5 breaths per minute. Taller people and men tend, on average, to resonate a bit slower. Testing is the only reliable way to know.
 
 Without a sensor, you can compare by feel:
 
@@ -72,7 +72,7 @@ Without a sensor, you can compare by feel:
 3. Breathe at about 5 per minute (6 in, 6 out) for 2 minutes.
 4. Notice which pace felt smoothest and most settled, without strain.
 
-If you have an HRV app or chest strap that estimates resonance frequency, you can use it, but you don't need one.
+An HRV app or chest strap that estimates resonance frequency is optional. You don't need one.
 
 :::breath title="Resonance pace finder" pattern="5-5 / 5.5-5.5 / 6-6" breaths_per_min="6 / 5.5 / 5" duration_min=6
 Two minutes at each pace. Pick the one that feels smoothest.
@@ -91,7 +91,7 @@ Turning slow breathing into breath-holding. On the saxophone you shape phrases w
 
 ## Body scan as the companion practice
 
-A body scan moves attention through the body, region by region. It comes from mindfulness-based stress reduction (MBSR), developed by Jon Kabat-Zinn. After slow breathing, it helps you notice changes: warmer hands, a softer belly, a slower pulse, or no change at all. Noticing "no change" honestly is part of the practice.
+A body scan moves attention through the body, region by region. It comes from mindfulness-based stress reduction (MBSR), developed by Jon Kabat-Zinn. After slow breathing, it helps you notice what changed: warmer hands, a softer belly, a slower pulse, or nothing at all. Honest "no change" counts.
 
 ## 10-minute core practice
 
@@ -129,7 +129,7 @@ No imposed pace.
 :::challenge title="Ten days of resonance" minutes=10
 Do 10 minutes of resonance breathing daily for 10 days, at the same time of day if you can. Before and after, rate calmness from 0 to 10.
 
-If you have a wearable or app that shows HRV, you may glance at trends, but don't chase numbers. Consumer HRV readings vary with sleep, caffeine, alcohol, illness and time of day.
+If you have a wearable or app that shows HRV, you may glance at trends. Don't chase numbers. Consumer HRV readings vary with sleep, caffeine, alcohol, illness and time of day.
 
 At the end, write two sentences: what changed, and what didn't.
 :::

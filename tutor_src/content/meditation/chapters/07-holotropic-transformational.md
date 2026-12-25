@@ -38,7 +38,7 @@ status: first-edition-draft
 
 # Holotropic and Transformational Breathwork: Theory, Safety, and Solo Alternatives
 
-"Transformational breathwork" is a loose label for practices that use continuous, faster or deeper breathing, often with music, to bring on strong emotional or altered-state experiences. Holotropic Breathwork is the best-known formal version. This chapter is about understanding these practices and exploring a **gentle** connected breath at home. It is **not** a guide to doing full holotropic breathwork alone.
+"Transformational breathwork" is a loose label. Continuous, faster or deeper breathing, often with music, aimed at strong emotional or altered-state experiences. Holotropic Breathwork is the best-known formal version. This chapter explains these practices and offers a **gentle** connected breath at home. It is **not** a guide to doing full holotropic breathwork alone.
 
 ## Safety gate: read before practicing
 
@@ -54,9 +54,9 @@ The gentle home version below stays close to normal breathing depth. Stop if you
 
 ## History: from LSD research to breath
 
-Stanislav Grof was a Czech-born psychiatrist who researched LSD psychotherapy in the 1950s and 1960s, first in Prague and later in the United States. After LSD research became legally restricted, he and his wife Christina Grof developed Holotropic Breathwork in the mid-1970s as a non-drug way to reach what they called "holotropic" states, meaning "moving toward wholeness". The approach draws on breath, evocative music, bodywork and mandala drawing, framed within transpersonal psychology.
+Stanislav Grof was a Czech-born psychiatrist who researched LSD psychotherapy in the 1950s and 1960s, first in Prague and later in the United States. After LSD research became legally restricted, he and his wife Christina Grof developed Holotropic Breathwork in the mid-1970s as a non-drug way to reach what they called "holotropic" states, meaning "moving toward wholeness". Breath, evocative music, bodywork, mandala drawing. Framed within transpersonal psychology.
 
-Conscious connected breathing is a related family of practices: breathing in and out without pauses, often through the mouth, in a continuous circle.
+Conscious connected breathing is a related family: in and out without pauses, often through the mouth, in a continuous circle.
 
 ## What a holotropic session looks like
 
@@ -68,25 +68,25 @@ A standard holotropic workshop typically includes:
 - **Facilitators** who supervise and may offer bodywork with consent.
 - **Integration** afterward, often through drawing, sharing and rest.
 
-The group structure, screening and sitters are safety features. Doing the full-intensity version alone removes them.
+The group structure, screening and sitters are safety features. Do the full-intensity version alone, and those features are gone.
 
 ## Mechanism: what is known and unknown
 
-**Known physiology:** faster, deeper breathing lowers carbon dioxide. Low CO₂ raises blood pH and narrows blood vessels in the brain, reducing cerebral blood flow. This can cause tingling, light-headedness, and cramping of hands and face.
+**Known physiology:** faster, deeper breathing lowers carbon dioxide. Low CO₂ raises blood pH and narrows blood vessels in the brain, reducing cerebral blood flow. Tingling, light-headedness, and cramping of hands and face can follow.
 
 **Emerging evidence:** Havenith and colleagues (2025, *Communications Psychology*) tracked people during holotropic and conscious connected breathwork sessions. They found that a drop in end-tidal CO₂ was significantly correlated with the onset of altered states of consciousness (r = −0.46). The altered states resembled psychedelic states on several questionnaire measures, and their depth predicted follow-on changes such as improved well-being. Several authors were trained breathwork facilitators.
 
-**Hypothesis, not established:** some writers suggest intense breathwork reduces activity in frontal brain regions involved in self-monitoring, sometimes called transient hypofrontality. This idea is borrowed partly from research on other altered states. It is a plausible hypothesis, not a settled explanation for holotropic breathwork.
+**Hypothesis, not established:** some writers suggest intense breathwork reduces activity in frontal brain regions involved in self-monitoring, sometimes called transient hypofrontality. The idea is borrowed partly from research on other altered states. Plausible. Not a settled explanation for holotropic breathwork.
 
 **Still unknown:** why some people have intense experiences and others don't, how much of the effect comes from music, expectation and group setting, and whether benefits last.
 
 **Outcome research:** Miller and Nielsen (2015) studied 20 participants across four holotropic sessions and reported positive changes in self-awareness measures. It was a small quasi-experiment without a control group. Fincham and colleagues (2023) reviewed high-ventilation breathwork and called for rigorous clinical testing.
 
-**Traditional and transpersonal claims:** Grof's framework includes biographical, perinatal and transpersonal layers of the psyche. These are interpretive models, not established science.
+**Traditional and transpersonal claims:** Grof's framework includes biographical, perinatal and transpersonal layers of the psyche. Interpretive models. Not established science.
 
 ## Gentle connected breathing at home
 
-This is a **solo-safe alternative**, not holotropic breathwork. The aim is a continuous, slightly fuller breath, not hyperventilation.
+This is a **solo-safe alternative**, not holotropic breathwork. Aim: a continuous, slightly fuller breath. Not hyperventilation.
 
 1. Lie down on your back in a safe, quiet place, or sit supported.
 2. Breathe in through the nose and out through the nose or mouth.
@@ -100,7 +100,7 @@ This is a **solo-safe alternative**, not holotropic breathwork. The aim is a con
 Inhale flows into exhale, exhale flows into inhale. No pauses. Slightly deeper than normal, never forced.
 :::
 
-If you notice tingling or light-headedness, you are breathing too much. Make the breath smaller or stop.
+Tingling or light-headedness means you are breathing too much. Make the breath smaller or stop.
 
 ## When to seek a trained facilitator
 
@@ -111,7 +111,7 @@ Consider a trained facilitator, and proper screening, rather than solo practice 
 - you have a mental health condition, or take psychiatric medication;
 - you have had difficult experiences with meditation or breathwork before.
 
-Look for facilitators who screen participants, explain contraindications, use sitters, and don't promise cures. Holotropic Breathwork has a formal facilitator training lineage through Grof Transpersonal Training; the official site lists certified facilitators.
+Look for facilitators who screen participants, explain contraindications, use sitters, and don't promise cures. Holotropic Breathwork has a formal facilitator training lineage through Grof Transpersonal Training. The official site lists certified facilitators.
 
 ## 10-minute core practice
 
