@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 40" width="340" height="40" role="img" aria-label="Legend: closed, open, half-hole, back thumb hole">
+<circle cx="16" cy="18" r="8" fill="#1a120c" stroke="#1a120c" stroke-width="1.1"/>
+<text x="30" y="22" font-size="12" font-family="Libre Baskerville, serif">closed</text>
+<circle cx="100" cy="18" r="8" fill="#fffdf8" stroke="#1a120c" stroke-width="1.6"/>
+<text x="114" y="22" font-size="12" font-family="Libre Baskerville, serif">open</text>
+<circle cx="176" cy="18" r="8" fill="#fffdf8" stroke="#1a120c" stroke-width="1.6"/><path d="M 176 10 A 8 8 0 0 0 176 26 Z" fill="#1a120c"/>
+<text x="190" y="22" font-size="12" font-family="Libre Baskerville, serif">half |</text>
+<circle cx="268" cy="18" r="8" fill="#f4d7b0" stroke="#1a120c" stroke-width="1.5"/>
+<text x="282" y="22" font-size="12" font-family="Libre Baskerville, serif">2 back</text>
+</svg>

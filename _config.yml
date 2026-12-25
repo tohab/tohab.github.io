@@ -273,6 +273,7 @@ exclude:
   - readme_preview/
   - node_modules/
   - vendor
+  - tutor_src/
 keep_files:
   - CNAME
   - .nojekyll

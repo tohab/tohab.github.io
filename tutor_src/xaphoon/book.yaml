@@ -1,0 +1,12 @@
+id: xaphoon
+title: Standard C Xaphoon
+subtitle: A beginner method for the concert-pitch Maui Xaphoon
+instrument: Standard C Xaphoon (Classic / Maui, concert pitch, treble clef)
+level: Can already make a sound and read treble clef
+pdf_name: xaphoon-method-book.pdf
+source_url: https://xaphoon.com/pages/fingering-charts
+chapters:
+  - id: chapter-1
+    number: 1
+    title: First Notes, First Tunes
+    file: chapters/chapter-1.yaml
