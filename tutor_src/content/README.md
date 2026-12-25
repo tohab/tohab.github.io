@@ -109,6 +109,38 @@ note: Stop while the seal is still honest.
 
 Unknown `:::` names are rejected. A new subject can register its own directive (`:::tubs`, `:::board`, `:::script`) in a tiny plugin without changing the theme.
 
+Rhythm books can register:
+
+```markdown
+:::tubs title="Standard bell" pulses=12
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Bell:      X  .  X  .  X  X  .  X  .  X  .  X
+```
+Caption under the grid.
+:::
+
+:::notation title="Standard bell" meter=12/8
+```abc
+X:1
+T:Standard bell
+M:12/8
+L:1/8
+Q:3/8=80
+K:C clef=perc
+V:1 name="Bell"
+czc zcc zcz czc |]
+```
+Count: `1 . . 2 . . 3 . . 4 . .`
+:::
+
+:::listen title="Verified videos"
+- **"Title as YouTube reports it"** · channel: **Channel** · https://www.youtube.com/watch?v=example
+  - Why: why this clip is here.
+  - Do: what to try while it plays.
+:::
+```
+
 ## Metronome
 
 A score with ABC `Q:` gets a metronome automatically.

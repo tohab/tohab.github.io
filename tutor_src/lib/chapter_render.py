@@ -9,10 +9,14 @@ from tutor_src.lib.components import (
     chapter_opener,
     exit_check,
     fingering_cards,
+    listen_block,
+    markdown_list,
+    markdown_table,
     practice_card,
     pull_quote,
     score_block,
     section_nav,
+    tubs_block,
 )
 from tutor_src.lib.markup import render_inline
 
@@ -57,6 +61,16 @@ def render_block(block: dict, *, music: dict[str, str], asset_prefix: str, for_p
         return f"<h3>{escape(block['text'])}</h3>"
     if kind == "prose":
         return f"<p>{render_inline(block['text'])}</p>"
+    if kind == "ul":
+        return markdown_list(block.get("items") or [], ordered=False)
+    if kind == "ol":
+        return markdown_list(block.get("items") or [], ordered=True)
+    if kind == "table":
+        return markdown_table(block.get("headers") or [], block.get("rows") or [])
+    if kind == "tubs":
+        return tubs_block(block)
+    if kind == "listen":
+        return listen_block(block)
     if kind in {"tip", "sax_trap", "trap", "check", "try_this", "shelf"}:
         return callout(kind, block["text"], title=block.get("title"))
     if kind == "fingering":
@@ -80,6 +94,7 @@ def render_block(block: dict, *, music: dict[str, str], asset_prefix: str, for_p
             metronome=block.get("metronome"),
             slug=block.get("slug", ""),
             for_pdf=for_pdf,
+            clef=block.get("clef") or "treble",
         )
     if kind == "exit_check":
         return exit_check(block["items"])

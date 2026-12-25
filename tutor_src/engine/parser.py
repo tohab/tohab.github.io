@@ -24,7 +24,11 @@ FRONTMATTER_KEYS = (
     "lead",
     "sections",
 )
-HEADING_ID_RE = re.compile(r"^(#{2,3})\s+(.*?)(?:\s+\{#([A-Za-z0-9_-]+)\})?\s*$")
+HEADING_ID_RE = re.compile(r"^(#{1,3})\s+(.*?)(?:\s+\{#([A-Za-z0-9_-]+)\})?\s*$")
+UL_RE = re.compile(r"^[-*]\s+(.*)$")
+OL_RE = re.compile(r"^(\d+)[.)]\s+(.*)$")
+TABLE_ROW_RE = re.compile(r"^\|(.+)\|$")
+TABLE_SEP_RE = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$")
 DIRECTIVE_OPEN_RE = re.compile(r"^:::([A-Za-z][A-Za-z0-9_]*)\s*(.*)$")
 ATTR_RE = re.compile(
     r"""([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|(\S+))"""
@@ -105,6 +109,10 @@ def _normalize_sections(raw: Any, *, path: str | None) -> list[tuple[str, str]]:
             sections.append((str(item[0]), str(item[1])))
         elif isinstance(item, dict) and "id" in item:
             sections.append((str(item["id"]), str(item.get("label") or item.get("title") or item["id"])))
+        elif isinstance(item, str) and item.strip():
+            label = item.strip()
+            slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-") or "section"
+            sections.append((slug, label))
         else:
             raise ContentError(f"invalid section entry {item!r}", path=path, line=1)
     return sections
@@ -120,6 +128,8 @@ def _parse_body(
     lines = body.splitlines()
     blocks: list[dict[str, Any]] = []
     paragraph: list[str] = []
+    list_items: list[str] = []
+    list_kind: str | None = None
     index = 0
 
     def flush_paragraph() -> None:
@@ -129,6 +139,17 @@ def _parse_body(
                 blocks.append({"type": "prose", "text": text})
             paragraph.clear()
 
+    def flush_list() -> None:
+        nonlocal list_kind
+        if list_items:
+            blocks.append({"type": list_kind or "ul", "items": list(list_items)})
+            list_items.clear()
+        list_kind = None
+
+    def flush_all() -> None:
+        flush_paragraph()
+        flush_list()
+
     while index < len(lines):
         raw = lines[index]
         line_no = line_offset + index
@@ -136,7 +157,7 @@ def _parse_body(
         _reject_unsafe(stripped, path=path, line_no=line_no, in_fence=False)
 
         if not stripped:
-            flush_paragraph()
+            flush_all()
             index += 1
             continue
 
@@ -145,7 +166,7 @@ def _parse_body(
 
         open_match = DIRECTIVE_OPEN_RE.match(stripped)
         if open_match:
-            flush_paragraph()
+            flush_all()
             name = open_match.group(1).lower()
             attrs = _parse_attrs(open_match.group(2), path=path, line=line_no)
             body_lines, next_index = _read_directive(lines, index + 1, path=path, line_offset=line_offset)
@@ -162,8 +183,12 @@ def _parse_body(
 
         heading = HEADING_ID_RE.match(stripped)
         if heading:
-            flush_paragraph()
+            flush_all()
             marks, title, sid = heading.group(1), heading.group(2).strip(), heading.group(3)
+            if marks == "#":
+                # Chapter openers already render the title; keep a lone H1 from duplicating it.
+                index += 1
+                continue
             if marks == "##":
                 block: dict[str, Any] = {"type": "h2", "text": title}
                 if sid:
@@ -177,12 +202,62 @@ def _parse_body(
         if FENCE_RE.match(stripped):
             raise ContentError("fenced code is only allowed inside :::score as ```abc", path=path, line=line_no)
 
+        if TABLE_ROW_RE.match(stripped) or TABLE_SEP_RE.match(stripped):
+            flush_all()
+            table, next_index = _read_table(lines, index, path=path, line_offset=line_offset)
+            blocks.append(table)
+            index = next_index
+            continue
+
+        ul_match = UL_RE.match(stripped)
+        ol_match = OL_RE.match(stripped)
+        if ul_match or ol_match:
+            flush_paragraph()
+            kind = "ul" if ul_match else "ol"
+            item = (ul_match.group(1) if ul_match else ol_match.group(2)).strip()
+            if list_kind and list_kind != kind:
+                flush_list()
+            list_kind = kind
+            list_items.append(item)
+            index += 1
+            continue
+
+        flush_list()
         paragraph.append(stripped)
         index += 1
 
-    flush_paragraph()
+    flush_all()
     _assign_section_ids(blocks)
     return blocks
+
+
+def _read_table(
+    lines: list[str],
+    start: int,
+    *,
+    path: str | None,
+    line_offset: int,
+) -> tuple[dict[str, Any], int]:
+    rows: list[list[str]] = []
+    index = start
+    while index < len(lines):
+        stripped = lines[index].strip()
+        if not stripped:
+            break
+        if TABLE_SEP_RE.match(stripped):
+            index += 1
+            continue
+        match = TABLE_ROW_RE.match(stripped)
+        if not match:
+            break
+        cells = [cell.strip() for cell in match.group(1).split("|")]
+        rows.append(cells)
+        index += 1
+    if len(rows) < 2:
+        raise ContentError("markdown table needs a header and at least one row", path=path, line=line_offset + start)
+    width = max(len(row) for row in rows)
+    padded = [row + [""] * (width - len(row)) for row in rows]
+    return {"type": "table", "headers": padded[0], "rows": padded[1:]}, index
 
 
 def _read_directive(

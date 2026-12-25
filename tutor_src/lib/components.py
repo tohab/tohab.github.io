@@ -31,8 +31,11 @@ def chapter_opener(chapter: dict) -> str:
         chips.append(f'<span class="chip">Range {escape(chapter["range"])}</span>')
     if chapter.get("workout"):
         chips.append(f'<span class="chip amber">Est. workout {escape(chapter["workout"])}</span>')
-    if chapter.get("focus"):
-        chips.append(f'<span class="chip slate">Focus {escape(chapter["focus"])}</span>')
+    focus = chapter.get("focus")
+    if isinstance(focus, list):
+        focus = "; ".join(str(item) for item in focus if item)
+    if focus:
+        chips.append(f'<span class="chip slate">Focus {escape(str(focus))}</span>')
     kicker = escape(chapter.get("kicker") or f"Chapter {chapter['number']}")
     lead = render_inline(chapter.get("lead") or chapter.get("summary") or "")
     number = f"{int(chapter['number']):02d}"
@@ -140,18 +143,119 @@ def metronome_bar(meta: dict, slug: str) -> str:
     """
 
 
-def score_block(src: str, title: str, notes: str = "", metronome: dict | None = None, slug: str = "", for_pdf: bool = False) -> str:
+def score_block(
+    src: str,
+    title: str,
+    notes: str = "",
+    metronome: dict | None = None,
+    slug: str = "",
+    for_pdf: bool = False,
+    clef: str = "treble",
+) -> str:
     caption = f'<p class="note">{render_inline(notes)}</p>' if notes else ""
     metro = "" if for_pdf else metronome_bar(metronome or {}, slug)
+    clef_label = "percussion staff" if clef == "percussion" else "treble clef"
     return f"""
     {metro}
     <div class="score-wrap">
       <h3>{escape(title)}</h3>
       {caption}
       <p class="score-hint">scroll →</p>
-      <div class="score"><img src="{escape(src)}" alt="{escape(title)} in treble clef"></div>
+      <div class="score"><img src="{escape(src)}" alt="{escape(title)} in {clef_label}"></div>
     </div>
     """
+
+
+def tubs_block(block: dict) -> str:
+    pulses = int(block.get("pulses") or 0)
+    beat_every = _beat_stride(pulses)
+    rows_html = []
+    for row in block.get("rows") or []:
+        cells = []
+        for index, cell in enumerate(row.get("cells") or [], start=1):
+            classes = ["tubs-cell"]
+            if row.get("header"):
+                classes.append("tubs-pulse")
+                if beat_every and (index - 1) % beat_every == 0:
+                    classes.append("is-beat")
+            elif cell not in {".", ""}:
+                classes.append("is-hit")
+            tag = "th" if row.get("header") else "td"
+            cells.append(f'<{tag} class="{" ".join(classes)}">{escape(cell)}</{tag}>')
+        label_class = "tubs-label tubs-pulse-label" if row.get("header") else "tubs-label"
+        label_tag = "th" if row.get("header") else "th"
+        rows_html.append(
+            f'<tr><{label_tag} class="{label_class}">{escape(row.get("label") or "")}</{label_tag}>'
+            f'{"".join(cells)}</tr>'
+        )
+    caption = f'<p class="note">{render_inline(block["caption"])}</p>' if block.get("caption") else ""
+    pulses_attr = f' data-pulses="{pulses}"' if pulses else ""
+    return f"""
+    <figure class="tubs"{pulses_attr}>
+      <figcaption class="tubs-title">{escape(block.get("title") or "TUBS grid")}</figcaption>
+      <p class="score-hint">scroll →</p>
+      <div class="tubs-scroll">
+        <table class="tubs-grid">{"".join(rows_html)}</table>
+      </div>
+      {caption}
+    </figure>
+    """
+
+
+def listen_block(block: dict) -> str:
+    cards = []
+    for item in block.get("items") or []:
+        why = f'<p><strong>Why:</strong> {render_inline(item.get("why") or "")}</p>' if item.get("why") else ""
+        do = f'<p><strong>Do:</strong> {render_inline(item.get("do") or "")}</p>' if item.get("do") else ""
+        cards.append(
+            f"""<article class="listen-item">
+              <h3><a href="{escape(item["url"])}" target="_blank" rel="noopener">{escape(item["title"])}</a></h3>
+              <p class="listen-channel">{escape(item.get("channel") or "")}</p>
+              {why}{do}
+            </article>"""
+        )
+    notes = "".join(f'<p class="note">{render_inline(note)}</p>' for note in block.get("notes") or [])
+    return f"""
+    <aside class="listen">
+      <div class="callout-label"><span>{escape(block.get("title") or "Listening")}</span></div>
+      <div class="listen-list">{"".join(cards)}</div>
+      {notes}
+    </aside>
+    """
+
+
+def markdown_list(items: list[str], *, ordered: bool = False) -> str:
+    tag = "ol" if ordered else "ul"
+    inner = "".join(f"<li>{render_inline(item)}</li>" for item in items)
+    return f'<{tag} class="prose-list">{inner}</{tag}>'
+
+
+def markdown_table(headers: list[str], rows: list[list[str]]) -> str:
+    head = "".join(f"<th>{render_inline(cell)}</th>" for cell in headers)
+    body = []
+    for row in rows:
+        body.append("<tr>" + "".join(f"<td>{render_inline(cell)}</td>" for cell in row) + "</tr>")
+    return (
+        '<div class="table-scroll"><table class="prose-table"><thead><tr>'
+        + head
+        + "</tr></thead><tbody>"
+        + "".join(body)
+        + "</tbody></table></div>"
+    )
+
+
+def _beat_stride(pulses: int) -> int:
+    if pulses in {12, 24}:
+        return 3
+    if pulses in {16, 32, 48}:
+        return 4
+    if pulses == 6:
+        return 2
+    if pulses and pulses % 4 == 0:
+        return 4
+    if pulses and pulses % 3 == 0:
+        return 3
+    return 1
 
 
 def fingering_cards(cards: list[dict], asset_prefix: str) -> str:
@@ -187,6 +291,8 @@ def chapter_nav(book: dict, index: int, *, prefix: str) -> str:
             f'<a href="{prefix}{escape(nxt["id"])}/"><span class="dir">Next</span>'
             f'Chapter {nxt["number"]} · {escape(nxt["title"])}</a>'
         )
-    else:
+    elif book.get("planned"):
         next_html = '<span><span class="dir">Next</span>Chapters 4–8 are planned on the book roadmap.</span>'
+    else:
+        next_html = f'<a href="{prefix}"><span class="dir">Next</span>Book contents</a>'
     return f'<nav class="chapter-nav" aria-label="Chapter">{prev_html}{next_html}</nav>'

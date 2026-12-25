@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
+import re
+
 from tutor_src.engine.errors import ContentError
 from tutor_src.engine.score_meta import metronome_from_score
 
@@ -242,7 +244,12 @@ def _practice(ctx: DirectiveContext) -> dict[str, Any]:
         if line.startswith("- "):
             items.append(line[2:].strip())
             continue
-        raise ContentError(f"could not parse practice line {line!r}", path=ctx.path, line=ctx.line)
+        numbered = re.match(r"^\d+[.)]\s+(.*)$", line)
+        if numbered:
+            items.append(numbered.group(1).strip())
+            continue
+        note = f"{note} {line}".strip() if note else line
+        continue
     if not items:
         raise ContentError(":::practice needs checklist items", path=ctx.path, line=ctx.line)
     block: dict[str, Any] = {"type": "practice", "title": title, "items": items}
@@ -250,6 +257,11 @@ def _practice(ctx: DirectiveContext) -> dict[str, Any]:
         block["tempos"] = tempos
     if note:
         block["note"] = note
+    minutes = ctx.attrs.get("minutes")
+    if minutes:
+        block["minutes"] = minutes
+        if "minutes" not in title.lower():
+            block["title"] = f"{title} · {minutes} min"
     return block
 
 

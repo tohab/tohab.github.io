@@ -10,7 +10,9 @@ from pathlib import Path
 import yaml
 from weasyprint import HTML
 
+from tutor_src.engine.directives import default_registry
 from tutor_src.engine.parser import parse_chapter
+from tutor_src.engine.rhythm import register_rhythm_directives
 from tutor_src.lib.abc import abc_to_lilypond, parse_abc
 from tutor_src.lib.chapter_render import render_chapter
 from tutor_src.lib.components import chapter_nav
@@ -49,9 +51,15 @@ def build_book(subject: str, out_root: Path, workdir: Path) -> dict:
     if plugin and hasattr(plugin, "write_static_assets"):
         plugin.write_static_assets(assets)
 
+    registry = default_registry()
+    if plugin and hasattr(plugin, "register_directives"):
+        plugin.register_directives(registry)
+    elif plugin and hasattr(plugin, "directive_registry"):
+        registry = plugin.directive_registry()
+
     chapters = []
     for meta in book.get("chapters") or []:
-        chapter = parse_chapter(src / meta["file"])
+        chapter = parse_chapter(src / meta["file"], registry=registry)
         for key in ("id", "number", "title", "summary", "range", "workout", "focus", "kicker"):
             chapter.setdefault(key, meta.get(key, chapter.get(key, "")))
         if plugin and hasattr(plugin, "prepare_chapter"):
@@ -77,7 +85,8 @@ def _render_music(assets: Path, work: Path, chapters: list[dict]) -> dict[str, s
             music_dir.mkdir(exist_ok=True)
             slug = block["slug"]
             tune = parse_abc(block["abc"])
-            ly = score(abc_to_lilypond(tune, swing=bool(block.get("swing"))), title=block["title"])
+            lily_title = None if (tune.percussion or block.get("clef") == "percussion") else block["title"]
+            ly = score(abc_to_lilypond(tune, swing=bool(block.get("swing"))), title=lily_title)
             dest = music_dir / f"{slug}.svg"
             render_lilypond(ly, dest, work / slug)
             rendered[slug] = f"assets/music/{slug}.svg"
@@ -157,7 +166,10 @@ def _write_pdf(dest: Path, book: dict, chapters: list[dict], music: dict[str, st
     for chapter in chapters:
         body = render_chapter(chapter, music=music, asset_prefix="assets", for_pdf=True)
         chapter_sections.append(f'<section class="chapter">{body}</section>')
-    cover = _cover_html(book, theme)
+    if plugin and hasattr(plugin, "pdf_cover_html"):
+        cover = plugin.pdf_cover_html(book, theme)
+    else:
+        cover = _cover_html(book, theme)
     front = plugin.pdf_front_html(book) if plugin and hasattr(plugin, "pdf_front_html") else ""
     html = f"""<!doctype html>
 <html lang="en">

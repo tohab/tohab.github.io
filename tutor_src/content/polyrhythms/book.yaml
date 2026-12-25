@@ -1,0 +1,159 @@
+id: polyrhythms
+title: "African Polyrhythms: Bell, Body, Horn"
+subtitle: "A body-percussion and shaker course for an advanced saxophonist"
+instrument: "body percussion + optional shaker"
+level: "15-year advanced saxophonist; no beginner rhythm theory"
+audience: experienced saxophonists
+pdf_name: polyrhythms-method-book.pdf
+theme: site-apricot
+chapters:
+- id: chapter-1
+  number: 1
+  title: "The Bell Is the Conductor: Ewe Agbadza"
+  file: chapters/01-ewe-agbadza.md
+  range: "12/8 · 12-pulse cycle"
+  workout: "28 min"
+  summary: "Gankogui standard pattern, axatse, kagan offbeats, 3:2 and 3:4, rotation."
+- id: chapter-2
+  number: 2
+  title: "Konkonkolo: One Bell, Two Meters (Yorùbá 12/8)"
+  file: chapters/02-yoruba-konkonkolo.md
+  range: "12/8 and 6/4"
+  workout: "28 min"
+  summary: "Agogo and sèkèrè, the 12/8 to 6/4 flip, 4:3, pulse-shift displacement."
+- id: chapter-3
+  number: 3
+  title: "Dunun Melody, Swung Pulse: Mandé Soko and Kuku"
+  file: chapters/03-mande-soko-kuku.md
+  range: "12/8 and 4/4"
+  workout: "28 min"
+  summary: "Dunun melody, ternary Soko vs binary Kuku, short-medium-long microtiming."
+- id: chapter-4
+  number: 4
+  title: "Ghana in 4/4: Gahu, Borborbor and Kpanlogo"
+  file: chapters/04-ghana-duple-timelines.md
+  range: "4/4 · 16-pulse timelines"
+  workout: "28 min"
+  summary: "Gahu bell vs son clave, Kpanlogo and Borborbor figures, 12/8 to 4/4 morph."
+- id: chapter-5
+  number: 5
+  title: "Ewe Lead and Response: Agbekor and the 24-Pulse Kadodo Bell"
+  file: chapters/05-ewe-agbekor-kadodo.md
+  range: "12/8 · 12- and 24-pulse bells"
+  workout: "28 min"
+  summary: "Bounce/press response language, lead-call landing points, kadodo 3:8."
+- id: chapter-6
+  number: 6
+  title: "Yorùbá Dùndún: Speech-Tone Phrasing and Lead–Support Dialogue"
+  file: chapters/06-yoruba-dundun.md
+  range: "12/8 · slow and fast woro"
+  workout: "28 min"
+  summary: "Three-level contour, omele interlock, konkonkolo training cells, three-register horn."
+- id: chapter-7
+  number: 7
+  title: "Mandé Lead Djembe and Swing: Manjanin, Soli, and Signals"
+  file: chapters/07-mande-lead-djembe.md
+  range: "12/8 and 4/4"
+  workout: "28 min"
+  summary: "Manjanin SML timing, fast Soli on the body, signal and échauffement, nested ternary-in-binary."
+- id: chapter-8
+  number: 8
+  title: "Capstone: Five-Minute Cross-Tradition Improvisation Suite"
+  file: chapters/08-capstone-suite.md
+  range: "12/8 · 6/4 · 4/4"
+  workout: "28 min"
+  summary: "A timed 125-bar suite with cue bars, three checkpoints, and a horn roadmap."
+- id: chapter-9
+  number: 9
+  title: "Akan Adowa and the Afro-6/8 Bridge: Bembé, Abakuá and Jazz"
+  file: chapters/09-adowa-afro68-bridge.md
+  range: "12/8 · 6/8 · 3/4"
+  workout: "28 min"
+  summary: "Anku's regulative beat, standard bell vs 6/8 clave, Afro Blue 3:2 and Coltrane 2:3."
+- id: appendix
+  number: 10
+  title: "Appendix: Ear Training, Glossary and Listening Matrix"
+  file: chapters/10-appendix-ear-training.md
+  range: "all nine chapters"
+  workout: "10 min"
+  summary: "Drop-out pulse locking, rotation quiz, rapid meter flips, glossary, and tempo matrix."
+cover:
+  kicker: West African core
+  title: "African Polyrhythms"
+  subtitle: "Bell, Body, Horn"
+  deck: "Ewe, Yorùbá, Mandé · plus Ga, Akan and the Afro-6/8 bridge"
+  edition: First edition · Chapters 1–9 and ear-training appendix
+  blurb: Body-percussion and shaker course for an advanced saxophonist. TUBS grids, ABC rhythm notation, and verified listening.
+  cite: Patterns name their tradition, instrument, and source. Training devices are labeled as such.
+  songs: 0 copyrighted melodies. Jazz examples stay conceptual and rhythm-only.
+  toc:
+  - "How to use this course, locked defaults, and body-percussion legend"
+  - "Chapter 1. The Bell Is the Conductor: Ewe Agbadza"
+  - "Chapter 2. Konkonkolo: One Bell, Two Meters (Yorùbá 12/8)"
+  - "Chapter 3. Dunun Melody, Swung Pulse: Mandé Soko and Kuku"
+  - "Chapter 4. Ghana in 4/4: Gahu, Borborbor and Kpanlogo"
+  - "Chapter 5. Ewe Lead and Response: Agbekor and the 24-Pulse Kadodo Bell"
+  - "Chapter 6. Yorùbá Dùndún: Speech-Tone Phrasing and Lead–Support Dialogue"
+  - "Chapter 7. Mandé Lead Djembe and Swing: Manjanin, Soli, and Signals"
+  - "Chapter 8. Capstone: Five-Minute Cross-Tradition Improvisation Suite"
+  - "Chapter 9. Akan Adowa and the Afro-6/8 Bridge: Bembé, Abakuá and Jazz"
+  - "Appendix. Ear Training, Glossary and Listening Matrix"
+front:
+  transfer_title: How to use this course
+  transfer_lead: Three West African core traditions, widened to Ga, Akan, and Afro-6/8, taught on your body and carried into your horn.
+  transfer_items:
+  - "**Session:** 28 minutes a day, about 6 of them on horn transfer."
+  - "**Rotation:** chapters rotate Ewe, Yorùbá, and Mandé before the capstone and the Chapter 9 bridge."
+  - "**Metronome, not audio files:** the inline Web Audio click reads M: and Q: from each ABC block."
+  - "**TUBS** shows where every stroke falls. **ABC** shows the same pattern in staff rhythm."
+  - "**Honesty flags stay on the page:** unverified parts are labeled training devices, not transcriptions."
+  defaults:
+  - Chapters rotate the three core traditions before the capstone.
+  - 28-minute sessions with about 6 minutes of horn transfer.
+  - No pre-rendered loops. Blocks may opt out with metronome=false; this edition has none.
+  legend:
+  - symbol: X
+    sound: clap
+    role: bell stroke, cross-beat
+  - symbol: O
+    sound: chest thump
+    role: low bell ONE, four-feel anchor
+  - symbol: T
+    sound: open thigh slap
+    role: kagan, sangban open
+  - symbol: C
+    sound: thigh press
+    role: sangban closed
+  - symbol: F
+    sound: foot step
+    role: beat streams, dununba
+  - symbol: s
+    sound: shaker down
+    role: axatse pa, kenkeni
+  - symbol: u
+    sound: shaker up
+    role: axatse ti
+  - symbol: k
+    sound: tongue click
+    role: dunun bell-only stroke
+  - symbol: v
+    sound: sung syllable
+    role: sung bell, mnemonics
+  - symbol: x
+    sound: bell alone
+    role: Chapter 3 as-written rows
+  - symbol: .
+    sound: rest
+    role: silent pulse
+  cite: If you can, learn in person from a teacher of the tradition. Masters and villages play these rhythms differently.
+landing:
+  hero_num: "12"
+  kicker: West African core · Ewe, Yorùbá, Mandé
+  lead: A body-percussion and shaker course for an advanced saxophonist. Steer by a bell, flip meters, and carry the time into the horn.
+  chips:
+  - text: Chapters 1–9 ready
+  - text: Ear-training appendix
+  - text: 28-minute sessions
+    amber: true
+  roadmap_title: Course arc
+  roadmap_lead: "Steer by a bell (Ewe), flip meters on one bell (Yorùbá), and trade the bell for a dunun melody with swing geometry (Mandé). Then take duple timelines into Ghana's 4/4 music, go deeper into each tradition's lead language, perform a cross-tradition suite, and finish by bridging to Akan and Afro-6/8 music."
