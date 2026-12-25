@@ -22,13 +22,13 @@ sections:
     label: Practice
 ---
 
-A lead sheet in concert C is read here exactly as written. The work is not the harmony. It is putting blues inflection, swing eighths and ii–V lines onto fingerings where the pitch can be bent, and where some notes are cross-fingered.
+A concert-C lead sheet is read here exactly as written. The harmony is already on the page. The work is blues inflection, swing eighths, and ii–V lines on fingerings that can bend, including the notes that are cross-fingered.
 
 
 ## Blue notes and bends {#blue}
 
 
-The blue notes in C are E♭, G♭/F♯ and B♭. On this instrument E♭4 is [[Eb4 · 1234567-9]] with slightly less lip pressure, F♯4 is the cross-fingering [[F#4 · 12345-78-]], and B♭4 is [[Bb4 · 123------]]. Because the holes are open, a pitch can also be bent down with the jaw, which is the natural way to colour a blue note.
+The blue notes in C are E♭, G♭/F♯, and B♭. Here E♭4 is [[Eb4 · 1234567-9]] with slightly less lip pressure, F♯4 is the cross-fingering [[F#4 · 12345-78-]], and B♭4 is [[Bb4 · 123------]]. Open holes also let the jaw bend a pitch down, which is the natural way to colour a blue note.
 
 
 :::score slug=ch7-blues-scale title="C blues scale, low and into the second register"
@@ -46,7 +46,7 @@ _e2 c2 _B2 G2| ^F2 F2 _E2 C2| C2 _E2 G2 _B2| c8|
 
 
 :::trap
-Do not bend by squeezing the fingers. On open holes, pressure breaks the seal. Bend with the jaw and, for a small drop, by shading the next open hole with the finger pad.
+Do not bend by squeezing the fingers, because on open holes that pressure breaks the seal. Bend with the jaw and, for a small drop, by shading the next open hole with the finger pad.
 :::
 
 
@@ -79,7 +79,7 @@ K:C
 ## ii–V shapes in concert C {#changes}
 
 
-Play the ii–V–I in C, then in F and G. The guide tones are the thirds and sevenths. Keep them smooth.
+Play the ii–V–I in C, then in F and G. The guide tones are the thirds and sevenths, so keep them smooth.
 
 
 :::score slug=ch7-ii-v-c title="ii–V–I in C, guide-tone line" swing=true

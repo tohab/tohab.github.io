@@ -22,7 +22,7 @@ sections:
     label: Practice
 ---
 
-The official two-page chart gives fingerings from C4 to **C6**. C6 is the G4 fingering, [[C6 · 12345----]], overblown in the second register. Nothing above C6 is printed on that chart, so this book stops there.
+The official two-page chart gives fingerings from C4 to **C6**. C6 is the G4 fingering, [[C6 · 12345----]], overblown in the second register. Nothing above C6 is printed on that chart, so the book stops there.
 
 
 ## C6 {#c6}
@@ -35,7 +35,7 @@ The official two-page chart gives fingerings from C4 to **C6**. C6 is the G4 fin
 :::
 
 
-Approach C6 from B5, then from G5, and check it against the lower G4 so the ear hears the two octaves.
+Approach C6 from B5, then from G5, and check it against lower G4 so the ear hears the two octaves.
 
 
 :::score slug=ch8-c6-approach title="Approaching C6"
@@ -53,7 +53,7 @@ G2 c'2| c'2 b2| a2 g2| c'4|
 
 
 :::trap
-C6 uses the same holes as G4. If it drops to G4, the overblow is not set: take a little more mouthpiece and firm the lip slightly, as for the rest of the second register. If it squeals higher, ease the bite.
+C6 uses the same holes as G4. If it drops to G4, the overblow is not set, so take a little more mouthpiece and firm the lip slightly, as for the rest of the second register. If it squeals higher, ease the bite.
 :::
 
 
@@ -90,7 +90,7 @@ G2 B2 d2 g2| b2 g2 d2 B2| G2 D2 G2 B2| G8|
 
 
 :::tip
-The seam between F5 and F♯5 is still the place where the tone changes colour. In a two-octave scale, listen for that seam and make the change of colour sound intentional rather than sudden.
+The seam between F5 and F♯5 is still where the tone changes colour. In a two-octave scale, listen for that seam and make the colour change sound intentional rather than sudden.
 :::
 
 
@@ -144,7 +144,7 @@ K:F
 
 
 :::trap
-The leap up to A5 in the last strain is the climax. Breathe before it, and keep hole 9 open on [[A5 · -2345678-]]. If A5 sounds thin, the half-hole habit from G♯5 may be shading hole 9.
+The leap up to A5 in the last strain is the climax, so breathe before it and keep hole 9 open on [[A5 · -2345678-]]. If A5 sounds thin, the half-hole habit from G♯5 may be shading hole 9.
 :::
 
 

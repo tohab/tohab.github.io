@@ -46,7 +46,7 @@ Two facts from the chart matter more than the finger patterns:
 
 **Hole 1 is open from F♯5 through A5, and closed again for B♭5 and B5.** Treat hole 1 as the register vent at the bottom of the second register, and expect it to come back down as the register climbs.
 
-The chart also notes that the right little finger is used only to support the instrument above G.
+The chart also notes that above G the right little finger is used only to support the instrument.
 
 
 :::trap
@@ -57,7 +57,7 @@ The sax reflex is to add octave key and keep the same fingering. Here the upper 
 ## Finding the overblow
 
 
-Start from notes you already own. Slur from the lower note to its twelfth without tonguing, and listen for the register change to happen on the air.
+Start from notes you already own, slur from the lower note to its twelfth without tonguing, and listen for the register change to happen on the air.
 
 
 :::score slug=ch5-twelfths title="Twelfths into the second register"

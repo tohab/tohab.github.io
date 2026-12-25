@@ -29,7 +29,7 @@ sections:
 ## Finish the C4–F5 map {#map}
 
 
-New colors: **F♯4, G♯4, C♯5, E♭5, E5, F5**. C♯5 is [[C#5 · 1-345----]] — hole **2 is open**. D5 is [[D5 · 1--------]]. E♭5 is [[Eb5 · -2345----]] — hole **1** lifts and the thumb returns.
+New colors: **F♯4, G♯4, C♯5, E♭5, E5, F5**. C♯5 is [[C#5 · 1-345----]], hole **2 open**. D5 is [[D5 · 1--------]]. E♭5 is [[Eb5 · -2345----]]: hole **1** lifts and the thumb returns.
 
 
 :::cards
@@ -92,7 +92,7 @@ K:C
 ## Multi-key sharps and accidentals workout {#keys}
 
 
-Read the signature before the first note. **C** has none. **G** adds F♯. **D** adds C♯. **A** adds G♯. **F** asks for B♭. **B♭** asks for B♭ and E♭.
+Read the signature before the first note: **C** has none, **G** adds F♯, **D** adds C♯, **A** adds G♯, **F** asks for B♭, and **B♭** asks for B♭ and E♭.
 
 
 :::cards
@@ -325,7 +325,7 @@ K:G
 :::
 
 
-Danny Boy in F does **not** stay inside C4–F5. The published climax is **A5**. The first strain below stays **D4–D5**. The upper strain waits for Chapters 5 and 8.
+Danny Boy in F does **not** stay inside C4–F5. The published climax is **A5**. The first strain stays **D4–D5**, and the upper strain waits for Chapters 5 and 8.
 
 
 :::score slug=ch3-danny-boy-strain title="Danny Boy · first strain in F"
@@ -351,7 +351,7 @@ These heads stay off the page. Use a legal lead sheet you already own.
 
 **What a Wonderful World** (Louis Armstrong) fits **F major, C4–F5**. Practice the low-to-top connection and the long lyric line.
 
-**The Moon Represents My Heart** (月亮代表我的心) wants **F major, C4–A5**, or **G major, D4–B5**. Save it until Chapter 5 unlocks the upper register.
+**The Moon Represents My Heart** (月亮代表我的心) wants **F major, C4–A5**, or **G major, D4–B5**. Save it until Chapter 5 opens the upper register.
 :::
 
 
