@@ -104,12 +104,50 @@ def exit_check(items: list[str]) -> str:
     """
 
 
-def score_block(src: str, title: str, notes: str = "") -> str:
+def metronome_bar(meta: dict, slug: str) -> str:
+    if not meta or not meta.get("enabled"):
+        return ""
+    bpm = int(meta["bpm"])
+    beats = int(meta.get("beats") or 4)
+    dots = "".join(
+        f'<span class="metro-dot" data-beat="{i}" aria-hidden="true"></span>' for i in range(beats)
+    )
+    subdivision = int(meta.get("subdivision") or 1)
+    feel = escape(meta.get("feel") or "")
+    pattern = escape(meta.get("pattern") or "")
+    meter = escape(meta.get("meter") or "")
+    return f"""
+    <div class="metronome" data-metronome
+         data-slug="{escape(slug)}"
+         data-bpm="{bpm}"
+         data-beats="{beats}"
+         data-meter="{meter}"
+         data-subdivision="{subdivision}"
+         data-dot-step="{int(meta.get("dot_step") or 1)}"
+         data-feel="{feel}"
+         data-pattern="{pattern}"
+         role="group"
+         aria-label="Metronome for {escape(slug)}, {bpm} BPM, {meter}">
+      <button type="button" class="metro-play" aria-pressed="false" aria-label="Play metronome">Play</button>
+      <button type="button" class="metro-minus" aria-label="Decrease tempo">−</button>
+      <span class="metro-bpm" aria-live="polite">{bpm}</span>
+      <button type="button" class="metro-plus" aria-label="Increase tempo">+</button>
+      <span class="metro-dots" aria-hidden="true">{dots}</span>
+      <button type="button" class="metro-sub" data-sub="1" aria-pressed="{"true" if subdivision == 1 else "false"}" aria-label="Subdivision 1×">1×</button>
+      <button type="button" class="metro-sub" data-sub="2" aria-pressed="{"true" if subdivision == 2 else "false"}" aria-label="Subdivision 2×">2×</button>
+      <button type="button" class="metro-sub" data-sub="3" aria-pressed="{"true" if subdivision == 3 else "false"}" aria-label="Subdivision 3×">3×</button>
+    </div>
+    """
+
+
+def score_block(src: str, title: str, notes: str = "", metronome: dict | None = None, slug: str = "", for_pdf: bool = False) -> str:
     caption = f'<p class="note">{render_inline(notes)}</p>' if notes else ""
+    metro = "" if for_pdf else metronome_bar(metronome or {}, slug)
     return f"""
     <div class="score-wrap">
       <h3>{escape(title)}</h3>
       {caption}
+      {metro}
       <p class="score-hint">scroll →</p>
       <div class="score"><img src="{escape(src)}" alt="{escape(title)} in treble clef"></div>
     </div>

@@ -99,3 +99,20 @@ front:
     hand: 6 index, 7 middle, 8 ring, 9 pinky. Right thumb supports only.'
   chart_a4: '**A4 typo:** A4 is 1234-----, with hole 1 closed. Do not use A234-----,
     which drops hole 1.'
+landing:
+  hero_num: C
+  kicker: Standard C · concert pitch
+  lead: For Experienced Saxophonists. Open holes, cylindrical bore, and the fingerings
+    an experienced saxophonist actually needs.
+  chips:
+  - text: Chapters 1–3 ready
+  - text: Chapters 4–8 planned
+    planned: true
+  - text: Upper register later
+    amber: true
+  roadmap_title: Roadmap · Chapters 4–8
+  roadmap_lead: 'Later chapters spotlight **multi-key sharp and accidental fluency**,
+    **fingering fluency**, and **upper-register overblow control** from F♯5 through
+    B5 and beyond, using hole 1 as the register vent. Planned public-domain songs:
+    **Greensleeves**, **Auld Lang Syne**, and **Shenandoah**. Chapter 3 already opens
+    pentatonic and minor-scale work inside C4–F5.'

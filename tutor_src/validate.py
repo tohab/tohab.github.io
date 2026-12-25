@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
 
 from tutor_src.engine.parser import parse_chapter  # noqa: E402
 from tutor_src.lib.abc import CHORD_RE, parse_abc, validate_tune  # noqa: E402
-from tutor_src.xaphoon.fingerings import FINGERINGS, assert_verified, pattern_for  # noqa: E402
+from tutor_src.content.xaphoon.fingerings import FINGERINGS, assert_verified, pattern_for  # noqa: E402
 
 FINGERING_RE = re.compile(r"(?<![0-9A-Za-z|])([1-9|\-]{9})(?![0-9A-Za-z|])")
 VERIFIED = set(FINGERINGS.values())

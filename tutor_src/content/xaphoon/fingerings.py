@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-DATA_PATH = Path(__file__).resolve().parents[1] / "content" / "xaphoon" / "data" / "fingerings.yaml"
+DATA_PATH = Path(__file__).resolve().parent / "data" / "fingerings.yaml"
 _DATA = yaml.safe_load(DATA_PATH.read_text(encoding="utf-8"))
 
 FINGERINGS: dict[str, str] = dict(_DATA["patterns"])

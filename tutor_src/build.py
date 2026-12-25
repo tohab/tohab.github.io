@@ -28,6 +28,7 @@ SKIP_DIRS = {"lib", "templates", "assets", "fonts", ".build", "engine", "tests",
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tutor_src.engine.builder import build_book  # noqa: E402
 from tutor_src.lib.html import page, write  # noqa: E402
 from tutor_src.lib.theme import load_theme, screen_css  # noqa: E402
 from tutor_src.lib.theme import theme_from_book, theme_style_tag  # noqa: E402
@@ -55,6 +56,7 @@ def main() -> int:
     (SRC / "assets").mkdir(exist_ok=True)
     (SRC / "assets" / "tutor.css").write_text(compiled, encoding="utf-8")
     (assets / "tutor.css").write_text(compiled, encoding="utf-8")
+    shutil.copyfile(SRC / "engine" / "metronome.js", assets / "metronome.js")
 
     built = []
     for subject in subjects:
@@ -94,19 +96,16 @@ def discover_books() -> list[dict]:
 
 
 def build_subject(subject: str) -> str:
-    module_name = f"tutor_src.{subject}.build_subject"
-    try:
-        module = importlib.import_module(module_name)
-    except ModuleNotFoundError as exc:
+    src = subject_src(subject)
+    if not (src / "book.yaml").exists():
         raise SystemExit(
-            f"No builder at tutor_src/{subject}/build_subject.py. "
-            f"Scaffold the subject with --new-subject {subject}."
-        ) from exc
+            f"No book.yaml for {subject}. Scaffold the subject with --new-subject {subject}."
+        )
     work = WORK / subject
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
-    module.build(OUT, work)
+    build_book(subject, OUT, work)
     return subject
 
 
@@ -159,39 +158,35 @@ def write_hub(books: list[dict]) -> None:
 
 
 def scaffold_subject(subject_id: str) -> None:
-    dest = SRC / subject_id
+    dest = SRC / "content" / subject_id
     if dest.exists():
         raise SystemExit(f"{dest} already exists")
     (dest / "chapters").mkdir(parents=True)
-    (dest / "__init__.py").write_text("", encoding="utf-8")
     replacements = {"SUBJECT_ID": subject_id, "CHAPTER_NUMBER": "1", "CHAPTER_ID": "chapter-1"}
     (dest / "book.yaml").write_text(_fill(SRC / "templates" / "book.yaml", replacements), encoding="utf-8")
-    (dest / "chapters" / "chapter-1.yaml").write_text(
-        _fill(SRC / "templates" / "chapter.yaml", replacements),
+    (dest / "chapters" / "01-chapter-1.md").write_text(
+        _fill(SRC / "templates" / "chapter.md", replacements),
         encoding="utf-8",
     )
-    (dest / "build_subject.py").write_text(
-        _fill(SRC / "templates" / "build_subject.py", replacements),
-        encoding="utf-8",
-    )
-    print(f"Created tutor_src/{subject_id}/")
+    print(f"Created tutor_src/content/{subject_id}/")
     print("Edit the chapter file, then run:")
     print(f"  python3 tutor_src/build.py --subject {subject_id}")
 
 
 def scaffold_chapter(subject_id: str) -> None:
-    book_path = SRC / subject_id / "book.yaml"
+    book_path = subject_src(subject_id) / "book.yaml"
     if not book_path.exists():
         raise SystemExit(f"No book.yaml for {subject_id}")
     book = yaml.safe_load(book_path.read_text(encoding="utf-8"))
     numbers = [int(ch["number"]) for ch in book.get("chapters", [])]
     nxt = (max(numbers) if numbers else 0) + 1
     chapter_id = f"chapter-{nxt}"
-    chapter_path = SRC / subject_id / "chapters" / f"{chapter_id}.yaml"
+    filename = f"{nxt:02d}-chapter-{nxt}.md"
+    chapter_path = book_path.parent / "chapters" / filename
     chapter_path.parent.mkdir(parents=True, exist_ok=True)
     chapter_path.write_text(
         _fill(
-            SRC / "templates" / "chapter.yaml",
+            SRC / "templates" / "chapter.md",
             {
                 "SUBJECT_ID": subject_id,
                 "CHAPTER_NUMBER": str(nxt),
@@ -205,7 +200,7 @@ def scaffold_chapter(subject_id: str) -> None:
             "id": chapter_id,
             "number": nxt,
             "title": f"Chapter {nxt}",
-            "file": f"chapters/{chapter_id}.yaml",
+            "file": f"chapters/{filename}",
         }
     )
     book_path.write_text(

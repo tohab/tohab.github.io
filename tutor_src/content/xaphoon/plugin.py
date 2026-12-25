@@ -1,4 +1,4 @@
-"""Build the Standard C Xaphoon method book: HTML, SVG, and one compiled PDF."""
+"""Xaphoon subject plugin: fingerings, chart, cards, and book extras."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from tutor_src.lib.lilypond import render_lilypond, score
 from tutor_src.lib.markup import plain_text, render_inline
 from tutor_src.lib.theme import diagram_palette, render_cover, theme_from_book, theme_style_tag
 from tutor_src.lib.components import chapter_nav
-from tutor_src.xaphoon.fingerings import (
+from tutor_src.content.xaphoon.fingerings import (
     CHART_LOW,
     CHART_UPPER,
     NOTE_LABELS,
@@ -29,44 +29,42 @@ from tutor_src.xaphoon.fingerings import (
     pattern_for,
 )
 
-ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "tutor_src" / "content" / "xaphoon"
+ROOT = Path(__file__).resolve().parents[3]
+SRC = Path(__file__).resolve().parent
 
 
-def build(out_root: Path, workdir: Path) -> dict:
+def prepare_theme(theme: dict) -> None:
     assert_verified()
-    book = yaml.safe_load((SRC / "book.yaml").read_text(encoding="utf-8"))
-    theme = theme_from_book(book)
     set_palette(diagram_palette(theme))
-    dest = out_root / "xaphoon"
-    assets = dest / "assets"
-    if dest.exists():
-        shutil.rmtree(dest)
-    assets.mkdir(parents=True)
 
+
+def write_static_assets(assets: Path) -> None:
     _write_static_assets(assets)
-    chapters = [_prepare_chapter(book, meta, assets) for meta in book["chapters"]]
-    music = _render_music(assets, workdir / "lily", chapters)
-    _write_chapter_pages(dest, book, chapters, music)
-    _write_book_html(dest, book)
-    _write_pdf(dest, book, chapters, music, workdir)
-    return book
 
 
-def _prepare_chapter(book: dict, meta: dict, assets: Path) -> dict:
-    chapter = parse_chapter(SRC / meta["file"])
-    chapter.setdefault("id", meta["id"])
-    chapter.setdefault("number", meta["number"])
-    chapter.setdefault("title", meta["title"])
-    chapter.setdefault("summary", meta.get("summary", ""))
-    chapter.setdefault("range", meta.get("range", ""))
-    chapter.setdefault("workout", meta.get("workout", ""))
-    chapter.setdefault("focus", meta.get("focus", ""))
-    chapter.setdefault("kicker", meta.get("kicker", ""))
-    if not chapter.get("blocks"):
-        chapter["blocks"] = [
-            {"type": "prose", "text": chapter.get("lead") or chapter.get("summary") or chapter.get("body") or "Write this chapter, then rebuild."}
-        ]
+def prepare_chapter(book: dict, chapter: dict, assets: Path) -> dict:
+    return _prepare_chapter_cards(chapter, assets)
+
+
+def with_asset_prefix(chapter: dict, prefix: str) -> dict:
+    return _with_card_prefix(chapter, prefix)
+
+
+def book_page_body(book: dict) -> str:
+    return _book_body(book)
+
+
+def pdf_front_html(book: dict) -> str:
+    planned = "".join(
+        f"<li><strong>Chapter {item['number']} · Planned.</strong> {escape(item['title'])} — {escape(item.get('focus', ''))}. "
+        + "; ".join(escape(song) for song in item.get("songs") or [])
+        + "</li>"
+        for item in book.get("planned") or []
+    )
+    return _front_html(book, planned) + _chart_front_html(book)
+
+
+def _prepare_chapter_cards(chapter: dict, assets: Path) -> dict:
     card_dir = assets / "cards" / chapter["id"]
     card_dir.mkdir(parents=True, exist_ok=True)
     previous = None
@@ -151,8 +149,7 @@ def _write_chapter_pages(dest: Path, book: dict, chapters: list[dict], music: di
         write(dest / chapter["id"] / "index.html", html)
 
 
-def _write_book_html(dest: Path, book: dict) -> None:
-    theme = theme_style_tag(theme_from_book(book))
+def _book_body(book: dict) -> str:
     cards = []
     for ch in book["chapters"]:
         cards.append(
@@ -187,18 +184,19 @@ def _write_book_html(dest: Path, book: dict) -> None:
             </article>
             """
         )
-    body = f"""
+    landing = book.get("landing") or {}
+    chips = "".join(
+        f'<span class="chip{" planned" if chip.get("planned") else ""}{" amber" if chip.get("amber") else ""}">{escape(chip["text"])}</span>'
+        for chip in landing.get("chips") or []
+    )
+    return f"""
     <p class="lede"><a href="/tutor/">Tutor</a> · method book</p>
     <header class="hero">
-      <div class="hero-num" aria-hidden="true">C</div>
-      <span class="kicker">Standard C · concert pitch</span>
+      <div class="hero-num" aria-hidden="true">{escape(landing.get("hero_num") or "")}</div>
+      <span class="kicker">{escape(landing.get("kicker") or book.get("instrument") or "")}</span>
       <h1>{escape(book["title"])}</h1>
-      <p class="lead">{escape(book["subtitle"])}. Open holes, cylindrical bore, and the fingerings an experienced saxophonist actually needs.</p>
-      <div class="meta-row">
-        <span class="chip">Chapters 1–3 ready</span>
-        <span class="chip planned">Chapters 4–8 planned</span>
-        <span class="chip amber">Upper register later</span>
-      </div>
+      <p class="lead">{escape(landing.get("lead") or book.get("subtitle") or "")}</p>
+      <div class="meta-row">{chips}</div>
     </header>
     <div class="btn-row">
       <a class="btn" href="{escape(book["pdf_name"])}">Download the full method book PDF</a>
@@ -209,25 +207,16 @@ def _write_book_html(dest: Path, book: dict) -> None:
       <div class="grid">{''.join(cards)}</div>
     </section>
     <section>
-      <h2>Roadmap · Chapters 4–8</h2>
-      <p>Later chapters spotlight <strong>multi-key sharp and accidental fluency</strong>, <strong>fingering fluency</strong>, and <strong>upper-register overblow control</strong> from F♯5 through B5 and beyond, using hole 1 as the register vent. Planned public-domain songs: <strong>Greensleeves</strong>, <strong>Auld Lang Syne</strong>, and <strong>Shenandoah</strong>. Chapter 3 already opens pentatonic and minor-scale work inside C4–F5.</p>
+      <h2>{escape(landing.get("roadmap_title") or "Roadmap")}</h2>
+      <p>{render_inline(landing.get("roadmap_lead") or "")}</p>
       <div class="grid">{''.join(planned)}</div>
     </section>
     <section>
       <h2>Fingering chart</h2>
-      <p>{escape(book["title"])}, concert pitch. Fingerings follow the official Maui Xaphoon chart at <a href="{escape(book["source_url"])}">xaphoon.com</a>.</p>
+      <p>{escape(book["title"])}, concert pitch. Fingerings follow the official chart at <a href="{escape(book["source_url"])}">xaphoon.com</a>.</p>
       {_chart_html(asset_prefix="assets")}
     </section>
     """
-    html = page(
-        title=f"{book['title']} · method book",
-        description=book["subtitle"],
-        body=body,
-        css_href="../assets/tutor.css",
-        canonical="https://www.rohanprasad.org/tutor/xaphoon/",
-        extra_head=theme,
-    )
-    write(dest / "index.html", html)
 
 
 def _write_pdf(dest: Path, book: dict, chapters: list[dict], music: dict[str, str], workdir: Path) -> None:
