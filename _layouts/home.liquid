@@ -15,7 +15,12 @@ layout: default
       </h1>
       <p class="home-zh home-hero__zh home-r" lang="zh" style="--d: 0.2s">{{ hero.zh }}</p>
       <p class="home-hero__line home-r" style="--d: 0.35s">{{ hero.line }}</p>
-      {% if hero.note %}<p class="home-hero__note home-r" style="--d: 0.45s">{{ hero.note }}</p>{% endif %}
+      {% if hero.note %}
+        <p class="home-hero__note home-r" style="--d: 0.45s">
+          {{ hero.note }}
+          {% if hero.note_link and hero.note_href %}<a href="{{ hero.note_href }}">{{ hero.note_link }}</a>{% endif %}.
+        </p>
+      {% endif %}
     </div>
     <div class="home-print-wrap home-r" style="--d: 0.25s">
       <figure class="home-print">

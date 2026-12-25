@@ -23,7 +23,6 @@
   --h-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --h-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
   --h-pad: clamp(4.8rem, 10vw, 7.2rem);
-  --h-hero-fade: 220px;
 
   position: relative;
   max-width: 1080px;
@@ -113,8 +112,8 @@ html[data-theme="dark"] body:has(.work)::after {
   border-top: 0;
 }
 
-// Whisper-quiet section breaks: a hairline that fades out at both ends.
-.home-writing::before,
+// Whisper-quiet section break before Off the Page. The hero-to-essays
+// transition stays unmarked so the papyrus can fade out with no seam.
 .home-play::before {
   content: "";
   position: absolute;
@@ -165,8 +164,9 @@ html[data-theme="dark"] body:has(.work)::after {
 }
 
 /* ---------------------------------------------------------------- Hero
- * Papyrus sits on the same peach as the page and fades out over 220px,
- * including under the transparent homepage navbar.
+ * The hero sits on the same page color as the rest of the canvas.
+ * Peach-mean papyrus grain is painted on top and masked to 0% before the
+ * bottom edge, including under the transparent homepage navbar.
  */
 .home-hero {
   position: relative;
@@ -178,27 +178,29 @@ html[data-theme="dark"] body:has(.work)::after {
   min-height: min(72vh, 640px);
   padding-top: 2.4rem;
   padding-bottom: 0.4rem;
-  border-top: 0;
+  border: 0;
+  background-color: var(--h-bg);
+  box-shadow: none;
 
   &::before {
     content: "";
     position: absolute;
     top: -8rem;
-    bottom: calc(-1 * var(--h-hero-fade));
+    bottom: 0;
     left: 50%;
     width: 100vw;
     transform: translateX(-50%);
     z-index: -1;
     pointer-events: none;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .1 14 0 0 0 -10.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.025' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .2 .55 0 0 0 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.03 .06' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .33 0 0 0 0 .2 -2.2 0 0 0 .2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
-      radial-gradient(ellipse 75% 85% at 45% 40%, transparent 55%, color-mix(in srgb, var(--h-red) 7%, transparent) 100%),
-      var(--h-bg);
-    -webkit-mask-image: linear-gradient(#000 0%, #000 calc(100% - var(--h-hero-fade)), transparent 100%);
-    mask-image: linear-gradient(#000 0%, #000 calc(100% - var(--h-hero-fade)), transparent 100%);
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22280%22%20height%3D%22280%22%3E%3Cfilter%20id%3D%22f%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.18%200%200%200%200.8982%200%200.18%200%200%200.7571%200%200%200.18%200%200.6276%200%200%200%200.55%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E");
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 92%, transparent 100%);
   }
+}
+
+html[data-theme="dark"] .home-hero::before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22280%22%20height%3D%22280%22%3E%3Cfilter%20id%3D%22f%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.05%200%200%200%20-0.0211%200%200.05%200%200%20-0.0211%200%200%200.05%200%20-0.0211%200%200%200%200.45%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E");
 }
 
 .home-name {
@@ -234,11 +236,24 @@ html[data-theme="dark"] body:has(.work)::after {
 
 .home-hero__note {
   margin: 0.65rem 0 0;
-  max-width: 28rem;
+  max-width: 36rem;
   font-size: 1.05rem;
   font-style: italic;
   line-height: 1.5;
   color: var(--h-soft);
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: color 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--h-red);
+    }
+  }
 }
 
 .home-print-wrap {

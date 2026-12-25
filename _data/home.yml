@@ -7,7 +7,9 @@ hero:
   last: Prasad
   zh: 卜天蓝
   line: I'm a writer, creator, and thinker navigating the 21st century.
-  note: I founded Sapiens First.
+  note: I am the founder of a political movement called
+  note_link: Sapiens First
+  note_href: https://sapiensfirst.org
   caption: Berkeley, California
 
 essays:
