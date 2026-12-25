@@ -11,11 +11,13 @@ from tutor_src.lib.components import (
     chapter_opener,
     exit_check,
     fingering_cards,
+    listen_block,
     listen_card,
     practice_card,
     pull_quote,
     score_block,
     section_nav,
+    tubs_block,
     warning_callout,
 )
 from tutor_src.lib.flow import render_list, render_table
@@ -66,11 +68,15 @@ def render_block(block: dict, *, music: dict[str, str], asset_prefix: str, for_p
         return render_list(block)
     if kind == "table":
         return render_table(block)
+    if kind == "tubs":
+        return tubs_block(block)
     if kind == "warning":
         return warning_callout(block)
     if kind == "challenge":
         return challenge_card(block)
     if kind == "listen":
+        if block.get("items"):
+            return listen_block(block)
         return listen_card(block)
     if kind == "breath":
         return breath_card(block, for_pdf=for_pdf)
@@ -97,6 +103,7 @@ def render_block(block: dict, *, music: dict[str, str], asset_prefix: str, for_p
             metronome=block.get("metronome"),
             slug=block.get("slug", ""),
             for_pdf=for_pdf,
+            clef=block.get("clef") or "treble",
         )
     if kind == "exit_check":
         return exit_check(block["items"])

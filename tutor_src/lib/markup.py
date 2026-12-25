@@ -47,14 +47,17 @@ def render_inline(text: str) -> str:
         href = rewrite_href(raw_href)
         if raw_href in {"safety.md", "./safety.md"} and label in {"safety.md", "safety"}:
             label = "safety and contraindications"
-        extra = ' rel="noopener noreferrer"' if href.startswith(("http://", "https://")) else ""
+        extra = ""
+        if href.startswith(("http://", "https://")):
+            extra = ' target="_blank" rel="noopener noreferrer"' if ("youtube.com/" in href or "youtu.be/" in href) else ' rel="noopener noreferrer"'
         return stash(f'<a href="{escape(href, quote=True)}"{extra}>{render_inline(label)}</a>')
 
     def autolink(match: re.Match[str]) -> str:
         url = match.group(1).rstrip(".,);")
         trail = match.group(1)[len(url) :]
+        extra = ' target="_blank" rel="noopener"' if ("youtube.com/" in url or "youtu.be/" in url) else ' rel="noopener noreferrer"'
         return stash(
-            f'<a href="{escape(url, quote=True)}" rel="noopener noreferrer">{escape(url)}</a>'
+            f'<a href="{escape(url, quote=True)}"{extra}>{escape(url)}</a>'
         ) + trail
 
     marked = PILL_RE.sub(pill, text)
