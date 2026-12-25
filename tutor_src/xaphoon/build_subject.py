@@ -9,17 +9,16 @@ from pathlib import Path
 import yaml
 from weasyprint import HTML
 
+from tutor_src.engine.parser import parse_chapter
 from tutor_src.lib.abc import abc_to_lilypond, parse_abc
 from tutor_src.lib.chapter_render import render_chapter
 from tutor_src.lib.diagrams import changed_holes, fingering_svg, hole_map_svg, legend_svg
-from tutor_src.lib.generic_book import load_chapter, pdf_css
+from tutor_src.lib.generic_book import pdf_css
 from tutor_src.lib.html import page, write
 from tutor_src.lib.lilypond import render_lilypond, score
+from tutor_src.lib.markup import plain_text
 from tutor_src.lib.theme import theme_from_book, theme_style_tag
 from tutor_src.lib.components import chapter_nav
-from tutor_src.xaphoon.chapter1_content import CHAPTER as CHAPTER_1
-from tutor_src.xaphoon.chapter2_content import CHAPTER as CHAPTER_2
-from tutor_src.xaphoon.chapter3_content import CHAPTER as CHAPTER_3
 from tutor_src.xaphoon.fingerings import (
     CHART_LOW,
     CHART_UPPER,
@@ -31,12 +30,7 @@ from tutor_src.xaphoon.fingerings import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = Path(__file__).resolve().parent
-CONTENT = {
-    "chapter-1": CHAPTER_1,
-    "chapter-2": CHAPTER_2,
-    "chapter-3": CHAPTER_3,
-}
+SRC = ROOT / "tutor_src" / "content" / "xaphoon"
 
 
 def build(out_root: Path, workdir: Path) -> dict:
@@ -58,7 +52,7 @@ def build(out_root: Path, workdir: Path) -> dict:
 
 
 def _prepare_chapter(book: dict, meta: dict, assets: Path) -> dict:
-    chapter = dict(CONTENT.get(meta["id"]) or load_chapter(SRC, meta))
+    chapter = parse_chapter(SRC / meta["file"])
     chapter.setdefault("id", meta["id"])
     chapter.setdefault("number", meta["number"])
     chapter.setdefault("title", meta["title"])
@@ -146,7 +140,7 @@ def _write_chapter_pages(dest: Path, book: dict, chapters: list[dict], music: di
         body += chapter_nav(book, index, prefix="../")
         html = page(
             title=f"Chapter {chapter['number']} · {chapter['title']} · Standard C Xaphoon",
-            description=chapter.get("lead") or chapter.get("summary") or chapter["title"],
+            description=plain_text(chapter.get("lead") or chapter.get("summary") or chapter["title"]),
             body=body,
             css_href="../../assets/tutor.css",
             canonical=f"https://www.rohanprasad.org/tutor/xaphoon/{chapter['id']}/",

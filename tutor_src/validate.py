@@ -15,10 +15,8 @@ SRC = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tutor_src.engine.parser import parse_chapter  # noqa: E402
 from tutor_src.lib.abc import CHORD_RE, parse_abc, validate_tune  # noqa: E402
-from tutor_src.xaphoon.chapter1_content import CHAPTER as CHAPTER_1  # noqa: E402
-from tutor_src.xaphoon.chapter2_content import CHAPTER as CHAPTER_2  # noqa: E402
-from tutor_src.xaphoon.chapter3_content import CHAPTER as CHAPTER_3  # noqa: E402
 from tutor_src.xaphoon.fingerings import FINGERINGS, assert_verified, pattern_for  # noqa: E402
 
 FINGERING_RE = re.compile(r"(?<![0-9A-Za-z|])([1-9|\-]{9})(?![0-9A-Za-z|])")
@@ -63,8 +61,9 @@ def validate_xaphoon() -> list[str]:
         assert_verified()
     except AssertionError as exc:
         errors.append(f"fingering chart assertion failed: {exc}")
-    for chapter in (CHAPTER_1, CHAPTER_2, CHAPTER_3):
-        errors.extend(_validate_chapter(chapter))
+    chapter_dir = SRC / "content" / "xaphoon" / "chapters"
+    for path in sorted(chapter_dir.glob("*.md")):
+        errors.extend(_validate_chapter(parse_chapter(path)))
     published = ROOT / "tutor" / "xaphoon"
     if published.exists():
         for path in published.rglob("*.html"):

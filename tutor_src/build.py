@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = Path(__file__).resolve().parent
 OUT = ROOT / "tutor"
 WORK = SRC / ".build"
-SKIP_DIRS = {"lib", "templates", "assets", "fonts", ".build"}
+SKIP_DIRS = {"lib", "templates", "assets", "fonts", ".build", "engine", "tests", "content", "themes", "validators"}
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -61,18 +61,31 @@ def main() -> int:
     return 0
 
 
+def subject_src(subject: str) -> Path:
+    content = SRC / "content" / subject
+    if (content / "book.yaml").exists():
+        return content
+    return SRC / subject
+
+
 def discover_subjects() -> list[str]:
-    ids = []
+    ids: list[str] = []
+    content = SRC / "content"
+    if content.exists():
+        for path in sorted(content.iterdir()):
+            if path.is_dir() and (path / "book.yaml").exists():
+                ids.append(path.name)
     for path in sorted(SRC.iterdir()):
         if path.is_dir() and path.name not in SKIP_DIRS and (path / "book.yaml").exists():
-            ids.append(path.name)
+            if path.name not in ids:
+                ids.append(path.name)
     return ids
 
 
 def discover_books() -> list[dict]:
     books = []
     for subject in discover_subjects():
-        books.append(yaml.safe_load((SRC / subject / "book.yaml").read_text(encoding="utf-8")))
+        books.append(yaml.safe_load((subject_src(subject) / "book.yaml").read_text(encoding="utf-8")))
     return books
 
 

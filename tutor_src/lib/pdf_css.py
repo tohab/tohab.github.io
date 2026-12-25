@@ -178,8 +178,13 @@ table.upper img { width: 64px; }
 .score-wrap { break-inside: avoid; page-break-inside: avoid; }
 .exit-check { break-after: avoid; page-break-after: avoid; }
 .practice { break-before: avoid; page-break-before: avoid; }
-.fingering, .note-pill { white-space: nowrap; display: inline-block; }
-.caption-badge { font-size: 7pt; color: #7a470c; }
+.fingering, .note-pill {
+  white-space: nowrap;
+  display: inline-block;
+  padding: 0 3.5pt;
+  margin: 0 1pt;
+}
+.caption-badge { font-size: 7pt; color: #7a470c; white-space: nowrap; }
 .score { margin: 3pt 0 6pt; }
 .score img { width: 100%; height: auto; }
 h2, h3, h3 + p { page-break-after: avoid; }

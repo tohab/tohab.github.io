@@ -166,15 +166,20 @@ a { color: var(--primary-dark); }
 .note-pill, .fingering {
   display: inline-block;
   font-family: "Source Sans 3", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.86em;
+  font-size: 0.82em;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   background: var(--primary-tint);
   color: var(--primary-dark);
   border: 1px solid #c5e0da;
   border-radius: 999px;
-  padding: 0.02rem 0.42rem;
+  padding: 0.04rem 0.48rem;
+  margin: 0 0.08rem;
   white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  vertical-align: baseline;
+  max-width: 100%;
 }
 .fingering { background: #f4efe6; color: var(--ink); border-color: var(--line); }
 table.chart { width: 100%; border-collapse: collapse; margin: 0.4rem 0 1rem; }
@@ -204,6 +209,8 @@ table.upper img { width: 74px; }
   padding: 0.05rem 0.4rem;
   font-size: 0.7rem;
   font-weight: 700;
+  white-space: nowrap;
+  max-width: 100%;
 }
 .score-wrap { margin: 0.55rem 0 1.05rem; }
 .score-hint {

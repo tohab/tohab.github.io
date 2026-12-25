@@ -9,6 +9,7 @@ from tutor_src.lib.markup import render_inline, slug_note
 ICONS = {
     "tip": '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.2v4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="11.3" r="0.8" fill="currentColor"/></svg>',
     "sax_trap": '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 14.4 13H1.6Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 6v3.2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="11.2" r="0.7" fill="currentColor"/></svg>',
+    "trap": '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 14.4 13H1.6Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 6v3.2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="11.2" r="0.7" fill="currentColor"/></svg>',
     "check": '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.6 8.2 7 10.5 11.5 5.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
     "try_this": '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8c2-4 8-4 10 0-2 4-8 4-10 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>',
     "shelf": '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 6.5h11M6 3.5v9" stroke="currentColor" stroke-width="1.4"/></svg>',
@@ -17,6 +18,7 @@ ICONS = {
 LABELS = {
     "tip": "Tip",
     "sax_trap": "Saxophonist trap",
+    "trap": "Saxophonist trap",
     "check": "Seal / intonation check",
     "try_this": "Try this",
     "shelf": "Play-by-ear shelf",

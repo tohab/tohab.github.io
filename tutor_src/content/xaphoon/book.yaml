@@ -1,0 +1,76 @@
+id: xaphoon
+title: Standard C Xaphoon
+subtitle: For Experienced Saxophonists
+instrument: Standard C Xaphoon (Classic / Maui, concert pitch, treble clef)
+level: 15-year advanced saxophonist; reads treble clef; new to open holes
+audience: experienced saxophonists
+pdf_name: xaphoon-method-book.pdf
+source_url: https://xaphoon.com/pages/fingering-charts
+theme:
+  ink: '#1D2421'
+  muted: '#52605B'
+  paper: '#FAF6EE'
+  paper_deep: '#F3ECE0'
+  card: '#FFFCF7'
+  line: '#E2D6C4'
+  primary: '#1B5E54'
+  primary_tint: '#E6F2EF'
+  primary_dark: '#134840'
+  amber: '#B36A14'
+  amber_tint: '#FDF3E3'
+  terracotta: '#A6412B'
+  terracotta_tint: '#FBEEEA'
+  slate: '#345075'
+  slate_tint: '#ECF1F7'
+  white: '#FFFFFF'
+chapters:
+- id: chapter-1
+  number: 1
+  title: Left Hand Reset, Sealing & G4–D5
+  file: chapters/01-left-hand.md
+  range: G4–D5
+  workout: 25–30 min
+  focus: open-hole seal, B4 cross-fingering
+- id: chapter-2
+  number: 2
+  title: Right Hand, Low Register & Subtone
+  file: chapters/02-right-hand.md
+  range: C4–D5
+  workout: 25–30 min
+  focus: holes 4–5 and 8–9, half-hole C#4
+- id: chapter-3
+  number: 3
+  title: The Break, Intervals & Multi-Key Fluency
+  file: chapters/03-the-break.md
+  range: C4–F5
+  workout: 30 min
+  focus: thumb hole 2, sharps, pentatonics, minor scales
+planned:
+- number: 4
+  title: Sharp Keys, Minor Colors & Accidental Agility
+  focus: F#4, G#4, C#5, multi-key reading
+  songs:
+  - Greensleeves — minor with sharp accidentals; planned chords Em, D, C, B7
+  - Auld Lang Syne — sharp-key fluency in G / D / A; planned chords G, C, D7, Em
+- number: 5
+  title: Upper-Register Overblow & Hole-1 Vent
+  focus: F#5–B5+, hole 1 as register vent, legato breath
+  songs:
+  - Shenandoah — upper-register phrasing and long-breath legato
+  - Auld Lang Syne — intonation across the break into the overblow
+- number: 6
+  title: Full Chromatic Fluency & Cross-Finger Timing
+  focus: every accidental C4–F5 at tempo, clean cross-fingers
+  songs:
+  - Greensleeves — continued accidental agility in minor
+- number: 7
+  title: Blues, Swing Changes & Lead-Sheet Reading
+  focus: concert-C lead sheets, ii–V shapes, swing 8ths
+  songs:
+  - Play-by-ear shelf continues; no copyrighted heads engraved
+- number: 8
+  title: Two-Octave Compass & Performance Studies
+  focus: upper register through C6, phrasing, recital studies
+  songs:
+  - Shenandoah — full upper-register arc and breath control
+theme_name: warm-wood

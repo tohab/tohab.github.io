@@ -35,3 +35,12 @@ def render_inline(text: str) -> str:
 
 def slug_note(note: str) -> str:
     return note.replace("#", "s").replace("b", "f")
+
+
+def plain_text(text: str) -> str:
+    """Strip author marks so meta descriptions stay readable."""
+    if not text:
+        return ""
+    cleaned = BOLD_RE.sub(r"\1", text)
+    cleaned = PILL_RE.sub(r"\1", cleaned)
+    return cleaned
