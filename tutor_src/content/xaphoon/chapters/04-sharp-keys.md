@@ -22,13 +22,13 @@ sections:
     label: Practice
 ---
 
-Nothing new is added to the fingering map here. Chapter 3 finished **C4–F5**, including [[F#4 · 12345-78-]], [[G#4 · 1234-67--]], [[C#4 · 12345678|]] and [[C#5 · 1-345----]]. What changes is the **context**: minor keys where the leading tone is a sharp that is **not** in the key signature, and sharp keys where F♯, C♯ and G♯ come in combinations. The goal is that every accidental is fingered before the beat, with no sag in the pulse and no blip between cross-fingerings.
+Good news: your fingers already know every note here. Bad news: minor keys don't care. Chapter 3 finished **C4–F5**, including [[F#4 · 12345-78-]], [[G#4 · 1234-67--]], [[C#4 · 12345678|]], and [[C#5 · 1-345----]], and now those sharps start arriving uninvited. Leading tones hide outside the key signature; sharp keys pile them on top of each other. **Finger every accidental *before* the beat.** No sagging pulse. No blip leaking between cross-fingerings.
 
 
 ## Minor colors: the raised leading tone {#colors}
 
 
-In A minor the signature is empty, so every G♯ is a written accidental. In E minor the signature carries F♯, but D♯ is written in. In D minor, C♯ is written in. Those raised sevenths are where cross-fingerings and the half-hole get tested, because they usually resolve up by a semitone into the tonic.
+In A minor the signature is empty, so every G♯ is a written accidental. E minor already carries F♯, but D♯ is written in, and D minor writes in C♯. Those raised sevenths are where the cross-fingerings and the half-hole get tested, because they usually resolve up a semitone into the tonic.
 
 
 :::cards
@@ -41,14 +41,14 @@ In A minor the signature is empty, so every G♯ is a written accidental. In E m
 
 
 :::trap
-A leading tone that is fingered late sounds like a scoop. On the half-hole [[C#4 · 12345678|]], the roll has to be finished before the note speaks. On the cross-fingerings, the lifted hole and the two closed holes below it move as one gesture.
+A leading tone that is fingered late sounds like a scoop. On the half-hole [[C#4 · 12345678|]], the roll has to be finished before the note speaks, and on the cross-fingerings the lifted hole and the two closed holes below it move as one gesture.
 :::
 
 
 ### A harmonic minor, G♯4 leading tone
 
 
-The full octave A4–A5 needs the overblow, so this study stops at E5 and turns back. Every G♯4 is [[G#4 · 1234-67--]].
+A full octave from A4 to A5 needs the overblow, so this study stops at E5 and turns back. Every G♯4 is [[G#4 · 1234-67--]].
 
 
 :::score slug=ch4-a-harmonic-minor title="A harmonic minor, leading-tone study"
@@ -113,7 +113,7 @@ K:Dm
 ### Sharp-key cells in G, D and A
 
 
-Three short cells, one per key. Play each cell tongued, then slurred, then with the second note of every pair tongued. The cross-fingering must not lengthen the note before it.
+Play three short cells, one per key, first tongued, then slurred, then with the second note of every pair tongued. The cross-fingering must not lengthen the note before it.
 
 
 :::score slug=ch4-sharp-cells title="Sharp-key cells · G, D, A"
@@ -139,7 +139,7 @@ If a cell feels uneven, practise the two-note pairs that contain the sharp on th
 ### Cross-fingering pairs at three tempos
 
 
-Each pair isolates one accidental against its neighbours. Use the tempo ladder in the workout: ♩=72, then 88, then 104.
+Each pair isolates one accidental against its neighbours, using the tempo ladder in the workout: ♩=72, then 88, then 104.
 
 
 :::score slug=ch4-cross-pairs title="Cross-fingering pairs · F♯4, G♯4, C♯5, C♯4"
@@ -163,7 +163,7 @@ F2^F2 G2^G2| A2^c2 d2^c2| ^c2d2 ^G2A2| ^F2G2 A4|
 ### Greensleeves in D minor
 
 
-Traditional English tune, registered in 1580. This is the aeolian setting in D minor: the signature has B♭, and the leading tone **C♯4** is written in, so the half-hole [[C#4 · 12345678|]] returns as a real melodic note. The whole tune, verse and refrain, stays between **D4 and F5**. Chords **Dm, C, F, A**, with **Gm** in the refrain.
+This traditional English tune was registered in 1580, here in the aeolian setting in D minor. The signature has B♭, and the leading tone **C♯4** is written in, so the half-hole [[C#4 · 12345678|]] returns as a real melodic note. Verse and refrain stay between **D4 and F5**, over chords **Dm, C, F, A**, with **Gm** in the refrain.
 
 
 :::score slug=ch4-greensleeves-dm title="Greensleeves in D minor"

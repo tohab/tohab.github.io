@@ -22,7 +22,7 @@ sections:
     label: Practice
 ---
 
-The chromatic scale on this instrument is a sequence of different finger problems: a half-hole, a pinky plus lip, two cross-fingerings, a thumb lift, and a hole-1 lift. Playing it evenly means each of those problems takes the same amount of time. This chapter does not add fingerings. It asks for **evenness**.
+On paper, a chromatic scale looks orderly. On a Xaphoon, it is mildly unhinged: a half-hole, a pinky-plus-lip negotiation, two cross-fingerings, a thumb lift, and a hole-1 lift, all pretending to be cousins. No new fingerings here. Just **evenness**. Six different finger problems, one exact clock.
 
 
 ## The chromatic map, C4 to F5 {#chromatic}
@@ -50,7 +50,7 @@ The chromatic scale on this instrument is a sequence of different finger problem
 :::
 
 
-These follow the official two-page chart. A4 keeps hole 1 closed.
+These follow the official two-page chart, and A4 keeps hole 1 closed.
 
 
 :::score slug=ch6-chromatic-low title="Chromatic scale, C4 to F5 and back"
@@ -68,14 +68,14 @@ D ^C C3 z3| C2 E2 ^F2 A2| _B2 c2 ^c2 _e2| e2 f2 e2 c2|
 
 
 :::trap
-Three places usually rush or drag: the half-hole C♯4, the lip-adjusted D♯4, and the thumb leaving on C♯5. Record one slow chromatic scale and listen for those three notes arriving late or out of tune.
+Three places usually rush or drag: the half-hole C♯4, the lip-adjusted D♯4, and the thumb leaving on C♯5. Record one slow chromatic scale, then listen for those three notes arriving late or out of tune.
 :::
 
 
 ## Cross-finger timing {#timing}
 
 
-A cross-fingering changes several holes at once. If one hole moves early, a short unwanted pitch leaks out. Practise the change as a single motion, first slowly, then in rhythm.
+A cross-fingering changes several holes at once, and if one hole moves early, a short unwanted pitch leaks out. Practise the change as a single motion, first slowly and then in rhythm.
 
 
 :::score slug=ch6-cross-timing title="Cross-finger timing · B♭4–B4, F4–F♯4, G4–G♯4"
@@ -95,7 +95,7 @@ _B2=B2 c2=B2 _B2A2 G2^F2| F2^F2 G2^G2 A2 ^c2 d2 c2|
 ### Chromatic line into the second register
 
 
-From F5 the line continues F♯5, G5, G♯5, A5, B♭5, B5. F♯5 and G5 share [[G5 · -23456789]], and G♯5 is the half-hole [[G#5 · -2345678|]].
+From F5 the line continues F♯5, G5, G♯5, A5, B♭5, and B5. F♯5 and G5 share [[G5 · -23456789]], and G♯5 is the half-hole [[G#5 · -2345678|]].
 
 
 :::score slug=ch6-chromatic-upper title="Chromatic line, E5 to B5"
@@ -113,7 +113,7 @@ e2 ^f2 ^g2 _b2| b2 _b2 ^g2 ^f2| e2 f2 e2 d2| c8|
 
 
 :::tip
-On G♯5, the half-hole is on hole 9, the same finger as the low C♯4 half-hole. Use the same landing you chose in Chapter 2.
+On G♯5 the half-hole is on hole 9, the same finger as the low C♯4 half-hole, so use the landing you chose in Chapter 2.
 :::
 
 

@@ -29,10 +29,10 @@ sections:
 ## What actually changes from saxophone {#transfer}
 
 
-The horn is in **concert C**. A written C sounds C. Leave the B♭ and E♭ habits at the door for a page or two.
+The horn is in **concert C**, so a written C sounds C. Leave the B♭ and E♭ habits at the door for a page or two.
 
 
-There is **no octave key**. Hole 2 is the left thumb on the back, and it is a tone hole. The bore is cylindrical, so the first overblow speaks at the **12th**, like a clarinet, not the octave.
+There is **no octave key**. Hole 2 is the left thumb on the back, and it is a tone hole. The cylindrical bore overblows at the **12th**, like a clarinet, not the octave.
 
 
 :::trap
@@ -48,7 +48,7 @@ Pads used to forgive you. Skin does not.
 ## Seal first, then finger {#seal}
 
 
-Cover each hole with the **pad of the finger**, not the tip. Feel the rim. Extra squeeze spreads the flesh and opens a leak at the edge.
+Cover each hole with the **pad of the finger**, not the tip, and feel the rim. Extra squeeze spreads the flesh and opens a leak at the edge.
 
 
 :::cards from_previous=true
@@ -62,22 +62,22 @@ Cover each hole with the **pad of the finger**, not the tip. Feel the rim. Extra
 
 
 :::check
-Play **G4** [[G4 · 12345----]]. If the tone is airy, roll the left ring and pinky onto holes **4** and **5**. Those holes sit twisted; a sax-flat finger misses the rim.
+Play **G4** [[G4 · 12345----]]. If the tone is airy, roll the left ring and pinky onto holes **4** and **5**. Those holes sit twisted, and a sax-flat finger misses the rim.
 :::
 
 
 :::try_this
-Hold G4 against a drone. Bend the pitch down a quarter-step with the jaw, then return. If you cannot bend, you are biting. If the note cracks upward, a hole is leaking.
+Hold G4 against a drone, bend the pitch down a quarter-step with the jaw, then return. If you cannot bend, you are biting. If the note cracks upward, a hole is leaking.
 :::
 
 
 ## Langey tone, then the left-hand map {#tone}
 
 
-Long tones first. Four counts. Then the taper.
+Long tones first, four counts, then the taper.
 
 
-Play **p < f > p** on G4, A4, and D5 against a tuner. Then **ff > pp** on B♭4. Keep the pitch still while the dynamic moves. Breath attack, then a clean tongue: the air starts the note; the tongue only shapes it.
+Play **p < f > p** on G4, A4, and D5 against a tuner, then **ff > pp** on B♭4. Keep the pitch still while the dynamic moves. Breath attack, then a clean tongue: the air starts the note, and the tongue only shapes it.
 
 
 :::score slug=ch1-dorian-walk title="Dorian walk · G4–D5"
@@ -106,7 +106,7 @@ A4 is **1234-----**. The chromatic list on xaphoon.com once printed `A234-----` 
 ## B4 is a timed cross-fingering {#b4}
 
 
-B♭4 is [[Bb4 · 123------]]. B4 is [[B4 · 12-45----]]. Open **3**, close **4 and 5**, and do it as one gesture.
+B♭4 is [[Bb4 · 123------]] and B4 is [[B4 · 12-45----]], so open **3**, close **4 and 5**, as one gesture.
 
 
 :::cards
@@ -117,7 +117,7 @@ B♭4 is [[Bb4 · 123------]]. B4 is [[B4 · 12-45----]]. Open **3**, close **4 
 
 
 :::trap
-On sax, B is a simple left-hand lift. Here, lifting **3** alone gives B♭. If B4 sags or squeaks, holes **4 and 5** arrived late.
+On sax, B is a simple left-hand lift, but here lifting **3** alone gives B♭. If B4 sags or squeaks, holes **4 and 5** arrived late.
 :::
 
 
@@ -158,7 +158,7 @@ K:C
 
 
 :::score slug=ch1-lyric-etude title="Langey lyric etude"
-Twenty-four bars in G / C phrasing. Slur the long lines. Tongue the marked turns. Stay inside **G4–D5**.
+Twenty-four bars in G / C phrasing. Slur the long lines, tongue the marked turns, and stay inside **G4–D5**.
 
 ```abc
 X:1

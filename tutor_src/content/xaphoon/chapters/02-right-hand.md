@@ -27,7 +27,7 @@ sections:
 ## One hole at a time, G4 down to C4 {#descent}
 
 
-Leave the left hand down. Add **6**, then **7**, then **8**, then **9**. The highlighted rings show only what changed.
+Leave the left hand down and add **6**, then **7**, then **8**, then **9**. The highlighted rings show only what changed.
 
 
 :::cards
@@ -58,7 +58,7 @@ K:C
 ## Twisted holes, pinky, and the open palm {#seal}
 
 
-Holes **4 and 5** are already old news from Chapter 1, but low notes punish a lazy seal. Right ring **8** and pinky **9** are the usual leak on C4 [[C4 · 123456789]].
+Holes **4 and 5** are already old news from Chapter 1, but low notes punish a lazy seal. On C4 [[C4 · 123456789]], right ring **8** and pinky **9** are the usual leak.
 
 
 :::trap
@@ -67,7 +67,7 @@ A saxophonist squeezes when a low note fails. On open holes, squeeze **breaks** 
 
 
 :::check
-Play C4, then lift only hole 9. If D4 was already leaking, the C was never closed. Check the pinky from the side: the hole should disappear.
+Play C4, then lift only hole 9. If D4 was already leaking, the C was never closed. Check the pinky from the side, and the hole should disappear.
 :::
 
 
@@ -82,11 +82,11 @@ Play C4, then lift only hole 9. If D4 was already leaking, the C was never close
 :::
 
 
-C♯4 is [[C#4 · 12345678|]]. Roll, slide, or flick — pick **one** landing and keep it. A half-hole that wanders makes a quarter-tone, not a leading tone.
+C♯4 is [[C#4 · 12345678|]]. Roll, slide, or flick, and pick **one** landing. A half-hole that wanders makes a quarter-tone, not a leading tone.
 
 
 :::tip
-D♯4 / E♭4 is [[D#4 · 1234567-9]]. Close the pinky on an otherwise E4 fingering, then use **slightly less lip pressure**. The chart says so, and the tuner will agree.
+D♯4 / E♭4 is [[D#4 · 1234567-9]]: close the pinky on an otherwise E4 fingering, then use **slightly less lip pressure**. The chart says so, and the tuner will agree.
 :::
 
 
