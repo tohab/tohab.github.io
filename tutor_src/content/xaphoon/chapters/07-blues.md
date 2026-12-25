@@ -22,13 +22,13 @@ sections:
     label: Practice
 ---
 
-A concert-C lead sheet is read exactly as written. Harmony can wait. The work is blues inflection, swing eighths, and ii–V lines on fingerings that can bend, and on notes that are cross-fingered.
+A concert-C lead sheet is read here exactly as written. The harmony is already on the page. The work is blues inflection, swing eighths, and ii–V lines on fingerings that can bend, including the notes that are cross-fingered.
 
 
 ## Blue notes and bends {#blue}
 
 
-Blue notes in C: E♭, G♭/F♯ and B♭. E♭4 is [[Eb4 · 1234567-9]] with slightly less lip pressure. F♯4 is the cross-fingering [[F#4 · 12345-78-]]. B♭4 is [[Bb4 · 123------]]. Open holes also let the jaw bend a pitch down. That is the natural colour on a blue note.
+The blue notes in C are E♭, G♭/F♯, and B♭. Here E♭4 is [[Eb4 · 1234567-9]] with slightly less lip pressure, F♯4 is the cross-fingering [[F#4 · 12345-78-]], and B♭4 is [[Bb4 · 123------]]. Open holes also let the jaw bend a pitch down, which is the natural way to colour a blue note.
 
 
 :::score slug=ch7-blues-scale title="C blues scale, low and into the second register"
@@ -46,19 +46,19 @@ _e2 c2 _B2 G2| ^F2 F2 _E2 C2| C2 _E2 G2 _B2| c8|
 
 
 :::trap
-Do not bend by squeezing the fingers. On open holes, pressure breaks the seal. Bend with the jaw. For a small drop, shade the next open hole with the finger pad.
+Do not bend by squeezing the fingers, because on open holes that pressure breaks the seal. Bend with the jaw and, for a small drop, by shading the next open hole with the finger pad.
 :::
 
 
 :::tip
-The official fingering page notes that the Xaphoon can bend notes easily, and that trilling and bending together, or humming while playing, can make a bluesy wail. Treat those as colour. Keep the core pitch centred when the line needs it.
+The official fingering page notes that the Xaphoon can bend notes easily, and that trilling and bending together, or humming while playing, can make a bluesy wail. Treat those as colour, and keep the core pitch centred when the line needs it.
 :::
 
 
 ## Swing and the 12-bar blues
 
 
-Swing the eighths. The study below is an original line over a C blues. Not a transcription of a copyrighted head.
+Swing the eighths. The study below is an original line over a C blues, not a transcription of a copyrighted head.
 
 
 :::score slug=ch7-blues-study title="Twelve-bar blues study in C" swing=true
@@ -79,7 +79,7 @@ K:C
 ## ii–V shapes in concert C {#changes}
 
 
-Play the ii–V–I in C, then in F and G. Guide tones are the thirds and sevenths. Keep them smooth.
+Play the ii–V–I in C, then in F and G. The guide tones are the thirds and sevenths, so keep them smooth.
 
 
 :::score slug=ch7-ii-v-c title="ii–V–I in C, guide-tone line" swing=true
@@ -127,7 +127,7 @@ K:G
 ### Swing study: call and response
 
 
-An original swung line in C minor, built from the blues scale. First two bars: the call. Next two: the answer. Then swap articulation. Tongue the call. Slur the answer.
+An original swung line in C minor, built from the blues scale. Play the first two bars as the call, and answer with the next two. Then swap the articulation: tongue the call and slur the answer.
 
 
 :::score slug=ch7-call-response title="Call and response in C minor" swing=true

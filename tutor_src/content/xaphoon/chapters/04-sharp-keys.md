@@ -8,7 +8,7 @@ range_low: C4
 range_high: F5
 workout: "30 min"
 focus: "F#4, G#4, C#4, C#5 at tempo, minor colors"
-lead: "Sharps are already under your fingers. This chapter makes them arrive on time, inside minor keys, at tempo."
+lead: "Chapter 3 put the sharps under your fingers. This chapter makes them arrive on time, inside minor keys, at tempo."
 sections:
   - id: colors
     label: Minor colors
@@ -28,7 +28,7 @@ Good news: your fingers already know every note here. Bad news: minor keys don't
 ## Minor colors: the raised leading tone {#colors}
 
 
-A minor has an empty signature, so every G♯ is written in. E minor already carries F♯; D♯ still has to be written. D minor writes in C♯. Those raised sevenths test the cross-fingerings and the half-hole. They usually resolve up a semitone into the tonic.
+In A minor the signature is empty, so every G♯ is a written accidental. E minor already carries F♯, but D♯ is written in, and D minor writes in C♯. Those raised sevenths are where the cross-fingerings and the half-hole get tested, because they usually resolve up a semitone into the tonic.
 
 
 :::cards
@@ -41,14 +41,14 @@ A minor has an empty signature, so every G♯ is written in. E minor already car
 
 
 :::trap
-A late leading tone sounds like a scoop. On the half-hole [[C#4 · 12345678|]], finish the roll before the note speaks. On the cross-fingerings, the lifted hole and the two closed holes below it move as one gesture.
+A leading tone that is fingered late sounds like a scoop. On the half-hole [[C#4 · 12345678|]], the roll has to be finished before the note speaks, and on the cross-fingerings the lifted hole and the two closed holes below it move as one gesture.
 :::
 
 
 ### A harmonic minor, G♯4 leading tone
 
 
-A4–A5 needs the overblow. This study stops at E5 and turns back. Every G♯4 is [[G#4 · 1234-67--]].
+A full octave from A4 to A5 needs the overblow, so this study stops at E5 and turns back. Every G♯4 is [[G#4 · 1234-67--]].
 
 
 :::score slug=ch4-a-harmonic-minor title="A harmonic minor, leading-tone study"
@@ -113,7 +113,7 @@ K:Dm
 ### Sharp-key cells in G, D and A
 
 
-Three short cells. One per key. Tongue each cell, then slur it, then tongue the second note of every pair. The cross-fingering must not lengthen the note before it.
+Play three short cells, one per key, first tongued, then slurred, then with the second note of every pair tongued. The cross-fingering must not lengthen the note before it.
 
 
 :::score slug=ch4-sharp-cells title="Sharp-key cells · G, D, A"
@@ -139,7 +139,7 @@ If a cell feels uneven, practise the two-note pairs that contain the sharp on th
 ### Cross-fingering pairs at three tempos
 
 
-Each pair isolates one accidental against its neighbours. Tempo ladder: ♩=72, then 88, then 104.
+Each pair isolates one accidental against its neighbours, using the tempo ladder in the workout: ♩=72, then 88, then 104.
 
 
 :::score slug=ch4-cross-pairs title="Cross-fingering pairs · F♯4, G♯4, C♯5, C♯4"
@@ -163,7 +163,7 @@ F2^F2 G2^G2| A2^c2 d2^c2| ^c2d2 ^G2A2| ^F2G2 A4|
 ### Greensleeves in D minor
 
 
-Traditional English tune, registered in 1580. Aeolian setting in D minor: B♭ in the signature, leading tone **C♯4** written in. The half-hole [[C#4 · 12345678|]] returns as a real melodic note. Verse and refrain stay between **D4 and F5**. Chords **Dm, C, F, A**, with **Gm** in the refrain.
+This traditional English tune was registered in 1580, here in the aeolian setting in D minor. The signature has B♭, and the leading tone **C♯4** is written in, so the half-hole [[C#4 · 12345678|]] returns as a real melodic note. Verse and refrain stay between **D4 and F5**, over chords **Dm, C, F, A**, with **Gm** in the refrain.
 
 
 :::score slug=ch4-greensleeves-dm title="Greensleeves in D minor"
@@ -190,7 +190,7 @@ The cadence C♯4 to D4 comes back four times. Roll the half-hole [[C#4 · 12345
 ### Auld Lang Syne in G
 
 
-Traditional Scottish tune, set to Burns's 1788 text. In G the signature carries **F♯**. This melody never lands on it. Reading test: the sharp in the signature must not leak into the F naturals your fingers expect. Range **D4–E5**. Chords **G, C, D7, Em**.
+Traditional Scottish tune, set to Burns's 1788 text. In G the signature carries **F♯**, and this melody never lands on it. That is the reading test: the sharp in the signature must not leak into the F naturals your fingers expect. Range **D4–E5**. Chords **G, C, D7, Em**.
 
 
 :::score slug=ch4-auld-lang-syne-g title="Auld Lang Syne in G"
