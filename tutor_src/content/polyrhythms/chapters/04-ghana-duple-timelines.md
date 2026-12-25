@@ -13,7 +13,7 @@ focus:
   - "Hear clave-side orientation and displacement against fixed feet"
   - "Lock 4 against 3 in a binary grid (dotted eighths over quarters)"
   - "Comp and phrase on the horn with clave awareness"
-lead: "Same Ghana. Different grid. Ewe and Ga musicians also run timelines in a duple 16-pulse frame. Three documented ones: the Gahu bell, the Kpanlogo bell (son clave's identical twin), and an offbeat Borborbor figure. Then morph the 12/8 bell into 4/4 without losing the thread."
+lead: "Same Ghana, different grid. Ewe and Ga musicians also run timelines in a duple 16-pulse frame. You get three documented ones: the Gahu bell, the Kpanlogo bell (son clave's identical twin), and an offbeat Borborbor figure. Then morph the 12/8 bell into 4/4 without losing the thread."
 sections:
   - "Three ensembles, three bells"
   - "Gahu: the five-stroke Ewe bell"
@@ -36,7 +36,7 @@ status: first-edition-draft
 
 # Ghana in 4/4: Gahu, Borborbor and Kpanlogo
 
-Three chapters of 12/8. Same region. **Duple-pulse timelines**: four beats, 16 pulses, bells that sit in the clave family your hands already know from Latin jazz. They all *feel* familiar. That's the trap. You'll blur them. The job here is **precision**: every stroke where it's documented, and nowhere else.
+You've had 12/8 for three chapters. Now the same region shows you its **duple-pulse timelines**: four beats, 16 pulses, bells that sit in the clave family your hands already know from Latin jazz. The trap is that they all *feel* familiar, so you'll blur them. This chapter's job is **precision**: every stroke where it's documented, and nowhere else.
 
 ## Three ensembles, three bells
 
@@ -50,7 +50,7 @@ Three chapters of 12/8. Same region. **Duple-pulse timelines**: four beats, 16 p
 
 ## Gahu: the five-stroke Ewe bell
 
-Onsets: **1, 4, 7, 11, 15**. Son clave until the last stroke. That stroke lands one pulse *later than your hands expect if you play clave* (pulse 15, not 13). Toussaint's geometry shows it: Gahu has a right angle in its polygon (pulses 7 and 15 sit exactly half a cycle apart). Son clave doesn't.
+Onsets: **1, 4, 7, 11, 15**. It's the son clave until the last stroke, which lands one pulse *later than your hands expect if you play clave* (pulse 15, not 13). Toussaint's geometry shows it: Gahu has a right angle in its polygon (pulses 7 and 15 sit exactly half a cycle apart), and son clave doesn't.
 
 :::tubs title="Gahu gankogui over quarter-note feet" pulses=16
 ```text
@@ -110,7 +110,7 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 
 ## Kpanlogo: the son-clave bell on the nono
 
-Onsets: **1, 4, 7, 11, 13**. Wikipedia also notes it's close to the Bo Diddley beat. The fao supports the nono. I couldn't verify a pulse-exact fao part. The shaker line below is a **training layer**, not a transcription.
+Onsets: **1, 4, 7, 11, 13**. Wikipedia also notes it's close to the Bo Diddley beat. The fao supports the nono. I couldn't verify a pulse-exact fao part, so the shaker line below is a **training layer**, not a transcription.
 
 :::tubs title="Kpanlogo nono + fao training layer" pulses=16
 ```text
@@ -145,7 +145,7 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 Wikipedia's "Bell pattern" article lists **two duple figures as used in Kpanlogo and Borborbor**: Pattern 3 (the son-clave figure above) and Pattern 5. From the article's audio file, **Pattern 5 sounds on pulses 7, 11 and 15**: three offbeat strokes, on the "&" of beats 2, 3 and 4.
 
 :::trap
-The source groups Kpanlogo and Borborbor together for these two patterns. It doesn't say which piece uses which, or how they combine. I'm not claiming "the Borborbor bell is Pattern 5". Treat both as **documented figures in the Borborbor and Kpanlogo world**. Let the recordings (see Listening) decide what you hear.
+The source groups Kpanlogo and Borborbor together for these two patterns, but it doesn't say which piece uses which, or how they combine. I'm not claiming "the Borborbor bell is Pattern 5". Treat both as **documented figures in the Borborbor and Kpanlogo world**, and let the recordings (see Listening) decide what you hear.
 :::
 
 :::tubs title="Pattern 5 offbeat figure over son-clave bell" pulses=16
@@ -182,7 +182,7 @@ Borborbor scholarship stresses **four-part beat subdivision**, unlike the three-
 
 ## The morph: 12/8 standard pattern into 4/4
 
-Wikipedia gives the standard pattern in both forms. In **12/8**: 1, 1a, 2&, 2a, 3&, 4, 4a (pulses 1, 3, 5, 6, 8, 10, 12). In **4/4**: the same beat syllables on pulses **1, 4, 7, 8, 11, 13, 16**. The rule: the beat stays the beat. "&" goes from triplet-middle to the 8th-note "&". "a" goes from triplet-last to the last 16th.
+Wikipedia gives the standard pattern in both forms. In **12/8**: 1, 1a, 2&, 2a, 3&, 4, 4a (pulses 1, 3, 5, 6, 8, 10, 12). In **4/4**: the same beat syllables on pulses **1, 4, 7, 8, 11, 13, 16**. The rule: the beat stays the beat, "&" goes from triplet-middle to the 8th-note "&", and "a" goes from triplet-last to the last 16th.
 
 :::tubs title="Standard pattern, 12/8 form" pulses=12
 ```text
@@ -240,7 +240,7 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 
 ## Clave-side displacement
 
-Start the same five strokes half a bar later. You get the reverse orientation Latin players call "2-3" (onsets 3, 5, 9, 12, 15). This is a **displacement drill**, not a claim about Kpanlogo practice.
+Start the same five strokes half a bar later and you get the reverse orientation Latin players call "2-3" (onsets 3, 5, 9, 12, 15). This is a **displacement drill**, not a claim about Kpanlogo practice.
 
 :::tubs title="Son-clave figure displaced by 8 pulses (training)" pulses=16
 ```text
@@ -269,7 +269,7 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 
 ## 4:3 in a binary grid
 
-Dotted eighths (every 3 sixteenths) against quarters (every 4) take **three bars (48 pulses)** to realign: 16 dotted eighths over 12 beats, a 4:3 ratio. Same cross-pulse as Ch 2. Now in a duple grid.
+Dotted eighths (every 3 sixteenths) against quarters (every 4) take **three bars (48 pulses)** to realign: 16 dotted eighths over 12 beats, a 4:3 ratio. Same cross-pulse as Ch 2, now in a duple grid.
 
 :::tubs title="Dotted eighths over quarter-note feet (3 bars)" pulses=48
 ```text

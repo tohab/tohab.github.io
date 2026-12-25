@@ -12,7 +12,7 @@ focus:
   - "Hit three cross-pulse checkpoints: 3:2, 4:3, 3:8"
   - "Execute explicit modulation cues, including the ternary-to-binary flip from Soko to Kuku"
   - "Improvise on the horn with a section-by-section roadmap"
-lead: "Everything you've built, in one take. The beat never changes. The bell, the subdivision, and the tradition do. Perform it twice: once body-only to prove the transitions, once with a recorded body track and a live horn."
+lead: "Everything you've built, in one take. The beat never changes. The bell, the subdivision and the tradition do. Perform it twice: once body-only to prove the transitions, once with a recorded body track and a live horn."
 sections:
   - "The plan at a glance"
   - "A · Ewe Agbadza bell"
@@ -36,7 +36,7 @@ status: first-edition-draft
 
 # Capstone: Five-Minute Cross-Tradition Improvisation Suite
 
-**One beat. Five minutes. Three traditions.** At beat = 100, a 4-beat bar lasts 2.4 seconds, so 25 bars is a minute. The form below adds up to exactly **125 bars = 5:00**. Each section names the tradition it borrows from. Every transition has a cue you can hear.
+Hold one beat for five minutes across three traditions. At beat = 100, a 4-beat bar lasts 2.4 seconds, so 25 bars make a minute. The form adds up to exactly **125 bars = 5:00**. Each section names its tradition, and every transition has a cue you can hear.
 
 ## The plan at a glance
 
@@ -53,7 +53,7 @@ status: first-edition-draft
 
 ## A · Ewe Agbadza bell
 
-Bell (clap, chest on ONE). Axatse on the shaker. Four-feel feet. Ch 1's full texture.
+Bell (clap, chest on ONE), axatse on the shaker, four-feel feet: Ch 1's full texture.
 
 :::tubs title="A: Agbadza bell, axatse, feet" pulses=12
 ```text
@@ -86,7 +86,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 ## B · 3:2 checkpoint and the Yorùbá 6/4 flip
 
-Feet move to six-feel. You **sing** the bell. For bars 21 to 28 the claps hold the four-feel (3:2 checkpoint). From bar 29 the claps drop and you hear the bell **in 6/4**.
+Feet move to six-feel and you **sing** the bell. For bars 21 to 28 the claps hold the four-feel (3:2 checkpoint). From bar 29 the claps drop and you hear the bell **in 6/4**.
 
 :::tubs title="B: 3:2 checkpoint" pulses=12
 ```text
@@ -200,7 +200,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 ## E · Mandé Soko
 
-Ch 3's Soko body layers (kenkeni shaker, sangban thighs and clicks, dununba feet). Now with the **SML lilt** from Ch 7.
+Ch 3's Soko body layers (kenkeni shaker, sangban thighs and clicks, dununba feet), now with the **SML lilt** from Ch 7.
 
 :::tubs title="E: Soko kenkeni + sangban + dununba (24-pulse cycle)" pulses=24
 ```text
@@ -231,7 +231,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 ## F · Modulation cue: Soko to Kuku
 
-**Two bars. Beat unchanged.** Bar 101 = the last Soko kenkeni bar (3 per beat). Bar 102 = the first Kuku kenkeni bar (4 per beat). The feet never stop. The cue is your voice saying "four" on beat 4 of bar 101.
+Keep the beat unchanged for two bars. Bar 101 is the last Soko kenkeni bar (3 per beat). Bar 102 is the first Kuku kenkeni bar (4 per beat). The feet never stop. Cue the flip by saying "four" on beat 4 of bar 101.
 
 :::tubs title="F1: last Soko bar (ternary)" pulses=12
 ```text
@@ -283,7 +283,7 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 
 ## G · Kuku and the ending
 
-Kuku kenkeni (shaker) and sangban (thighs, clicks) for 18 bars. Feet on the beat. Then the ending: **signal** (1 bar), **échauffement** (3 bars), **signal** (1 bar), final unison stroke on the next downbeat.
+Kuku kenkeni (shaker) and sangban (thighs, clicks) for 18 bars, feet on the beat. Then the ending: **signal** (1 bar), **échauffement** (3 bars), **signal** (1 bar), final unison stroke on the next downbeat.
 
 :::tubs title="G: Kuku kenkeni + sangban" pulses=16
 ```text
@@ -346,7 +346,7 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 
 ## Horn roadmap
 
-Take 1 is body only. Take 2: record the body track (any phone) and play horn live over it.
+Take 1 is body only. For take 2, record the body track (any phone) and play horn live over it.
 
 :::practice title="Horn roadmap (take 2)" minutes=6
 1. **A (0:00–0:48):** lay out for 8 bars. Then enter on pulse 3 (axatse logic) with bell-shaped motifs that land on ONE as a destination.

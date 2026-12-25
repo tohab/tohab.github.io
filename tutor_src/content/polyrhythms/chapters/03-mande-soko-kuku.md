@@ -12,7 +12,7 @@ focus:
   - "Switch between a ternary 12/8 rhythm (Soko) and a binary 4/4 rhythm (Kuku) at the same beat"
   - "Feel Mandé non-isochronous subdivision (short-medium-long) as meter, not sloppiness"
   - "Turn djembe accompaniment phrases into swung horn riffs"
-lead: "No timeline bell runs the show. Three dunun drums and their bells build a melody. The djembes ride on top. Learn one ternary and one binary Mandé rhythm well enough to switch at the same beat, then live in the swung space between them."
+lead: "No timeline bell runs the show here. The three dunun drums and their bells build a melody, and the djembes ride on top. Learn one ternary and one binary Mandé rhythm well enough to switch at the same beat, then live in the swung space between them."
 sections:
   - "The Mandé ensemble"
   - "Meter check: which rhythm is which"
@@ -35,7 +35,7 @@ status: first-edition-draft
 
 # Dunun Melody, Swung Pulse: Mandé Soko and Kuku
 
-Ewe and Yorùbá music gave you a bell to steer by. Mandé drumming spreads the reference across **three dunun drums, each with its own bell**. Their interlocking strokes make a melody. That melody tells you which rhythm you're in. On top, Mandé swing is **measurably uneven**: a short, a medium, and a long subdivision inside each beat. You'll recognize the feel from jazz. The geometry is different.
+Ewe and Yorùbá music gave you a bell to steer by. Mandé drumming spreads the reference across **three dunun drums, each with its own bell**, and their interlocking strokes make a melody that tells you which rhythm you're in. On top of that, Mandé swing is **measurably uneven**: a short, a medium, and a long subdivision inside each beat. You'll recognize the feel from jazz, but the geometry is different.
 
 ## The Mandé ensemble
 
@@ -47,7 +47,7 @@ Ewe and Yorùbá music gave you a bell to steer by. Mandé drumming spreads the 
 
 ## Meter check: which rhythm is which
 
-Written sources slip here. Each claim, and where it comes from:
+Written sources slip here, so here is each claim and where it comes from:
 
 - **Kuku is binary, 4/4** (16 pulses, each beat split in four). It's from the **Manian** (who speak a Malinké dialect) of **Forest Guinea and Côte d'Ivoire**. It began as the dance of women returning from fishing, and it's played fast in Beyla and slow in Odienné. Its dununba phrase spans **two bars (32 pulses)**.
 - **Soko is ternary, 12/8**, with a **two-bar, 24-pulse cycle**. Famoudou Konaté describes it as 24 pulses in 2 groups of 12. It's a Malinké rhythm of the **Faranah** region, played for the **bilakoro** (uninitiated boys) in the period before initiation. Today it's popular at weddings and festivals.
@@ -107,7 +107,7 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 
 ## Soko (ternary 12/8)
 
-Source notation (upbeat.studio, after Billmeier/Keïta): kenkeni `Cx- OO- Cx- OO-`, sangban `Cx- Cx- OO- OO- | Cx- Cx- Cx- OO-`, dununba `O-x x-O O-O O-O | O-x x-x x-O O-O`. The sangban and dununba run over **two bars**. That's where the long, rolling shape comes from.
+Source notation (upbeat.studio, after Billmeier/Keïta): kenkeni `Cx- OO- Cx- OO-`, sangban `Cx- Cx- OO- OO- | Cx- Cx- Cx- OO-`, dununba `O-x x-O O-O O-O | O-x x-x x-O O-O`. The sangban and dununba run over **two bars**, and that's where the long, rolling shape comes from.
 
 :::tubs title="Soko dununs as written (24-pulse cycle)" pulses=24
 ```text
@@ -148,7 +148,7 @@ Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses bet
 
 ## The flip: same beat, 3 or 4 per beat
 
-Keep the **beat** fixed. Change only what lives inside it. Feet step four beats per bar in both rhythms. The kenkeni (shaker) shows you which world you're in.
+Keep the **beat** fixed and change only what lives inside it. Feet step four beats per bar in both rhythms, and the kenkeni (shaker) shows you which world you're in.
 
 :::tubs title="Flip A: Soko kenkeni, 3 per beat" pulses=12
 ```text
@@ -206,9 +206,9 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 
 ## In-between: the microtiming ladder
 
-Rainer Polak measured a Malian jembe performance of **Manjanin** (a 4-beat, 12-subpulse piece) at 192 bpm. The lead jembe's three subpulses per beat ran **short-medium-long (SML), about 25:33:42**. The beat itself stayed roughly even. He also shows that **binary and ternary subdivisions can co-exist** in Malian drumming by nesting one swung level inside another. Not polymeter. Layers of one metric hierarchy.
+Rainer Polak measured a Malian jembe performance of **Manjanin** (a 4-beat, 12-subpulse piece) at 192 bpm. The lead jembe's three subpulses per beat ran **short-medium-long (SML), about 25:33:42**, while the beat itself stayed roughly even. He also shows that **binary and ternary subdivisions can co-exist** in Malian drumming by nesting one swung level inside another. That is not polymeter. They are layers of one metric hierarchy.
 
-Your jazz swing is a 2-part long-short. Mandé SML is a 3-part ramp. It is not an approximation of straight triplets.
+Your jazz swing is a 2-part long-short, while Mandé SML is a 3-part ramp, and it isn't an approximation of straight triplets.
 
 :::practice title="Microtiming ladder" minutes=4
 1. **Straight triplets:** shaker on all 12 pulses over beat-feet. Even 33:33:33. 1 min.
@@ -217,7 +217,7 @@ Your jazz swing is a 2-part long-short. Mandé SML is a 3-part ramp. It is not a
 :::
 
 :::tip
-Don't quantize this in your head. Polak's point: the unevenness is **stable and structural**, consistent within a couple of percent across cycles. Treat it the way you treat a great drummer's ride. It's the meter.
+Don't quantize this in your head. Polak's point is that the unevenness is **stable and structural**, consistent within a couple of percent across cycles. Treat it the way you treat a great drummer's ride: it's the meter.
 :::
 
 ## Displacement inside the dunun melody

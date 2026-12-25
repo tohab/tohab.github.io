@@ -8,7 +8,7 @@ range_low: "practice tempos from Ch 1–9"
 range_high: "practice tempos from Ch 1–9"
 workout: "10 min add-on, or swap one drill in for a chapter warm-up"
 focus: "pulse-locking, bell rotations, rapid meter flips, glossary, listening matrix"
-lead: "Ten-minute add-on, or swap one drill in for a chapter's warm-up. Same body legend. Same notation as the chapters."
+lead: "Use these drills as a 10-minute add-on, or swap one in for a chapter's warm-up. They use the same body legend and notation as the chapters."
 status: first-edition-draft
 session_minutes: 10
 sections:
@@ -21,11 +21,11 @@ sections:
 
 # Appendix: Ear Training, Glossary and Listening Matrix
 
-Ten-minute add-on, or swap one drill in for a chapter's warm-up. Same body legend. Same notation. The metronome can read every ABC block's `M:` and `Q:`.
+Use these drills as a 10-minute add-on, or swap one in for a chapter's warm-up. They use the same body legend and notation as the chapters. The metronome can read every ABC block's `M:` and `Q:`.
 
 ## Drill A · Pulse-locking with drop-out bars
 
-The bell plays one bar, then drops out for a bar. Your feet keep going. You win if bar 3 lands exactly on the bell's ONE.
+The bell plays one bar, then drops out for a bar while your feet keep going. You win if bar 3 lands exactly on the bell's ONE.
 
 :::tubs title="Drop-out pair: bell bar, silent bar" pulses=24
 ```text
@@ -208,7 +208,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 :::
 
 :::trap
-The two flips work differently. **12/8 → 6/4** keeps the pulse and regroups it, so the felt beat speeds up. **12/8 → 4/4** keeps the beat and changes the subdivision. Mix them up and Ch 8 loses the groove. That's the usual way.
+The two flips work differently. **12/8 → 6/4** keeps the pulse and regroups it, so the felt beat speeds up. **12/8 → 4/4** keeps the beat and changes the subdivision. Mixing them up is the most common way to lose the groove in Ch 8.
 :::
 
 ## Cross-tradition glossary

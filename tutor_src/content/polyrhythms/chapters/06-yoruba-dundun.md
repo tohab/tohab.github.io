@@ -12,7 +12,7 @@ focus:
   - "Keep two interlocking omele-style ostinati and hear their composite (the gúdúgúdú principle)"
   - "Switch between slow-woro 2:3 and the fast-woro 12/8 timeline"
   - "Lead over a cycling support without breaking it"
-lead: "Dùndún players make drums speak because Yorùbá is a tonal language. Pitch changes meaning. A drum that bends pitch can carry words. You won't fake Yorùbá sentences. Take the principle: three relative pitch levels riding on rhythm. Build a lead–support conversation on your body and your horn."
+lead: "Dùndún players make drums speak because Yorùbá is a tonal language, and pitch changes meaning. A drum that bends pitch can carry words. You won't fake Yorùbá sentences here. Take the principle of three relative pitch levels riding on rhythm, and build a lead–support conversation on your body and your horn."
 sections:
   - "The dùndún family"
   - "Spellings and what I couldn't verify"
@@ -34,7 +34,7 @@ status: first-edition-draft
 
 # Yorùbá Dùndún: Speech-Tone Phrasing and Lead–Support Dialogue
 
-Ch 2 gave you the konkonkolo bell and the 12/8–6/4 flip. Next: the **drums that talk**. Yorùbá speech has **three pitch levels (high, mid, low)**. One word can mean different things depending on its tones. Dùndún drums can imitate those tones *and the glides between them*, so a skilled player can literally speak. Borrow the **mechanism**. Not the words.
+Ch 2 gave you the konkonkolo bell and the 12/8–6/4 flip. This chapter is about the **drums that talk**. Yorùbá speech has **three pitch levels (high, mid, low)**, and one word can mean different things depending on its tones. Dùndún drums can imitate those tones *and the glides between them*, so a skilled player can literally speak. Borrow the **mechanism**, not the words.
 
 ## The dùndún family
 
@@ -57,7 +57,7 @@ From the *Percussive Notes* article "Skin that Speaks" (March 2013), based on fi
 
 ## Three pitch levels on the body
 
-Map them like this: **Low = chest `O`**, **Mid = thigh `T`**, **High = clap `X`**. Put contour onto the bell's seven strokes. Let the rhythm *carry the pitch*.
+Map them like this: **Low = chest `O`**, **Mid = thigh `T`**, **High = clap `X`**. Put contour onto the bell's seven strokes and let the rhythm *carry the pitch*.
 
 :::tubs title="Contour A on the konkonkolo bell strokes" pulses=12
 ```text
@@ -121,7 +121,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 ## Omele interlock and the gúdúgúdú composite
 
-Two interlocking training ostinati: a lower part on the chest, a higher one as claps. Together they fill every pulse. That's the "constant composite" the article describes. The composite is the gúdúgúdú's role.
+Two interlocking training ostinati, a lower part on the chest and a higher one as claps, together fill every pulse. That's the "constant composite" the article describes, and the composite is the gúdúgúdú's role.
 
 :::tubs title="Training omele parts and their composite" pulses=12
 ```text
@@ -160,7 +160,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 ## Woro: slow 2:3, fast 12/8
 
-The article describes **woro** (entertainment music) as played first at a **slow pace with a distinct "2 against 3" feel on the shekere**, then, after a short ìyá ìlù interlude, at a **fast pace featuring the 12/8 timeline pattern**. The slow-pace grid below is a **training rendering** of "2 against 3". Not a transcription.
+The article describes **woro** (entertainment music) as played first at a **slow pace with a distinct "2 against 3" feel on the shekere**, then, after a short ìyá ìlù interlude, at a **fast pace featuring the 12/8 timeline pattern**. The slow-pace grid below is a **training rendering** of "2 against 3", not a transcription.
 
 :::tubs title="Slow woro: 2 against 3 (training rendering)" pulses=12
 ```text
@@ -220,7 +220,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 ## Konkonkolo 3- and 5-stroke forms (training cells)
 
-Ch 2 noted Oludare's **3-stroke (kon-ko-lo)**, **5-stroke (kon-kon-kon-ko-lo)** and **7-stroke** konkonkolo forms, in both 4/4 and 12/8. I couldn't access a source giving **pulse-exact placements for the 3- and 5-stroke forms**. The cells below are **training cells**. The 5-stroke cell borrows the onsets of a documented simplified standard-pattern form (Wikipedia triple Pattern 2: 1, 3, 5, 8, 10). Reasonable stand-in. Not verified as the Yorùbá konkonkolo placement.
+Ch 2 noted Oludare's **3-stroke (kon-ko-lo)**, **5-stroke (kon-kon-kon-ko-lo)** and **7-stroke** konkonkolo forms, in both 4/4 and 12/8. I couldn't access a source giving **pulse-exact placements for the 3- and 5-stroke forms**, so the cells below are **training cells**. The 5-stroke cell borrows the onsets of a documented simplified standard-pattern form (Wikipedia triple Pattern 2: 1, 3, 5, 8, 10). That's a reasonable stand-in, but it isn't verified as the Yorùbá konkonkolo placement.
 
 :::tubs title="Training cells: 3-, 5- and 7-stroke" pulses=12
 ```text

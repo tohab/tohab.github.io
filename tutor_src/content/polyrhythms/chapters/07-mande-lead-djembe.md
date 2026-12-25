@@ -13,7 +13,7 @@ focus:
   - "Execute a documented call signal and an échauffement build"
   - "Nest ternary lead phrasing inside a binary-leaning accompaniment"
   - "Build horn solos that enter on the signal and resolve onto the sangban anchor"
-lead: "The lead djembe is Mandé drumming's improviser, signal-giver, and dance partner. Its frame: Manjanin's measured swing, the fast Soli groove, and the signal and échauffement that shape a performance. Then build a horn solo the way a lead djembe builds one."
+lead: "The lead djembe is Mandé drumming's improviser, signal-giver, and dance partner. This chapter gives you its frame: Manjanin's measured swing, the fast Soli groove, and the signal and échauffement that shape a performance. Then build a horn solo the way a lead djembe builds one."
 sections:
   - "Manjanin: the piece Polak measured"
   - "Meter discipline: fast Soli and slow Soli"
@@ -35,7 +35,7 @@ status: first-edition-draft
 
 # Mandé Lead Djembe and Swing: Manjanin, Soli, and Signals
 
-In Ch 3 the dununs built the melody. Step into the **lead djembe's** shoes. The lead gives the signal, drives the échauffement, talks to the dancers, and solos over a groove whose swing is **measurably structural**. Treat your horn as that lead voice.
+In Ch 3 the dununs built the melody. Now step into the **lead djembe's** shoes. The lead gives the signal, drives the échauffement, talks to the dancers, and solos over a groove whose swing is **measurably structural**. Treat your horn as that lead voice.
 
 ## Manjanin: the piece Polak measured
 
@@ -48,7 +48,7 @@ Rainer Polak's study (Music Theory Online 16.4, 2010) is the anchor.
 - **Microtiming:** the lead jembe's three subpulses per beat run **short-medium-long (SML)**: about **27:33:40** in one analyzed passage and **about 25:33:42 averaged over the cycle at 192 bpm**. The beat itself stays roughly even (1–2% deviation).
 
 :::trap
-**No Manjanin dunun grid here.** Polak's text describes the ensemble but doesn't give pulse-exact dunun parts I could quote. This chapter drills Manjanin's **meter and microtiming**. No invented dunun melody. Get the parts from a teacher, or from Polak's video examples.
+**No Manjanin dunun grid here.** Polak's text describes the ensemble but doesn't give pulse-exact dunun parts I could quote, so this chapter drills Manjanin's **meter and microtiming** rather than inventing its dunun melody. Get the parts from a teacher, or from Polak's video examples.
 :::
 
 :::tubs title="Manjanin frame: beat and subpulses" pulses=12
@@ -86,7 +86,7 @@ Subpulse ratio target: `S 25 : M 33 : L 42` per beat
 ## Meter discipline: fast Soli and slow Soli
 
 - **Fast Soli** (the one most people mean): **ternary, 12/8**. Soli accompanies initiation. It starts months ahead, is heard daily in the final week and through the last night, and in the countryside isn't played outside that moment.
-- **Slow Soli (Soli lent): 4/4.** I couldn't verify its parts, so it isn't drilled here. Never call it 12/8.
+- **Slow Soli (Soli lent): 4/4.** I couldn't verify its parts, so it isn't drilled here. Just never call it 12/8.
 
 ## Fast Soli on the body
 
@@ -170,7 +170,7 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 :::
 
 :::trap
-Signals differ by rhythm, teacher and region. This one is **documented for that group's Kuku arrangement**, not as a universal Mandé call. I'm not giving a 12/8 Soli signal. I couldn't verify one. When you play in a group, use the leader's signal.
+Signals differ by rhythm, teacher and region. This one is **documented for that group's Kuku arrangement**, not as a universal Mandé call, and I'm not giving a 12/8 Soli signal because I couldn't verify one. When you play in a group, use the leader's signal.
 :::
 
 ## Metric modes: Morford and David
@@ -185,7 +185,7 @@ They also note strong evidence that Mandé non-isochrony is **metric and structu
 
 ## Nested ternary-in-binary
 
-Polak ("Binary meets ternary") shows Malian lead drummers **nesting ternary embellishments into a lightly swung binary accompaniment**. Training version: same beat. Binary shaker underneath. Ternary hand figures on top.
+Polak ("Binary meets ternary") shows Malian lead drummers **nesting ternary embellishments into a lightly swung binary accompaniment**. Training version: same beat, a binary shaker underneath and ternary hand figures on top.
 
 :::tubs title="Binary layer (16-grid)" pulses=16
 ```text

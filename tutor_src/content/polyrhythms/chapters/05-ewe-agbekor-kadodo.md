@@ -13,7 +13,7 @@ focus:
   - "Land lead calls on chosen bell strokes"
   - "Hold the 24-pulse kadodo bell and its three slow cross-beats (3:8)"
   - "Build 2-bar horn calls that land on shifting bell strokes"
-lead: "Agbekor is where the Ewe lead drum gets loud. It calls the dancers. The response drums answer in a language of bounces and presses. Then the kadodo bell stretches the cycle to 24 pulses and lays three slow cross-beats across eight main beats. Your ears have to zoom out."
+lead: "Agbekor is where the Ewe lead drum gets loud: it calls the dancers, and the response drums answer in a language of bounces and presses. Then the kadodo bell stretches the cycle to 24 pulses and lays three slow cross-beats across eight main beats. Your ears have to zoom out."
 sections:
   - "Agbekor: context and ensemble"
   - "The Agbekor bell and the 'destination' ONE"
@@ -35,7 +35,7 @@ status: first-edition-draft
 
 # Ewe Lead and Response: Agbekor and the 24-Pulse Kadodo Bell
 
-You already know the bell. Meet the **conversation** on top of it. In Agbekor the lead drum doesn't just solo. It **calls the dancers into specific movements**. The response drums answer in a two-timbre language. Then kadodo shows a bell that **stretches across two bars** and cuts the meter with three slow cross-beats. Furthest your 12/8 ear has had to reach so far.
+You already know the bell. Now meet the **conversation** on top of it. In Agbekor the lead drum doesn't just solo. It **calls the dancers into specific movements**, and the response drums answer in a two-timbre language. Then kadodo shows a bell that **stretches across two bars** and cuts the meter with three slow cross-beats. That's the furthest your 12/8 ear has had to reach so far.
 
 ## Agbekor: context and ensemble
 
@@ -45,12 +45,12 @@ You already know the bell. Meet the **conversation** on top of it. In Agbekor th
 - **Body map:** bell = **clap** or **voice**. Response-drum bounce (open) = **thigh slap `T`**. Press (muted) = **thigh press `C`**. Lead calls = **voice** (and later, horn).
 
 :::trap
-**Slow and fast Agbekor bells.** I could verify that Agbekor has slow and fast sections. I couldn't verify a pulse-exact difference between their bell parts. Standard pattern for both. Only the tempo changes (slow: dotted quarter = 72 to 84; fast: 108 to 132).
+**Slow and fast Agbekor bells.** I could verify that Agbekor has slow and fast sections. I couldn't verify a pulse-exact difference between their bell parts. This chapter uses the standard pattern for both and changes only the tempo (slow: dotted quarter = 72 to 84; fast: 108 to 132).
 :::
 
 ## The Agbekor bell and the "destination" ONE
 
-Jerry Leake reports that his teachers in Africa call the 12/8 standard pattern the **Agbekor bell**. Pulses **1, 3, 5, 6, 8, 10, 12**, as in Ch 1. His key point: **beat 1 is the destination of the phrase, not its origin**. The Agbekor support-drum patterns **don't put open sounds on beat 1**.
+Jerry Leake reports that his teachers in Africa call the 12/8 standard pattern the **Agbekor bell**. Pulses **1, 3, 5, 6, 8, 10, 12**, as in Ch 1. His key point: **beat 1 is the destination of the phrase, not its origin**, and the Agbekor support-drum patterns **don't put open sounds on beat 1**.
 
 :::tubs title="Agbekor bell with destination ONE" pulses=12
 ```text
@@ -82,7 +82,7 @@ Speech: `dza . ma tek po ma tek po . kple . ku`
 
 ## Response-drum language: bounce and press
 
-Locke describes Ewe response-drum phrases as using **two timbres: resonant bounce strokes and dampened press strokes**, built on the steady 12 fast pulses. The two phrases below are **training phrases** written to that grammar and to Leake's rule (no open stroke on pulse 1). **Not transcriptions of Agbekor kidi parts**.
+Locke describes Ewe response-drum phrases as using **two timbres: resonant bounce strokes and dampened press strokes**, built on the steady 12 fast pulses. The two phrases below are **training phrases** written to that grammar and to Leake's rule (no open stroke on pulse 1). They are **not transcriptions of Agbekor kidi parts**.
 
 :::tubs title="Training response phrase A under the bell" pulses=12
 ```text
@@ -174,7 +174,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 ## Lead calls and landing points
 
-Agbekor's lead drummer calls movements. The music hinges on **where a phrase lands against the bell**. The 2-cycle calls below are **training melodies** (sung, then played) that land on a chosen bell stroke.
+Agbekor's lead drummer calls movements, and the music hinges on **where a phrase lands against the bell**. The 2-cycle calls below are **training melodies** (sung, then played) that land on a chosen bell stroke.
 
 :::tubs title="Training call landing on bell stroke 4 (pulse 6) of cycle 2" pulses=24
 ```text
@@ -248,7 +248,7 @@ Two bars of 12/8: cross-beats on bar 1 pulses 1 and 9, then bar 2 pulse 5
 
 ## 1.5:4 inside a single bar
 
-Inside one bar, kadodo's slow cross-beat lands 1.5 times per four main beats: pulse 1, then pulse 9, then pulse 5 of the next bar. Feel it as a **half-time 3:2**. The cross-beat is twice as slow as the six-feel from Ch 1.
+Inside one bar, kadodo's slow cross-beat lands 1.5 times per four main beats: pulse 1, then pulse 9, then pulse 5 of the next bar. Feel it as a **half-time 3:2**: the cross-beat is twice as slow as the six-feel from Ch 1.
 
 :::tubs title="Six-feel, then the 3:8 cross-beat, over the same feet (two bars)" pulses=24
 ```text
