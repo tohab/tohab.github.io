@@ -306,5 +306,5 @@ table.upper img { width: 74px; }
   body { background: #fff; }
   .site-bar, .site-foot, .btn-row, .chapter-nav, .section-nav { display: none; }
   .wrap { max-width: none; }
-  .score, .card, .callout, .practice, .mini-card { break-inside: avoid; }
+  .score, .card, .callout, .practice, .mini-card, .keep-with-song { break-inside: avoid; }
 }

@@ -21,9 +21,31 @@ def render_chapter(chapter: dict, *, music: dict[str, str], asset_prefix: str, f
     parts = [chapter_opener(chapter)]
     if not for_pdf:
         parts.append(section_nav(chapter.get("sections") or []))
-    for block in chapter.get("blocks") or []:
+    blocks = list(chapter.get("blocks") or [])
+    index = 0
+    while index < len(blocks):
+        block = blocks[index]
+        if _starts_song_group(block):
+            group = [render_block(block, music=music, asset_prefix=asset_prefix)]
+            index += 1
+            if index < len(blocks) and blocks[index].get("type") == "prose":
+                group.append(render_block(blocks[index], music=music, asset_prefix=asset_prefix))
+                index += 1
+            if index < len(blocks) and blocks[index].get("type") == "score":
+                group.append(render_block(blocks[index], music=music, asset_prefix=asset_prefix))
+                index += 1
+            parts.append(f'<div class="keep-with-song">{"".join(group)}</div>')
+            continue
         parts.append(render_block(block, music=music, asset_prefix=asset_prefix))
+        index += 1
     return "\n".join(parts)
+
+
+def _starts_song_group(block: dict) -> bool:
+    if block.get("type") != "h2":
+        return False
+    heading = f"{block.get('id') or ''} {block.get('text') or ''}".lower()
+    return "song" in heading
 
 
 def render_block(block: dict, *, music: dict[str, str], asset_prefix: str) -> str:

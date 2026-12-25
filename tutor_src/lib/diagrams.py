@@ -96,9 +96,9 @@ def fingering_svg(
             parts.append(
                 f'<text x="{tx}" y="{cy + 4}" font-size="11" font-weight="700" font-family="Source Sans 3, Liberation Sans, sans-serif" fill="{INK}">{i}</text>'
             )
-    # Always draw a large back-thumb label so hole 2 stays readable at chart size.
+    # Keep the large back-thumb label clear of hole 2 and any change ring.
     parts.append(
-        f'<text x="18" y="78" text-anchor="middle" font-size="18" font-weight="700" font-family="Source Sans 3, Liberation Sans, sans-serif" fill="{TEAL}">2</text>'
+        f'<text x="18" y="88" text-anchor="middle" font-size="16" font-weight="700" font-family="Source Sans 3, Liberation Sans, sans-serif" fill="{TEAL}">2</text>'
     )
     if label:
         parts.append(

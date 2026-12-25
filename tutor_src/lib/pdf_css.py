@@ -129,6 +129,14 @@ p, li { margin: 0 0 5pt; }
   border-left: 4pt solid #1B5E54;
 }
 .callout-label { font-size: 7.6pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 2pt; }
+.callout-label svg {
+  display: inline-block;
+  width: 9pt;
+  height: 9pt;
+  margin-right: 5pt;
+  vertical-align: -1.5pt;
+}
+.callout-label span { vertical-align: middle; }
 .callout.tip { background: #E6F2EF; border-left-color: #1B5E54; }
 .callout.tip .callout-label { color: #134840; }
 .callout.sax_trap { background: #FDF3E3; border-left-color: #B36A14; }
@@ -175,6 +183,16 @@ table.upper img { width: 64px; }
 .score { margin: 3pt 0 6pt; }
 .score img { width: 100%; height: auto; }
 h2, h3, h3 + p { page-break-after: avoid; }
+.keep-with-song {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.keep-with-song h2,
+.keep-with-song p,
+.keep-with-song h3 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
 .practice, .exit-check {
   background: #ECF1F7;
   border: 1.2pt solid #345075;
