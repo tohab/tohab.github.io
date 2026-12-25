@@ -10,14 +10,11 @@ runs the same checks and only uploads/deploys on main after they pass.
 
 ## RCG ownership boundary
 
-The migration does not edit `_pages/rcg.md`, `_layouts/encrypted_gallery.html`, or
-RCG assets. It does not change package.json, package-lock.json, browser libraries,
-key derivation, encryption parameters, or the encrypted payload. The build check
-compares the rendered gallery's encrypted JSON against the current source page,
-without decrypting it, and checks its sitemap exclusion. It supports both inline
-JSON (the current house viewer, including compression metadata) and the older
-front-matter payload format.
-It follows the source metadata, so a later intentional gallery update remains valid.
+The RCG listing is unpublished. `_pages/rcg.md` and `_pages/rcg-apply.html` stay
+in the repo with `published: false`, and `assets/rcg/` is excluded in `_config.yml`.
+`scripts/check_site.rb` fails if `/rcg`, `/rcg-apply`, or `assets/rcg` appear in
+the built site, and if `/rcg/` appears in the sitemap. There is no
+`_layouts/encrypted_gallery.html` in the current tree.
 
 That check proves build preservation, not successful password unlock or rendering
 inside the encrypted content. Those remain the RCG workstream's runtime checks.
@@ -43,7 +40,7 @@ changes. Never copy uncommitted changes from another agent's checkout.
 - Ruby 3.4.12 / Jekyll 4.4.1 production build: passed.
 - Build checker regression tests: passed.
 - Rendered-site checks (pagination, internal links, inline JavaScript syntax,
-  excluded files, RCG ciphertext and sitemap preservation): passed.
+  excluded files, unpublished RCG output, and RCG sitemap exclusion): passed.
 - actionlint 1.7.12, shell syntax, and git diff whitespace checks: passed.
 - RCG page/layout and root npm manifests: byte-for-byte unchanged from base.
 - Full browser smoke test: not completed; no browser executable was installed,
