@@ -9,8 +9,10 @@ from pathlib import Path
 import yaml
 from weasyprint import HTML
 
+from tutor_src.lib.chapter_render import render_chapter
 from tutor_src.lib.html import page, write
 from tutor_src.lib.pdf_css import PDF_CSS
+from tutor_src.lib.theme import theme_from_book, theme_style_tag
 
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "tutor_src" / "fonts"
@@ -90,8 +92,13 @@ def render_markup(text: str) -> str:
 
 
 def generic_chapter_body(chapter: dict) -> str:
+    if chapter.get("blocks"):
+        return render_chapter(chapter, music={}, asset_prefix="../assets")
     summary = f'<p class="lede">{escape(chapter.get("summary", ""))}</p>' if chapter.get("summary") else ""
     body = chapter.get("html") or render_markup(chapter.get("body", ""))
+    lead = chapter.get("lead") or chapter.get("summary") or ""
+    chapter = dict(chapter)
+    chapter.setdefault("lead", lead)
     return f"""
     <p class="lede">Chapter {escape(str(chapter["number"]))}</p>
     <h1>{escape(chapter["title"])}</h1>
@@ -113,6 +120,7 @@ def write_generic_chapter_pages(dest: Path, book: dict, src: Path) -> list[dict]
             body=body,
             css_href="../../assets/tutor.css",
             canonical=f"https://www.rohanprasad.org/tutor/{book['id']}/{chapter['id']}/",
+            extra_head=theme_style_tag(theme_from_book(book)),
         )
         write(dest / chapter["id"] / "index.html", html)
     return loaded
@@ -159,6 +167,8 @@ def pdf_css() -> str:
         PDF_CSS.replace("FONT_REG", (FONTS / "LibreBaskerville-Regular.ttf").as_uri())
         .replace("FONT_BOLD", (FONTS / "LibreBaskerville-Bold.ttf").as_uri())
         .replace("FONT_ITALIC", (FONTS / "LibreBaskerville-Italic.ttf").as_uri())
+        .replace("FONT_SANS_BOLD", (FONTS / "SourceSans3-Bold.ttf").as_uri())
+        .replace("FONT_SANS", (FONTS / "SourceSans3-Regular.ttf").as_uri())
     )
 
 

@@ -29,6 +29,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tutor_src.lib.html import page, write  # noqa: E402
+from tutor_src.lib.theme import theme_from_book, theme_style_tag  # noqa: E402
 
 
 def main() -> int:
@@ -94,23 +95,37 @@ def build_subject(subject: str) -> str:
 
 def write_hub(books: list[dict]) -> None:
     cards = []
+    theme_bits = []
     for book in books:
+        theme = theme_from_book(book)
+        theme_bits.append(theme_style_tag(theme))
+        chapter_count = len(book.get("chapters") or [])
+        planned_count = len(book.get("planned") or [])
+        planned = f'<span class="chip planned">{planned_count} planned</span>' if planned_count else ""
         cards.append(
             f"""
-            <article class="card">
+            <article class="subject-card">
+              <span class="kicker">{escape(book.get("audience") or book.get("level") or "Tutor book")}</span>
               <h2><a href="/tutor/{escape(book["id"])}/">{escape(book["title"])}</a></h2>
               <p>{escape(book.get("subtitle", ""))}</p>
-              <p class="note">{escape(book.get("instrument", book.get("level", "")))}</p>
+              <div class="meta-row">
+                <span class="chip">{chapter_count} chapters</span>
+                {planned}
+                <span class="chip slate">{escape(book.get("instrument", ""))}</span>
+              </div>
               <div class="btn-row">
                 <a class="btn" href="/tutor/{escape(book["id"])}/">Open the book</a>
-                <a class="btn" href="/tutor/{escape(book["id"])}/{escape(book["pdf_name"])}" style="background:#1a120c">PDF</a>
+                <a class="btn secondary" href="/tutor/{escape(book["id"])}/{escape(book["pdf_name"])}">PDF</a>
               </div>
             </article>
             """
         )
     body = f"""
-    <h1>Tutor</h1>
-    <p class="lede">Learning books and short courses. Each book has a contents page, chapter pages you can read on a phone, and one compiled PDF.</p>
+    <header class="hero">
+      <span class="kicker">Learning books</span>
+      <h1>Tutor</h1>
+      <p class="lead">Short method books with a contents page, phone-readable chapters, and one compiled PDF. Each subject can carry its own palette.</p>
+    </header>
     <div class="grid">
       {''.join(cards) if cards else '<p>No books yet.</p>'}
     </div>
@@ -121,6 +136,7 @@ def write_hub(books: list[dict]) -> None:
         body=body,
         css_href="/tutor/assets/tutor.css",
         canonical="https://www.rohanprasad.org/tutor/",
+        extra_head=theme_bits[0] if theme_bits else "",
     )
     write(OUT / "index.html", html)
 

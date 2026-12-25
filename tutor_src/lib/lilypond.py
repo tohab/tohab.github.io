@@ -12,21 +12,33 @@ LILYPOND_HEADER = r"""
 \paper {
   indent = 0
   ragged-right = ##f
-  paper-width = 170\mm
-  top-margin = 2\mm
-  bottom-margin = 2\mm
-  left-margin = 2\mm
-  right-margin = 2\mm
+  ragged-last = ##t
+  paper-width = 168\mm
+  top-margin = 3\mm
+  bottom-margin = 3\mm
+  left-margin = 3\mm
+  right-margin = 3\mm
   print-page-number = ##f
   oddHeaderMarkup = ##f
   evenHeaderMarkup = ##f
   oddFooterMarkup = ##f
   evenFooterMarkup = ##f
+  system-system-spacing.basic-distance = #14
+  markup-system-spacing.basic-distance = #8
 }
 \layout {
   \context {
     \Score
     \omit BarNumber
+    \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16)
+    \override SpacingSpanner.uniform-stretching = ##t
+    \override RehearsalMark.font-size = #1
+    \override ChordName.font-size = #0
+  }
+  \context {
+    \ChordNames
+    \override ChordName.font-size = #0
+    chordChanges = ##t
   }
 }
 """
@@ -37,16 +49,17 @@ def render_lilypond(source: str, dest_svg: Path, workdir: Path) -> Path:
     stem = dest_svg.stem
     ly_path = workdir / f"{stem}.ly"
     ly_path.write_text(LILYPOND_HEADER + "\n" + source, encoding="utf-8")
-    subprocess.run(
+    result = subprocess.run(
         ["lilypond", "-dcrop", "-dbackend=eps", "-dno-point-and-click", "-o", str(workdir / stem), str(ly_path)],
-        check=True,
         cwd=workdir,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
+        text=True,
     )
+    if result.returncode != 0:
+        raise RuntimeError(f"LilyPond failed for {stem}:\n{result.stderr[-2000:]}")
     cropped_pdf = workdir / f"{stem}.cropped.pdf"
     if not cropped_pdf.exists():
-        # Some LilyPond builds emit .pdf after crop when eps is requested.
         cropped_pdf = workdir / f"{stem}.pdf"
     svg_tmp = workdir / f"{stem}.svg"
     subprocess.run(
@@ -67,4 +80,4 @@ def score(music: str, *, title: str | None = None, composer: str | None = None) 
     if composer:
         header += f'  composer = "{composer}"\n'
     header += "}\n"
-    return header + "\\score {\n" + music + "\n  \\layout { }\n}\n"
+    return header + music

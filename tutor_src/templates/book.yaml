@@ -4,6 +4,19 @@ subtitle: A short learning book
 instrument: ""
 level: beginner
 pdf_name: SUBJECT_ID-method-book.pdf
+theme:
+  ink: "#1D2421"
+  muted: "#52605B"
+  paper: "#FAF6EE"
+  paper_deep: "#F3ECE0"
+  primary: "#1B5E54"
+  primary_tint: "#E6F2EF"
+  amber: "#B36A14"
+  amber_tint: "#FDF3E3"
+  terracotta: "#A6412B"
+  terracotta_tint: "#FBEEEA"
+  slate: "#345075"
+  slate_tint: "#ECF1F7"
 chapters:
   - id: chapter-1
     number: 1

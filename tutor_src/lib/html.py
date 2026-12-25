@@ -1,4 +1,4 @@
-"""HTML shell matching rohanprasad.org: peach paper, Libre Baskerville, red accent."""
+"""HTML shell matching rohanprasad.org, with tutor theme tokens."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def page(
   <link rel="canonical" href="{escape(canonical)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700|Source+Sans+3:400,600,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{escape(css_href)}">
   {extra_head}
 </head>
