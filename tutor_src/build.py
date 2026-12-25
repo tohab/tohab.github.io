@@ -338,9 +338,7 @@ def write_legacy_redirects() -> None:
         canonical = f"https://www.rohanprasad.org{dest}"
         if src.suffix.lower() == ".html":
             write(legacy_path, redirect_page(dest=dest, canonical=canonical))
-        else:
-            legacy_path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, legacy_path)
+        # Legacy /tutor/ URLs only need HTML redirects. Book assets stay under /etc/tutor/.
 
 
 def scaffold_subject(subject_id: str) -> None:

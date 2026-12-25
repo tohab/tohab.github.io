@@ -274,6 +274,9 @@ exclude:
   - node_modules/
   - vendor
   - tutor_src/
+  # Flashcards unit tests stay in the repo; they must not ship with the site.
+  - "**/flashcards/tests/**"
+  - "**/*.test.mjs"
 keep_files:
   - CNAME
   - .nojekyll
@@ -302,6 +305,10 @@ defaults:
       cusdis_comments: false
   - scope:
       path: "assets"
+    values:
+      sitemap: false
+  - scope:
+      path: "tutor"
     values:
       sitemap: false
 
