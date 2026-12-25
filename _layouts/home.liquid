@@ -77,19 +77,28 @@ layout: default
     </div>
     <div class="home-bento">
       <a class="home-tile home-tile--music home-r" style="--d: 0.15s" href="{{ play.music.url | relative_url }}">
-        <span class="home-tile__kind">{{ play.music.kind }}</span>
+        <span class="home-tile__top">
+          <span class="home-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="home-tile__go">{{ play.music.go }} →</span>
+        </span>
         <span class="home-tile__big home-zh" lang="zh">{{ play.music.title }}</span>
         {% if play.music.cover %}
-          <img class="home-cover" src="{{ '/assets/img/' | append: play.music.cover | relative_url }}" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <span class="home-sleeve" aria-hidden="true">
+            <span class="home-sleeve__disc"></span>
+            <img src="{{ '/assets/img/' | append: play.music.cover | relative_url }}" alt="" width="640" height="640" loading="lazy" decoding="async">
+          </span>
         {% endif %}
         <span class="home-tile__cap">
+          <span class="home-tile__kind">{{ play.music.kind }}</span>
           <span class="home-tile__line">{{ play.music.line }}</span>
-          <span class="home-tile__go">{{ play.music.go }} →</span>
         </span>
       </a>
       <a class="home-tile home-tile--film home-r" style="--d: 0.25s" href="{{ play.film.url | relative_url }}">
         {% if play.film.still %}
-          <img class="home-still" src="{{ '/assets/img/' | append: play.film.still | relative_url }}" alt="" width="360" height="640" loading="lazy" decoding="async">
+          <span class="home-still" aria-hidden="true">
+            <img src="{{ '/assets/img/' | append: play.film.still | relative_url }}" alt="" width="360" height="640" loading="lazy" decoding="async">
+            <span class="home-still__play">▶</span>
+          </span>
         {% endif %}
         <span class="home-tile__cap">
           <span class="home-tile__kind">{{ play.film.kind }}</span>
