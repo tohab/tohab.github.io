@@ -28,9 +28,14 @@ from tutor_src.content.xaphoon.fingerings import (
     assert_verified,
     pattern_for,
 )
+from tutor_src.engine.interactive_directives import register_xaphoon_directives
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = Path(__file__).resolve().parent
+
+
+def register_directives(registry) -> None:
+    register_xaphoon_directives(registry)
 
 
 def prepare_theme(theme: dict) -> None:

@@ -146,18 +146,26 @@
       <p>No imposed pace. Follow the breath as it is.</p>
       <div class="breath-interactive">
         <div class="breath-visual" aria-hidden="true">
+          <svg class="breath-orb" data-breath-orb viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Breath orb">
+            <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="3"></circle>
+          </svg>
+          <svg class="breath-wave" data-breath-wave viewBox="0 0 160 36" width="160" height="36" role="img" aria-label="Breath waveform">
+            <polyline fill="none" stroke="currentColor" stroke-width="2" points="0,18 20,18 40,8 60,28 80,18 100,18 120,10 140,26 160,18"></polyline>
+          </svg>
           <div class="breath-ring" data-breath-ring></div>
           <div class="breath-bar-track"><div class="breath-bar" data-breath-bar></div></div>
         </div>
         <div class="breath-readout">
           <p class="breath-phase" data-breath-phase>Ready</p>
           <p class="breath-count" data-breath-count></p>
+          <p class="breath-cycles">Cycles <span data-breath-cycles>0</span></p>
           <p class="breath-timer">Elapsed <span data-breath-timer>0:00</span></p>
         </div>
         <div class="breath-controls">
           <button type="button" class="btn" data-breath-start>Start</button>
           <button type="button" class="btn secondary" data-breath-pause hidden>Pause</button>
           <button type="button" class="btn secondary" data-breath-reset>Reset</button>
+          <label class="breath-chime"><input type="checkbox" data-breath-chime> Chime on phase change</label>
         </div>
       </div>
       <p class="breath-stop">Stop if you feel dizzy, faint, or unwell. Sit or lie down, and return to natural breathing.</p>
@@ -189,18 +197,26 @@
       <p>No imposed pace. One or two breaths per body region.</p>
       <div class="breath-interactive">
         <div class="breath-visual" aria-hidden="true">
+          <svg class="breath-orb" data-breath-orb viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Breath orb">
+            <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="3"></circle>
+          </svg>
+          <svg class="breath-wave" data-breath-wave viewBox="0 0 160 36" width="160" height="36" role="img" aria-label="Breath waveform">
+            <polyline fill="none" stroke="currentColor" stroke-width="2" points="0,18 20,18 40,8 60,28 80,18 100,18 120,10 140,26 160,18"></polyline>
+          </svg>
           <div class="breath-ring" data-breath-ring></div>
           <div class="breath-bar-track"><div class="breath-bar" data-breath-bar></div></div>
         </div>
         <div class="breath-readout">
           <p class="breath-phase" data-breath-phase>Ready</p>
           <p class="breath-count" data-breath-count></p>
+          <p class="breath-cycles">Cycles <span data-breath-cycles>0</span></p>
           <p class="breath-timer">Elapsed <span data-breath-timer>0:00</span></p>
         </div>
         <div class="breath-controls">
           <button type="button" class="btn" data-breath-start>Start</button>
           <button type="button" class="btn secondary" data-breath-pause hidden>Pause</button>
           <button type="button" class="btn secondary" data-breath-reset>Reset</button>
+          <label class="breath-chime"><input type="checkbox" data-breath-chime> Chime on phase change</label>
         </div>
       </div>
       <p class="breath-stop">Stop if you feel dizzy, faint, or unwell. Sit or lie down, and return to natural breathing.</p>
@@ -245,6 +261,7 @@
   <script src="/assets/js/bootstrap.bundle.min.js"></script>
 
   <script src="../../assets/metronome.js" defer></script>
+  <script src="../../assets/widgets.js" defer></script>
   <script src="../../assets/breath.js" defer></script>
 </body>
 </html>

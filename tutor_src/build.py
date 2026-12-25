@@ -59,11 +59,19 @@ def main() -> int:
     (assets / "tutor.css").write_text(compiled, encoding="utf-8")
     shutil.copyfile(SRC / "engine" / "metronome.js", assets / "metronome.js")
     shutil.copyfile(SRC / "engine" / "breath.js", assets / "breath.js")
+    widgets_js = SRC / "engine" / "widgets.js"
+    if not widgets_js.exists():
+        widgets_js.write_text(
+            '/* Stub widget runtime. */\n(function () {\n  "use strict";\n})();\n',
+            encoding="utf-8",
+        )
+    shutil.copyfile(widgets_js, assets / "widgets.js")
 
     built = []
     for subject in subjects:
         built.append(build_subject(subject))
     write_hub(discover_books())
+    write_widget_showcase()
     write_legacy_redirects()
     print("Built:", ", ".join(built) if built else "(no subjects)")
     print("Hub: /etc/tutor/")
@@ -156,6 +164,7 @@ def write_hub(books: list[dict]) -> None:
         </div>
       </article>
     </div>
+    <p class="note"><a href="{TUTOR_BASE}/widgets/">Widget preview</a></p>
     """
     html = page(
         title="Tutor · Rohan Prasad",
@@ -166,6 +175,137 @@ def write_hub(books: list[dict]) -> None:
         extra_head=theme_bits[0] if theme_bits else "",
     )
     write(OUT / "index.html", html)
+
+
+SHOWCASE_MARKDOWN = """---
+id: widgets
+number: 1
+title: Widget preview
+kicker: TUTOR WIDGETS
+range: n/a
+range_low: n/a
+range_high: n/a
+workout: n/a
+focus: interactive widgets
+lead: One instance of every Tutor widget, parsed and rendered by the real compiler.
+sections:
+  - id: general
+    label: General
+---
+
+## General {#general}
+
+:::takeaway
+Keep hole 1 down for A4. The fingering is `1234-----`.
+:::
+
+:::compare title="Register" left="Low" right="Upper"
+- Hole 1 closed | Hole 1 open as the vent
+- Quieter air | A little more mouthpiece
+:::
+
+## Xaphoon {#xaphoon}
+
+:::finger_explorer title="Fingering explorer" note=G4 register=all audio=true
+Verified Standard C fingerings.
+:::
+
+:::register_visual title="Register and airflow"
+Hole 1 is the register vent in the upper octave.
+:::
+
+:::drone title="Drone trainer" root=G4 bpm=72
+Hold G4 against the drone.
+:::
+
+## Polyrhythms {#polyrhythms}
+
+:::tubs_player title="Bell player" pulses=12 bpm=80
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Bell:      X  .  X  .  X  X  .  X  .  X  .  X
+```
+Standard bell on twelve pulses.
+:::
+
+:::pulse_clock title="Pulse clock" pulses=12 bpm=80 pattern="X . X . X X . X . X . X"
+:::
+
+:::cross_rhythm title="Three against two" ratio=3:2 bpm=72
+Clap 3 in the time of 2.
+:::
+
+## Meditation {#meditation}
+
+:::breath title="Box breathing" pattern="4-4-4-4" phases="inhale,hold_in,exhale,hold_out" duration_min=4 cycles=15
+Inhale 4 · hold 4 · exhale 4 · hold 4.
+:::
+
+:::breath_compare title="Breathing-rate explorer" practice=box
+:::
+
+:::posture title="Posture checkpoints"
+Sit so the breath can move without gripping.
+:::
+
+:::session_builder title="Session builder" core=10 deeper=25
+- Natural breath | 4 | core
+- Box breathing | 6 | core
+- Longer sit | 15 | deeper
+- Body scan | 10 | deeper
+:::
+
+:::safety_guide title="Safety check"
+Answer honestly. This is education, not a diagnosis.
+:::
+"""
+
+
+def showcase_registry():
+    from tutor_src.engine.directives import default_registry
+    from tutor_src.engine.interactive_directives import (
+        register_meditation_directives,
+        register_polyrhythm_directives,
+        register_xaphoon_directives,
+    )
+    from tutor_src.engine.course_directives import register_course_directives
+    from tutor_src.engine.rhythm import register_rhythm_directives
+
+    registry = default_registry()
+    register_course_directives(registry)
+    register_rhythm_directives(registry)
+    register_xaphoon_directives(registry)
+    register_polyrhythm_directives(registry)
+    register_meditation_directives(registry)
+    return registry
+
+
+def write_widget_showcase() -> None:
+    from tutor_src.engine.parser import parse_chapter_text
+    from tutor_src.lib.chapter_render import render_chapter
+
+    chapter = parse_chapter_text(
+        SHOWCASE_MARKDOWN,
+        path="widgets-showcase.md",
+        registry=showcase_registry(),
+    )
+    body = (
+        '<p class="lede"><a href="/etc/tutor/">Tutor</a> · widget preview</p>'
+        + render_chapter(chapter, music={}, asset_prefix="../assets")
+    )
+    html = page(
+        title="Widget preview · Tutor",
+        description="Interactive Tutor widgets with print fallbacks.",
+        body=body,
+        css_href="../assets/tutor.css",
+        canonical="https://www.rohanprasad.org/etc/tutor/widgets/",
+        extra_body=(
+            '<script src="../assets/metronome.js" defer></script>\n  '
+            '<script src="../assets/widgets.js" defer></script>\n  '
+            '<script src="../assets/breath.js" defer></script>'
+        ),
+    )
+    write(OUT / "widgets" / "index.html", html)
 
 
 def write_legacy_redirects() -> None:
