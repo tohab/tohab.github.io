@@ -82,6 +82,11 @@ SITE_SCRIPTS = """
   <script src="/assets/js/bootstrap.bundle.min.js"></script>
 """
 
+# Public Cloudflare Web Analytics beacon (same token as the Jekyll site).
+CLOUDFLARE_ANALYTICS = """  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a286f0e0e98a463aacf4e251da02c72b"}'></script>
+  <!-- End Cloudflare Web Analytics -->"""
+
 
 def page(
     *,
@@ -121,6 +126,7 @@ def page(
   </footer>
   {SITE_SCRIPTS}
   {extra_body}
+{CLOUDFLARE_ANALYTICS}
 </body>
 </html>
 """
