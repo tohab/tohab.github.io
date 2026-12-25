@@ -29,21 +29,31 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-bar">
-    <a class="brand" href="/">Rohan Prasad</a>
-    <nav aria-label="Tutor">
-      <a href="/tutor/">Tutor</a>
-      <a href="./" aria-current="page">Flashcards</a>
+  <header class="anki-bar">
+    <a class="tutor-back" href="/tutor/">← Tutor</a>
+    <nav class="anki-nav" aria-label="Flashcards">
+      <a href="#decks" data-nav="decks">Decks</a>
+      <a href="#add" data-nav="add">Add</a>
+      <a href="#browse" data-nav="browse">Browse</a>
+      <a href="#stats" data-nav="stats">Stats</a>
     </nav>
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+    <div class="anki-tools">
+      <div class="menu-wrap">
+        <button type="button" class="menu-btn" id="more-btn" aria-haspopup="true" aria-expanded="false">More ▾</button>
+        <div class="menu" id="more-menu" hidden>
+          <button type="button" data-action="export">Backup / Export JSON</button>
+          <button type="button" data-action="import-json">Import JSON</button>
+          <button type="button" data-action="import-table">Import TSV/CSV</button>
+          <button type="button" data-action="reset-starters">Reset starter decks</button>
+        </div>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Aa</button>
+    </div>
   </header>
   <main id="main" class="wrap">
-    <p class="save-status" id="save-status" role="status">Saved in this browser · Export to back up or move devices</p>
-    <div id="app" aria-live="polite"></div>
+    <div id="app"></div>
   </main>
-  <footer class="site-foot">
-    <p><a href="/">rohanprasad.org</a> · tutor flashcards · FSRS-6 via ts-fsrs (MIT)</p>
-  </footer>
+  <div id="study-dock" class="study-dock" hidden></div>
   <div id="modal-root"></div>
   <script type="module" src="./app.js"></script>
 </body>

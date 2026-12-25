@@ -20,28 +20,53 @@ import { createLocalStorageAdapter, loadOrSeed } from "./lib/storage.js";
 const storageAdapter = createLocalStorageAdapter();
 const app = document.getElementById("app");
 const modalRoot = document.getElementById("modal-root");
-const saveStatus = document.getElementById("save-status");
+const studyDock = document.getElementById("study-dock");
 const themeToggle = document.getElementById("theme-toggle");
+const moreBtn = document.getElementById("more-btn");
+const moreMenu = document.getElementById("more-menu");
 
 let state = loadOrSeed(storageAdapter);
 let route = parseRoute();
 let review = { deckId: null, cardId: null, revealed: false };
 let browse = { q: "", deckId: "all", tag: "all", state: "all" };
+let addDraft = emptyDraft();
+
+function emptyDraft(deckId) {
+  return {
+    id: "",
+    deckId: deckId || state.decks[0]?.id || "",
+    type: "basic",
+    front: "",
+    back: "",
+    extra: "",
+    clozeText: "",
+    tags: "",
+  };
+}
 
 function parseRoute() {
-  const hash = location.hash.replace(/^#/, "") || "/";
+  const raw = location.hash.replace(/^#/, "");
+  const hash = raw.replace(/^\//, "") || "decks";
   const parts = hash.split("/").filter(Boolean);
-  if (parts[0] === "review" && parts[1]) return { name: "review", deckId: decodeURIComponent(parts[1]) };
+  if (parts[0] === "study" && parts[1]) return { name: "study", deckId: decodeURIComponent(parts[1]) };
+  if (parts[0] === "review" && parts[1]) return { name: "study", deckId: decodeURIComponent(parts[1]) };
+  if (parts[0] === "add") return { name: "add", noteId: parts[1] ? decodeURIComponent(parts[1]) : "" };
   if (parts[0] === "browse") return { name: "browse" };
   if (parts[0] === "stats") return { name: "stats" };
+  if (parts[0] === "options" && parts[1]) return { name: "options", deckId: decodeURIComponent(parts[1]) };
   return { name: "decks" };
 }
 
-function persist(message) {
-  const result = storageAdapter.save(state);
-  saveStatus.textContent = result.ok
-    ? message || "Saved in this browser · Export to back up or move devices"
-    : `Could not save: ${result.error}`;
+function go(hash) {
+  if (location.hash !== hash) location.hash = hash;
+  else {
+    route = parseRoute();
+    render();
+  }
+}
+
+function persist() {
+  storageAdapter.save(state);
 }
 
 function applyTheme() {
@@ -49,7 +74,8 @@ function applyTheme() {
   const dark = setting === "dark" || (setting === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.themeSetting = setting;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  themeToggle.textContent = setting === "system" ? "Theme: auto" : setting === "dark" ? "Theme: dark" : "Theme: light";
+  themeToggle.textContent = dark ? "☾" : "☀";
+  themeToggle.setAttribute("aria-label", `Theme: ${setting}`);
 }
 
 function cycleTheme() {
@@ -63,11 +89,9 @@ function cycleTheme() {
 function deckById(id) {
   return state.decks.find((deck) => deck.id === id);
 }
-
 function noteById(id) {
   return state.notes.find((note) => note.id === id);
 }
-
 function cardById(id) {
   return state.cards.find((card) => card.id === id);
 }
@@ -79,55 +103,44 @@ function escapeAttr(value) {
     .replaceAll("<", "&lt;");
 }
 
-function navTabs(active) {
-  const items = [
-    ["decks", "./#/", "Decks"],
-    ["browse", "./#/browse", "Browse"],
-    ["stats", "./#/stats", "Stats"],
-  ];
-  return `<div class="tabs" role="navigation" aria-label="Flashcard views">${items
-    .map(([name, href, label]) => `<a class="tab" href="${href}" ${active === name ? 'aria-current="page"' : ""}>${label}</a>`)
-    .join("")}</div>`;
+function setNav(active) {
+  document.querySelectorAll(".anki-nav a").forEach((link) => {
+    if (link.dataset.nav === active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function closeMenus() {
+  moreMenu.hidden = true;
+  moreBtn.setAttribute("aria-expanded", "false");
+  document.querySelectorAll(".dock-more .menu").forEach((menu) => {
+    menu.hidden = true;
+  });
 }
 
 function renderDecks() {
-  const cards = state.decks
+  const rows = state.decks
     .map((deck) => {
       const counts = deckCounts(state, deck.id);
-      return `<article class="deck-card">
-        <span class="kicker">${deck.starter ? "Starter deck" : "Deck"}</span>
-        <h2>${escapeAttr(deck.name)}</h2>
-        <p class="muted">${escapeAttr(deck.description || "No description yet.")}</p>
-        <div class="counts" aria-label="New, learn, and due counts">
-          <span class="pill new">New ${counts.new}</span>
-          <span class="pill learn">Learn ${counts.learn}</span>
-          <span class="pill due">Due ${counts.due}</span>
-        </div>
-        <div class="btn-row">
-          <a class="btn" href="./#/review/${encodeURIComponent(deck.id)}">Study now</a>
-          <button type="button" class="ghost" data-action="options" data-deck="${escapeAttr(deck.id)}">Deck options</button>
-          <button type="button" class="ghost" data-action="add-card" data-deck="${escapeAttr(deck.id)}">Add card</button>
-        </div>
-      </article>`;
+      return `<tr data-study="${escapeAttr(deck.id)}">
+        <td><a class="deck-link" href="#study/${encodeURIComponent(deck.id)}">${escapeAttr(deck.name)}</a></td>
+        <td class="n-new">${counts.new}</td>
+        <td class="n-learn">${counts.learn}</td>
+        <td class="n-due">${counts.due}</td>
+        <td><a class="gear" href="#options/${encodeURIComponent(deck.id)}" aria-label="Deck options for ${escapeAttr(deck.name)}">⚙</a></td>
+      </tr>`;
     })
     .join("");
   app.innerHTML = `
-    ${navTabs("decks")}
-    <header class="hero">
-      <span class="kicker">Spaced repetition</span>
-      <h1>Flashcards</h1>
-      <p class="lead">Anki-style review with FSRS-6. Progress stays in this browser until you export a backup.</p>
-    </header>
-    <div class="toolbar">
-      <button type="button" class="btn" data-action="new-deck">+ New deck</button>
-      <button type="button" class="ghost" data-action="add-card">+ Add card</button>
-      <button type="button" class="ghost" data-action="export">Export JSON backup</button>
-      <button type="button" class="ghost" data-action="import-json">Import JSON backup</button>
-      <button type="button" class="ghost" data-action="import-table">Import TSV/CSV</button>
-      <button type="button" class="ghost" data-action="reset-starters">Reset starter decks</button>
+    <table class="deck-table">
+      <thead><tr><th>Deck</th><th>New</th><th>Learn</th><th>Due</th><th>⚙</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="5" class="empty">No decks yet.</td></tr>`}</tbody>
+    </table>
+    <div class="action-row">
+      <button type="button" data-action="new-deck">+ Create Deck</button>
+      <button type="button" class="secondary" data-action="import-file">Import File</button>
     </div>
-    <p class="help">Shortcuts while studying: Space/Enter reveal, 1–4 rate, Z undo, B bury, S suspend, E edit.</p>
-    ${cards || '<p class="empty">No decks yet. Create one to begin.</p>'}
+    <p class="status-line">Studied ${reviewedToday(state)} card${reviewedToday(state) === 1 ? "" : "s"} today · Saved in this browser</p>
   `;
 }
 
@@ -143,22 +156,42 @@ function currentReviewCard() {
   return next;
 }
 
-function renderReview() {
+function queueClass(card) {
+  if (!card) return "";
+  if (card.state === 0) return "new";
+  if (card.state === 1 || card.state === 3) return "learn";
+  return "due";
+}
+
+function renderStudy() {
   const deck = deckById(route.deckId);
   if (!deck) {
-    app.innerHTML = `${navTabs("decks")}<p class="empty">That deck is missing. <a href="./#/">Back to decks</a></p>`;
+    app.innerHTML = `<p class="empty">That deck is missing. <a href="#decks">Back to decks</a></p>`;
+    studyDock.hidden = true;
     return;
   }
   review.deckId = deck.id;
   const counts = deckCounts(state, deck.id);
   const card = currentReviewCard();
+  const active = queueClass(card);
+  const head = `
+    <div class="study-head">
+      <a href="#decks">← Decks</a>
+      <span class="deck-name">${escapeAttr(deck.name)}</span>
+    </div>
+    <div class="queue" aria-label="New, learn, and due counts">
+      <span class="new ${active === "new" ? "active" : ""}">New ${counts.new}</span>
+      <span class="learn ${active === "learn" ? "active" : ""}">Learn ${counts.learn}</span>
+      <span class="due ${active === "due" ? "active" : ""}">Due ${counts.due}</span>
+    </div>`;
   if (!card) {
-    app.innerHTML = `
-      ${navTabs("decks")}
-      <header class="hero"><span class="kicker">${escapeAttr(deck.name)}</span><h1>Session complete</h1>
-      <p class="lead">No more cards are ready in this deck right now.</p></header>
-      <div class="btn-row"><a class="btn" href="./#/">Back to decks</a>
-      <button type="button" class="ghost" data-action="undo">Undo last review</button></div>`;
+    app.innerHTML = `${head}<div class="card-face"><p>Congratulations! No more cards are ready in this deck right now.</p></div>`;
+    studyDock.hidden = false;
+    studyDock.innerHTML = `<div class="dock-inner"><div class="dock-strip">
+      <a class="dock-link" href="#decks">Decks</a>
+      <span class="center">Session complete</span>
+      <span class="right"><button type="button" class="dock-link" data-action="undo">Undo</button></span>
+    </div></div>`;
     return;
   }
   const note = noteById(card.noteId);
@@ -167,46 +200,44 @@ function renderReview() {
   let backHtml = "";
   if (prompt.kind === "cloze") {
     frontHtml = renderCardHtml(renderCloze(prompt.text, prompt.clozeIndex, review.revealed));
-    backHtml = renderCardHtml(renderCloze(prompt.text, prompt.clozeIndex, true));
+    backHtml = "";
   } else {
     frontHtml = renderCardHtml(prompt.front);
     backHtml = renderCardHtml(prompt.back);
   }
-  const extra = prompt.extra ? `<div class="muted">${renderCardHtml(prompt.extra)}</div>` : "";
+  const extra = prompt.extra ? `<div class="extra">${renderCardHtml(prompt.extra)}</div>` : "";
+  app.innerHTML = `${head}
+    <article class="card-face" aria-live="polite">
+      <div class="front">${frontHtml}</div>
+      ${review.revealed && prompt.kind !== "cloze" ? `<hr>${backHtml}${extra}` : ""}
+      ${review.revealed && prompt.kind === "cloze" ? extra : ""}
+    </article>`;
   const preview = previewRatings(card, deck, new Date(), { fuzz: false });
   const ratings = review.revealed
     ? `<div class="rating-bar" role="group" aria-label="Rate recall">
-        <button type="button" class="rate again" data-rate="1"><span>Again</span><small>${preview[Rating.Again].label}</small></button>
-        <button type="button" class="rate hard" data-rate="2"><span>Hard</span><small>${preview[Rating.Hard].label}</small></button>
-        <button type="button" class="rate good" data-rate="3"><span>Good</span><small>${preview[Rating.Good].label}</small></button>
-        <button type="button" class="rate easy" data-rate="4"><span>Easy</span><small>${preview[Rating.Easy].label}</small></button>
+        <div class="rate-col"><span class="ival">${preview[Rating.Again].label}</span><button type="button" class="rate again" data-rate="1">Again</button></div>
+        <div class="rate-col"><span class="ival">${preview[Rating.Hard].label}</span><button type="button" class="rate hard" data-rate="2">Hard</button></div>
+        <div class="rate-col"><span class="ival">${preview[Rating.Good].label}</span><button type="button" class="rate good" data-rate="3">Good</button></div>
+        <div class="rate-col"><span class="ival">${preview[Rating.Easy].label}</span><button type="button" class="rate easy" data-rate="4">Easy</button></div>
       </div>`
-    : `<div class="btn-row"><button type="button" class="btn" data-action="reveal">Show Answer</button></div>`;
-  app.innerHTML = `
-    ${navTabs("decks")}
-    <div class="review-top">
-      <div>
-        <span class="kicker">${escapeAttr(deck.name)}</span>
-        <div class="counts">
-          <span class="pill new">New ${counts.new}</span>
-          <span class="pill learn">Learn ${counts.learn}</span>
-          <span class="pill due">Due ${counts.due}</span>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="ghost" data-action="undo">Undo</button>
-        <button type="button" class="ghost" data-action="bury">Bury</button>
-        <button type="button" class="ghost" data-action="suspend">${card.suspended ? "Unsuspend" : "Suspend"}</button>
-        <button type="button" class="ghost" data-action="edit-current">Edit</button>
-      </div>
-    </div>
-    <article class="panel card-face" aria-live="polite">
-      <div class="front">${frontHtml}</div>
-      ${review.revealed ? `<div class="back">${prompt.kind === "cloze" ? "" : backHtml}${extra}</div>` : ""}
-    </article>
+    : `<button type="button" class="show-answer" data-action="reveal">Show Answer</button>`;
+  studyDock.hidden = false;
+  studyDock.innerHTML = `<div class="dock-inner">
     ${ratings}
-    <p class="help">Space/Enter show answer · 1 Again · 2 Hard · 3 Good · 4 Easy · Z undo</p>
-  `;
+    <div class="dock-strip">
+      <button type="button" class="dock-link" data-action="edit-current">Edit</button>
+      <span class="center">Space show · 1–4 rate · Z undo</span>
+      <span class="right dock-more">
+        <button type="button" class="dock-link" data-action="toggle-dock-more" aria-haspopup="true">More ▾</button>
+        <div class="menu" hidden>
+          <button type="button" data-action="undo">Undo (Z)</button>
+          <button type="button" data-action="bury">Bury (B)</button>
+          <button type="button" data-action="suspend">${card.suspended ? "Unsuspend" : "Suspend"} (S)</button>
+          <button type="button" data-action="options" data-deck="${escapeAttr(deck.id)}">Deck Options</button>
+        </div>
+      </span>
+    </div>
+  </div>`;
 }
 
 function cardStateLabel(card) {
@@ -229,9 +260,6 @@ function renderBrowse() {
       return true;
     });
   app.innerHTML = `
-    ${navTabs("browse")}
-    <header class="hero"><span class="kicker">Card browser</span><h1>Browse cards</h1>
-    <p class="lead">Search, filter, edit, suspend, or reset progress.</p></header>
     <div class="filter-row">
       <input id="browse-q" type="search" placeholder="Search text" value="${escapeAttr(browse.q)}" aria-label="Search cards">
       <select id="browse-deck" aria-label="Filter by deck">
@@ -252,13 +280,13 @@ function renderBrowse() {
         const prompt = cardPrompt(note, card);
         const preview = prompt.kind === "cloze" ? clozePlain(prompt.text, prompt.clozeIndex, false) : prompt.front;
         return `<article class="browser-row">
-          <div class="meta">${escapeAttr(deck.name)} · ${escapeAttr(note.type)} · ${cardStateLabel(card)} · ${(note.tags || []).join(", ") || "no tags"}</div>
+          <div class="browser-meta">${escapeAttr(deck.name)} · ${escapeAttr(note.type)} · ${cardStateLabel(card)} · ${(note.tags || []).join(", ") || "no tags"}</div>
           <p>${escapeAttr(preview).slice(0, 220)}</p>
-          <div class="btn-row">
-            <button type="button" class="ghost" data-action="edit-note" data-note="${escapeAttr(note.id)}">Edit</button>
-            <button type="button" class="ghost" data-action="toggle-suspend" data-card="${escapeAttr(card.id)}">${card.suspended ? "Unsuspend" : "Suspend"}</button>
-            <button type="button" class="ghost" data-action="reset-card" data-card="${escapeAttr(card.id)}">Reset progress</button>
-            <button type="button" class="ghost" data-action="delete-note" data-note="${escapeAttr(note.id)}">Delete</button>
+          <div class="row-actions">
+            <button type="button" data-action="edit-note" data-note="${escapeAttr(note.id)}">Edit</button>
+            <button type="button" data-action="toggle-suspend" data-card="${escapeAttr(card.id)}">${card.suspended ? "Unsuspend" : "Suspend"}</button>
+            <button type="button" data-action="reset-card" data-card="${escapeAttr(card.id)}">Reset progress</button>
+            <button type="button" data-action="delete-note" data-note="${escapeAttr(note.id)}">Delete</button>
           </div>
         </article>`;
       })
@@ -272,9 +300,6 @@ function renderStats() {
   const breakdown = stateBreakdown(state);
   const retention = retentionEstimate(state);
   app.innerHTML = `
-    ${navTabs("stats")}
-    <header class="hero"><span class="kicker">Progress</span><h1>Stats</h1>
-    <p class="lead">Today’s load, streak, and a 14-day forecast from cards already scheduled.</p></header>
     <div class="grid-2">
       <article class="stat-card"><span class="muted">Due today</span><strong>${dueTodayCount(state)}</strong></article>
       <article class="stat-card"><span class="muted">Reviewed today</span><strong>${reviewedToday(state)}</strong></article>
@@ -284,43 +309,99 @@ function renderStats() {
     <section class="panel">
       <h2>14-day forecast</h2>
       <div class="forecast" role="img" aria-label="Upcoming review counts for the next 14 days">
-        ${bars
-          .map((bar) => `<div class="bar-wrap"><div class="bar" style="height:${Math.round((bar.count / max) * 110)}px"></div>${bar.count}<br>${bar.key.slice(5)}</div>`)
-          .join("")}
+        ${bars.map((bar) => `<div class="bar-wrap"><div class="bar" style="height:${Math.round((bar.count / max) * 110)}px"></div>${bar.count}<br>${bar.key.slice(5)}</div>`).join("")}
       </div>
     </section>
     <section class="panel">
       <h2>Card states</h2>
-      <div class="counts">
-        ${Object.entries(breakdown)
-          .map(([label, count]) => `<span class="pill ${label === "New" ? "new" : label === "Learning" ? "learn" : "due"}">${label} ${count}</span>`)
-          .join("")}
-      </div>
+      ${Object.entries(breakdown)
+        .map(([label, count]) => `<span class="pill ${label === "New" ? "new" : label === "Learning" ? "learn" : "due"}">${label} ${count}</span>`)
+        .join("")}
     </section>
   `;
 }
 
-function render() {
-  applyTheme();
-  if (route.name === "review") renderReview();
-  else if (route.name === "browse") renderBrowse();
-  else if (route.name === "stats") renderStats();
-  else renderDecks();
+function previewHtml(draft) {
+  if (draft.type === "cloze") {
+    const text = draft.clozeText || "{{c1::answer}}";
+    return {
+      front: renderCardHtml(renderCloze(text, 1, false)),
+      back: renderCardHtml(renderCloze(text, 1, true)),
+    };
+  }
+  return {
+    front: renderCardHtml(draft.front || "Front preview"),
+    back: renderCardHtml(draft.back || "Back preview"),
+  };
 }
 
-function closeModal() {
-  modalRoot.innerHTML = "";
+function renderAdd() {
+  if (route.noteId) {
+    const note = noteById(route.noteId);
+    if (note && addDraft.id !== note.id) {
+      addDraft = {
+        id: note.id,
+        deckId: note.deckId,
+        type: note.type,
+        front: note.front,
+        back: note.back,
+        extra: note.extra,
+        clozeText: note.clozeText,
+        tags: (note.tags || []).join(", "),
+      };
+    }
+  } else if (addDraft.id) {
+    addDraft = emptyDraft(addDraft.deckId);
+  }
+  const preview = previewHtml(addDraft);
+  const cloze = addDraft.type === "cloze";
+  app.innerHTML = `
+    <form id="note-form" class="add-grid">
+      <div>
+        <input type="hidden" name="id" value="${escapeAttr(addDraft.id)}">
+        <label>Deck
+          <select name="deckId">${state.decks.map((deck) => `<option value="${escapeAttr(deck.id)}" ${addDraft.deckId === deck.id ? "selected" : ""}>${escapeAttr(deck.name)}</option>`).join("")}</select>
+        </label>
+        <label>Type
+          <select name="type" id="note-type">
+            <option value="basic" ${addDraft.type === "basic" ? "selected" : ""}>Basic</option>
+            <option value="basic-reversed" ${addDraft.type === "basic-reversed" ? "selected" : ""}>Basic (and reversed)</option>
+            <option value="cloze" ${addDraft.type === "cloze" ? "selected" : ""}>Cloze</option>
+          </select>
+        </label>
+        <div id="basic-fields" ${cloze ? "hidden" : ""}>
+          <label>Front <textarea name="front">${escapeAttr(addDraft.front)}</textarea></label>
+          <label>Back <textarea name="back">${escapeAttr(addDraft.back)}</textarea></label>
+        </div>
+        <div id="cloze-fields" ${cloze ? "" : "hidden"}>
+          <label>Cloze text <textarea name="clozeText" placeholder="The capital is {{c1::Paris}}.">${escapeAttr(addDraft.clozeText)}</textarea></label>
+        </div>
+        <label>Extra <textarea name="extra">${escapeAttr(addDraft.extra)}</textarea></label>
+        <label>Tags <input name="tags" value="${escapeAttr(addDraft.tags)}"></label>
+        <div class="action-row">
+          <button class="btn" type="submit">${addDraft.id ? "Save" : "Add"}</button>
+        </div>
+      </div>
+      <div>
+        <div class="preview-label">Front preview</div>
+        <div class="add-preview" id="preview-front">${preview.front}</div>
+        <div class="preview-label">Back preview</div>
+        <div class="add-preview" id="preview-back">${preview.back}</div>
+      </div>
+    </form>
+  `;
 }
 
-function openModal(html) {
-  modalRoot.innerHTML = `<div class="modal-backdrop center" data-action="close-modal"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
-  const first = modalRoot.querySelector("input, textarea, select, button");
-  if (first) first.focus();
-}
-
-function deckOptionsForm(deck) {
+function renderOptions() {
+  const deck = deckById(route.deckId);
+  if (!deck) {
+    app.innerHTML = `<p class="empty">Deck not found. <a href="#decks">Back to decks</a></p>`;
+    return;
+  }
   const retention = Number(deck.desiredRetention || 0.9);
-  return `<h2>Deck options</h2>
+  app.innerHTML = `
+    <p><a href="#decks">← Decks</a></p>
+    <h1>Deck options</h1>
     <form id="deck-options-form">
       <input type="hidden" name="id" value="${escapeAttr(deck.id)}">
       <label>Name <input name="name" value="${escapeAttr(deck.name)}" required></label>
@@ -330,43 +411,39 @@ function deckOptionsForm(deck) {
       <p class="help">Current: <span id="retention-label">${Math.round(retention * 100)}%</span>. Default 90%.</p>
       <p class="warn-note" id="retention-warn" ${retention > 0.95 ? "" : "hidden"}>Retention above 95% sharply increases review load.</p>
       <label><input type="checkbox" name="burySiblings" ${state.settings.burySiblings ? "checked" : ""}> Bury sibling cards until tomorrow</label>
-      <div class="btn-row">
+      <div class="action-row">
         <button class="btn" type="submit">Save</button>
-        <button class="ghost" type="button" data-action="close-modal">Cancel</button>
+        <a class="btn secondary" href="#decks">Cancel</a>
       </div>
-    </form>`;
+    </form>
+  `;
 }
 
-function noteForm(note, deckId) {
-  const current = note || createNote({ deckId: deckId || state.decks[0]?.id, type: "basic" });
-  return `<h2>${note ? "Edit card" : "Add card"}</h2>
-    <form id="note-form">
-      <input type="hidden" name="id" value="${note ? escapeAttr(note.id) : ""}">
-      <label>Deck
-        <select name="deckId">${state.decks.map((deck) => `<option value="${escapeAttr(deck.id)}" ${current.deckId === deck.id ? "selected" : ""}>${escapeAttr(deck.name)}</option>`).join("")}</select>
-      </label>
-      <label>Type
-        <select name="type" id="note-type">
-          <option value="basic" ${current.type === "basic" ? "selected" : ""}>Basic</option>
-          <option value="basic-reversed" ${current.type === "basic-reversed" ? "selected" : ""}>Basic (and reversed)</option>
-          <option value="cloze" ${current.type === "cloze" ? "selected" : ""}>Cloze</option>
-        </select>
-      </label>
-      <div id="basic-fields" ${current.type === "cloze" ? "hidden" : ""}>
-        <label>Front <textarea name="front">${escapeAttr(current.front)}</textarea></label>
-        <label>Back <textarea name="back">${escapeAttr(current.back)}</textarea></label>
-      </div>
-      <div id="cloze-fields" ${current.type === "cloze" ? "" : "hidden"}>
-        <label>Cloze text <textarea name="clozeText" placeholder="The capital is {{c1::Paris}}.">${escapeAttr(current.clozeText)}</textarea></label>
-      </div>
-      <label>Extra note <textarea name="extra">${escapeAttr(current.extra)}</textarea></label>
-      <label>Tags <input name="tags" value="${escapeAttr((current.tags || []).join(", "))}"></label>
-      <p class="help">Markdown supported: **bold**, *italic*, lists, and images. HTML is sanitized.</p>
-      <div class="btn-row">
-        <button class="btn" type="submit">Save card</button>
-        <button class="ghost" type="button" data-action="close-modal">Cancel</button>
-      </div>
-    </form>`;
+function render() {
+  applyTheme();
+  closeMenus();
+  const studying = route.name === "study";
+  document.body.classList.toggle("studying", studying);
+  if (!studying) {
+    studyDock.hidden = true;
+    studyDock.innerHTML = "";
+  }
+  const nav = route.name === "study" || route.name === "options" ? "decks" : route.name;
+  setNav(nav);
+  if (route.name === "study") renderStudy();
+  else if (route.name === "browse") renderBrowse();
+  else if (route.name === "stats") renderStats();
+  else if (route.name === "add") renderAdd();
+  else if (route.name === "options") renderOptions();
+  else renderDecks();
+}
+
+function closeModal() {
+  modalRoot.innerHTML = "";
+}
+
+function openModal(html) {
+  modalRoot.innerHTML = `<div class="modal-backdrop" data-action="close-modal"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
 }
 
 function download(filename, text, type) {
@@ -395,10 +472,10 @@ async function importJson() {
   const incoming = parseBackup(await file.text());
   openModal(`<h2>Import JSON backup</h2>
     <p>Replace everything in this browser, or merge new decks and cards into the current collection?</p>
-    <div class="btn-row">
+    <div class="action-row">
       <button class="btn" type="button" data-action="import-replace">Replace</button>
-      <button class="ghost" type="button" data-action="import-merge">Merge</button>
-      <button class="ghost" type="button" data-action="close-modal">Cancel</button>
+      <button class="btn secondary" type="button" data-action="import-merge">Merge</button>
+      <button class="btn secondary" type="button" data-action="close-modal">Cancel</button>
     </div>`);
   modalRoot.dataset.pendingImport = JSON.stringify(incoming);
 }
@@ -410,25 +487,65 @@ async function importTable() {
   const deck = deckById(browse.deckId !== "all" ? browse.deckId : state.decks[0]?.id) || defaultDeck({ name: "Imported deck" });
   if (!state.decks.find((item) => item.id === deck.id)) state.decks.push(deck);
   importRowsIntoDeck(state, deck.id, rows);
-  persist(`Imported ${rows.length} rows into ${deck.name}`);
+  persist();
   render();
 }
 
-function saveNoteFromForm(form) {
+async function importFile() {
+  const file = await pickFile(".json,.tsv,.csv,application/json,text/csv");
+  if (!file) return;
+  const text = await file.text();
+  if (file.name.endsWith(".json") || text.trim().startsWith("{")) {
+    const incoming = parseBackup(text);
+    openModal(`<h2>Import JSON backup</h2>
+      <p>Replace everything in this browser, or merge new decks and cards into the current collection?</p>
+      <div class="action-row">
+        <button class="btn" type="button" data-action="import-replace">Replace</button>
+        <button class="btn secondary" type="button" data-action="import-merge">Merge</button>
+        <button class="btn secondary" type="button" data-action="close-modal">Cancel</button>
+      </div>`);
+    modalRoot.dataset.pendingImport = JSON.stringify(incoming);
+    return;
+  }
+  const rows = parseDeckTable(text);
+  const deck = deckById(state.decks[0]?.id) || defaultDeck({ name: "Imported deck" });
+  if (!state.decks.find((item) => item.id === deck.id)) state.decks.push(deck);
+  importRowsIntoDeck(state, deck.id, rows);
+  persist();
+  render();
+}
+
+function readAddForm(form) {
   const data = new FormData(form);
-  const id = String(data.get("id") || "");
-  const fields = {
-    deckId: String(data.get("deckId")),
-    type: String(data.get("type")),
+  addDraft = {
+    id: String(data.get("id") || ""),
+    deckId: String(data.get("deckId") || ""),
+    type: String(data.get("type") || "basic"),
     front: String(data.get("front") || ""),
     back: String(data.get("back") || ""),
     extra: String(data.get("extra") || ""),
     clozeText: String(data.get("clozeText") || ""),
     tags: String(data.get("tags") || ""),
   };
-  if (id) {
-    const note = noteById(id);
-    Object.assign(note, createNote({ ...note, ...fields, id }));
+}
+
+function refreshAddPreview() {
+  const form = document.getElementById("note-form");
+  if (!form) return;
+  readAddForm(form);
+  const preview = previewHtml(addDraft);
+  const front = document.getElementById("preview-front");
+  const back = document.getElementById("preview-back");
+  if (front) front.innerHTML = preview.front;
+  if (back) back.innerHTML = preview.back;
+}
+
+function saveNoteFromForm(form) {
+  readAddForm(form);
+  const fields = { ...addDraft, tags: addDraft.tags };
+  if (addDraft.id) {
+    const note = noteById(addDraft.id);
+    Object.assign(note, createNote({ ...note, ...fields, id: addDraft.id }));
     const nextCards = cardsForNote(note, state.cards);
     state.cards = state.cards.filter((card) => card.noteId !== note.id).concat(nextCards);
   } else {
@@ -436,9 +553,10 @@ function saveNoteFromForm(form) {
     state.notes.push(note);
     state.cards.push(...cardsForNote(note, [], new Date()));
   }
-  persist("Card saved in this browser · Export to back up or move devices");
-  closeModal();
-  render();
+  persist();
+  addDraft = emptyDraft(fields.deckId);
+  if (route.noteId) go("#browse");
+  else render();
 }
 
 function handleAction(action, el) {
@@ -447,25 +565,26 @@ function handleAction(action, el) {
     const deck = defaultDeck({ name: `Deck ${state.decks.length + 1}` });
     state.decks.push(deck);
     persist();
-    openModal(deckOptionsForm(deck));
-    render();
+    go(`#options/${encodeURIComponent(deck.id)}`);
   }
-  if (action === "options") openModal(deckOptionsForm(deckById(el.dataset.deck)));
-  if (action === "add-card") openModal(noteForm(null, el.dataset.deck || state.decks[0]?.id));
-  if (action === "edit-note") openModal(noteForm(noteById(el.dataset.note)));
+  if (action === "options") go(`#options/${encodeURIComponent(el.dataset.deck)}`);
+  if (action === "edit-note") go(`#add/${encodeURIComponent(el.dataset.note)}`);
   if (action === "edit-current") {
     const card = cardById(review.cardId);
-    if (card) openModal(noteForm(noteById(card.noteId)));
+    if (card) go(`#add/${encodeURIComponent(card.noteId)}`);
   }
   if (action === "reveal") {
     review.revealed = true;
     render();
   }
   if (action === "undo") {
+    const restoredId = state.undo?.card?.id || null;
     if (undoReview(state)) {
-      persist("Undid last review · Saved in this browser");
-      review.cardId = null;
-      render();
+      persist();
+      review.cardId = restoredId;
+      review.revealed = false;
+      if (route.name !== "study") go("#decks");
+      else render();
     }
   }
   if (action === "bury" && review.cardId) {
@@ -500,16 +619,15 @@ function handleAction(action, el) {
       render();
     }
   }
-  if (action === "export") {
-    download("tutor-flashcards-backup.json", JSON.stringify(exportBackup(state), null, 2), "application/json");
-  }
+  if (action === "export") download("tutor-flashcards-backup.json", JSON.stringify(exportBackup(state), null, 2), "application/json");
   if (action === "import-json") importJson().catch((error) => alert(error.message));
   if (action === "import-table") importTable().catch((error) => alert(error.message));
+  if (action === "import-file") importFile().catch((error) => alert(error.message));
   if (action === "import-replace" || action === "import-merge") {
     const incoming = JSON.parse(modalRoot.dataset.pendingImport || "null");
     if (!incoming) return;
     state = action === "import-replace" ? incoming : mergeBackup(state, incoming);
-    persist("Backup imported · Saved in this browser");
+    persist();
     closeModal();
     render();
   }
@@ -519,6 +637,12 @@ function handleAction(action, el) {
       persist();
       render();
     }
+  }
+  if (action === "toggle-dock-more") {
+    const menu = el.parentElement.querySelector(".menu");
+    const open = menu.hidden;
+    closeMenus();
+    menu.hidden = !open;
   }
 }
 
@@ -532,6 +656,7 @@ function rateCurrent(rating) {
 }
 
 document.addEventListener("click", (event) => {
+  if (!event.target.closest(".menu-wrap") && !event.target.closest(".dock-more")) closeMenus();
   const actionEl = event.target.closest("[data-action]");
   if (actionEl) {
     if (actionEl.classList.contains("modal-backdrop") && event.target !== actionEl) return;
@@ -539,6 +664,16 @@ document.addEventListener("click", (event) => {
   }
   const rateEl = event.target.closest("[data-rate]");
   if (rateEl) rateCurrent(Number(rateEl.dataset.rate));
+  const row = event.target.closest("tr[data-study]");
+  if (row && !event.target.closest("a, button")) go(`#study/${encodeURIComponent(row.dataset.study)}`);
+});
+
+moreBtn.addEventListener("click", (event) => {
+  event.stopPropagation();
+  const open = moreMenu.hidden;
+  closeMenus();
+  moreMenu.hidden = !open;
+  moreBtn.setAttribute("aria-expanded", String(open));
 });
 
 document.addEventListener("input", (event) => {
@@ -554,6 +689,7 @@ document.addEventListener("input", (event) => {
     if (label) label.textContent = `${Math.round(value * 100)}%`;
     if (warn) warn.hidden = value <= 0.95;
   }
+  if (event.target.closest("#note-form")) refreshAddPreview();
 });
 
 document.addEventListener("change", (event) => {
@@ -573,7 +709,9 @@ document.addEventListener("change", (event) => {
     const cloze = event.target.value === "cloze";
     document.getElementById("basic-fields").hidden = cloze;
     document.getElementById("cloze-fields").hidden = !cloze;
+    refreshAddPreview();
   }
+  if (event.target.closest("#note-form")) refreshAddPreview();
 });
 
 document.addEventListener("submit", (event) => {
@@ -591,22 +729,24 @@ document.addEventListener("submit", (event) => {
     deck.desiredRetention = Math.min(0.97, Math.max(0.8, Number(data.get("desiredRetention") || 0.9)));
     state.settings.burySiblings = Boolean(event.target.querySelector("[name=burySiblings]")?.checked);
     persist();
-    closeModal();
-    render();
+    go("#decks");
   }
 });
 
 document.addEventListener("keydown", (event) => {
   const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName);
-  if (event.key === "Escape") closeModal();
+  if (event.key === "Escape") {
+    closeModal();
+    closeMenus();
+  }
   if (typing) return;
-  if ((event.key === "z" || event.key === "Z") && (event.ctrlKey || event.metaKey || !event.ctrlKey)) {
-    if (route.name === "review") {
+  if (event.key === "z" || event.key === "Z") {
+    if (route.name === "study") {
       event.preventDefault();
       handleAction("undo");
     }
   }
-  if (route.name !== "review") return;
+  if (route.name !== "study") return;
   if (event.key === " " || event.key === "Enter") {
     event.preventDefault();
     if (!review.revealed) handleAction("reveal");
@@ -619,7 +759,7 @@ document.addEventListener("keydown", (event) => {
 
 window.addEventListener("hashchange", () => {
   route = parseRoute();
-  review = { deckId: route.deckId || null, cardId: null, revealed: false };
+  if (route.name === "study") review = { deckId: route.deckId || null, cardId: null, revealed: false };
   render();
 });
 
@@ -628,9 +768,7 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () 
   if ((state.settings.theme || "system") === "system") applyTheme();
 });
 
-if (state.loadError) {
-  saveStatus.textContent = "Previous save was unreadable, so a fresh local copy was started. Export often.";
-}
-
+if (!location.hash) history.replaceState(null, "", "#decks");
+route = parseRoute();
 persist();
 render();
