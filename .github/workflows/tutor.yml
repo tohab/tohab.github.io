@@ -42,4 +42,32 @@ jobs:
         run: python3 -m tutor_src.validators
       - name: Fail if committed published output is stale
         run: |
-          git diff --exit-code -- etc/tutor tutor
+          # HTML, SVG, CSS, and JS must match the rebuild exactly.
+          # WeasyPrint PDF bytes are not reproducible across machines, so
+          # compare page count and extracted text instead of the binary.
+          git diff --exit-code -- etc/tutor tutor ':!*.pdf'
+          python3 - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          def pdf_info(path: Path) -> tuple[int, str]:
+              info = subprocess.check_output(["pdfinfo", str(path)], text=True)
+              pages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
+              text = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)
+              collapsed = re.sub(r"\s+", " ", text).strip()
+              return pages, collapsed
+
+          committed = Path("/tmp/committed-method-book.pdf")
+          rebuilt = Path("etc/tutor/xaphoon/xaphoon-method-book.pdf")
+          committed.write_bytes(
+              subprocess.check_output(["git", "show", "HEAD:etc/tutor/xaphoon/xaphoon-method-book.pdf"])
+          )
+          old_pages, old_text = pdf_info(committed)
+          new_pages, new_text = pdf_info(rebuilt)
+          if old_pages != new_pages or old_text != new_text:
+              raise SystemExit(
+                  f"PDF content drifted: committed {old_pages} pages, rebuilt {new_pages} pages"
+              )
+          print(f"PDF page count and text match ({new_pages} pages)")
+          PY
