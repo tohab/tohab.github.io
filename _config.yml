@@ -274,6 +274,9 @@ exclude:
   - node_modules/
   - vendor
   - tutor_src/
+  # Flashcards unit tests stay in the repo; they must not ship with the site.
+  - "**/flashcards/tests/**"
+  - "**/*.test.mjs"
 keep_files:
   - CNAME
   - .nojekyll
@@ -657,20 +660,6 @@ third_party_libraries:
 # -----------------------------------------------------------------------------
 # Get external JSON data
 # -----------------------------------------------------------------------------
-
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
-jsonresume:
-  - basics
-  - work
-  - education
-  - publications
-  - projects
-  - volunteer
-  - awards
-  - certificates
-  - skills
-  - languages
-  - interests
-  - references
+# Published /resume/ renders _includes/resume_content.md. The al-folio sample
+# assets/json/resume.json (Albert Einstein) is unused and was removed.
+jekyll_get_json: []
