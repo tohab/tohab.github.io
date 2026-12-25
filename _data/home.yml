@@ -7,16 +7,10 @@ hero:
   last: Prasad
   zh: 卜天蓝
   line: I'm a writer, creator, and thinker navigating the 21st century.
+  note: I'm the founder of a political movement known as
+  note_link: Sapiens First
+  note_href: https://sapiensfirst.org
   caption: Berkeley, California
-
-now:
-  label: Now
-  big: [Sapiens, First.]
-  logo: home/sapiens-first-mark.png
-  line: I'm the founder of a political movement known as Sapiens First.
-  button: { text: sapiensfirst.org, url: "https://www.sapiensfirst.org" }
-  post: 2026-05-22-founding-sapiens-first
-  post_label: Read the founding essay
 
 essays:
   label: Writing
@@ -63,9 +57,3 @@ play:
     url: /etc/games/
     go: Play
     images: [conway-life, fractal-mouse-generator, ragdoll-playground]
-
-elsewhere:
-  label: Elsewhere
-  title: Stay in touch
-  line: New essays go out on Substack. The rest of my links are just below.
-  button: { text: Get new essays, url: "https://sapiensfirst.substack.com/subscribe?simple=true" }
