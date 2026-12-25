@@ -21,7 +21,6 @@ const storageAdapter = createLocalStorageAdapter();
 const app = document.getElementById("app");
 const modalRoot = document.getElementById("modal-root");
 const studyDock = document.getElementById("study-dock");
-const themeToggle = document.getElementById("theme-toggle");
 const moreBtn = document.getElementById("more-btn");
 const moreMenu = document.getElementById("more-menu");
 
@@ -70,20 +69,11 @@ function persist() {
 }
 
 function applyTheme() {
-  const setting = state.settings.theme || "system";
+  const stored = localStorage.getItem("theme");
+  const setting = stored === "dark" || stored === "light" ? stored : state.settings.theme || "system";
   const dark = setting === "dark" || (setting === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.themeSetting = setting;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  themeToggle.textContent = dark ? "☾" : "☀";
-  themeToggle.setAttribute("aria-label", `Theme: ${setting}`);
-}
-
-function cycleTheme() {
-  const order = ["system", "light", "dark"];
-  const current = state.settings.theme || "system";
-  state.settings.theme = order[(order.indexOf(current) + 1) % order.length];
-  persist();
-  applyTheme();
 }
 
 function deckById(id) {
@@ -763,9 +753,11 @@ window.addEventListener("hashchange", () => {
   render();
 });
 
-themeToggle.addEventListener("click", cycleTheme);
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   if ((state.settings.theme || "system") === "system") applyTheme();
+});
+document.getElementById("light-toggle")?.addEventListener("click", () => {
+  window.setTimeout(applyTheme, 0);
 });
 
 if (!location.hash) history.replaceState(null, "", "#decks");

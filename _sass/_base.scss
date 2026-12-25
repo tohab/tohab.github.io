@@ -433,6 +433,22 @@ ol ol ol {
   text-align: center;
 }
 
+.navbar .dropdown-menu .dropdown-item:hover,
+.navbar .dropdown-menu .dropdown-item:focus,
+.navbar .dropdown-menu .dropdown-item.active,
+.navbar .dropdown-menu .dropdown-item:active {
+  background-color: #b80000 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .navbar .dropdown-menu .dropdown-item:hover,
+html[data-theme="dark"] .navbar .dropdown-menu .dropdown-item:focus,
+html[data-theme="dark"] .navbar .dropdown-menu .dropdown-item.active,
+html[data-theme="dark"] .navbar .dropdown-menu .dropdown-item:active {
+  background-color: #ff3636 !important;
+  color: #ffffff !important;
+}
+
 .navbar-nav .nav-link {
   text-transform: none;
 }
@@ -1219,12 +1235,14 @@ progress::-moz-progress-bar {
   }
 
   .dropdown-item.active,
-  .dropdown-item:active {
-    background-color: var(--global-hover-color);
-    color: var(--global-hover-text-color) !important;
+  .dropdown-item:active,
+  .dropdown-item:hover,
+  .dropdown-item:focus {
+    background-color: #ff3636 !important;
+    color: #ffffff !important;
 
     &:hover {
-      color: var(--global-hover-text-color);
+      color: #ffffff !important;
     }
   }
 }
