@@ -13,7 +13,7 @@ focus:
   - "Hear clave-side orientation and displacement against fixed feet"
   - "Lock 4 against 3 in a binary grid (dotted eighths over quarters)"
   - "Comp and phrase on the horn with clave awareness"
-lead: "Same Ghana, different grid. Ewe and Ga musicians also run their timelines in a duple 16-pulse frame. This chapter gives you three of them, each documented: the Gahu bell, the Kpanlogo bell (son clave's identical twin) and an offbeat Borborbor figure. Then you'll morph the 12/8 bell into 4/4 without losing the thread."
+lead: "Ghana keeps the region and changes the grid. Ewe and Ga musicians also run timelines in a duple 16-pulse frame. You get three documented ones: the Gahu bell, the Kpanlogo bell (son clave's identical twin), and an offbeat Borborbor figure. Then morph the 12/8 bell into 4/4 without losing the thread."
 sections:
   - "Three ensembles, three bells"
   - "Gahu: the five-stroke Ewe bell"
@@ -145,7 +145,7 @@ Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 Wikipedia's "Bell pattern" article lists **two duple figures as used in Kpanlogo and Borborbor**: Pattern 3 (the son-clave figure above) and Pattern 5. From the article's audio file, **Pattern 5 sounds on pulses 7, 11 and 15**: three offbeat strokes, on the "&" of beats 2, 3 and 4.
 
 :::trap
-The source groups Kpanlogo and Borborbor together for these two patterns. It doesn't say which piece uses which, or how they combine. So I'm not claiming "the Borborbor bell is Pattern 5". Treat both as **documented figures in the Borborbor and Kpanlogo world**, and let the recordings (see Listening) decide what you hear.
+The source groups Kpanlogo and Borborbor together for these two patterns, but it doesn't say which piece uses which, or how they combine. I'm not claiming "the Borborbor bell is Pattern 5". Treat both as **documented figures in the Borborbor and Kpanlogo world**, and let the recordings (see Listening) decide what you hear.
 :::
 
 :::tubs title="Pattern 5 offbeat figure over son-clave bell" pulses=16

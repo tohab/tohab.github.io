@@ -12,7 +12,7 @@ focus:
   - "Hit three cross-pulse checkpoints: 3:2, 4:3, 3:8"
   - "Execute explicit modulation cues, including the ternary-to-binary flip from Soko to Kuku"
   - "Improvise on the horn with a section-by-section roadmap"
-lead: "Everything you've built, in one take. The beat never changes. The bell, the subdivision and the tradition do. You'll perform it twice: once body-only to prove the transitions, once with a recorded body track and a live horn."
+lead: "Put everything you've built into one take. The beat stays put while the bell, subdivision, and tradition change. Perform it twice: body-only first, then horn over a recorded body track."
 sections:
   - "The plan at a glance"
   - "A · Ewe Agbadza bell"
@@ -36,7 +36,7 @@ status: first-edition-draft
 
 # Capstone: Five-Minute Cross-Tradition Improvisation Suite
 
-**One beat, five minutes, three traditions.** At beat = 100, a 4-beat bar lasts 2.4 seconds, so 25 bars is a minute. The form below adds up to exactly **125 bars = 5:00**. Each section names the tradition it borrows from, and every transition has a cue you can hear.
+Hold one beat for five minutes across three traditions. At beat = 100, a 4-beat bar lasts 2.4 seconds, so 25 bars make a minute. The form adds up to exactly **125 bars = 5:00**. Each section names its tradition, and every transition has a cue you can hear.
 
 ## The plan at a glance
 
@@ -231,7 +231,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 ## F · Modulation cue: Soko to Kuku
 
-**Two bars, beat unchanged.** Bar 101 = the last Soko kenkeni bar (3 per beat). Bar 102 = the first Kuku kenkeni bar (4 per beat). The feet never stop. The cue is your voice saying "four" on beat 4 of bar 101.
+Keep the beat unchanged for two bars. Bar 101 is the last Soko kenkeni bar (3 per beat). Bar 102 is the first Kuku kenkeni bar (4 per beat). The feet never stop. Cue the flip by saying "four" on beat 4 of bar 101.
 
 :::tubs title="F1: last Soko bar (ternary)" pulses=12
 ```text

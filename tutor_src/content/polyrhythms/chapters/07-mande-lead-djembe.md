@@ -13,7 +13,7 @@ focus:
   - "Execute a documented call signal and an échauffement build"
   - "Nest ternary lead phrasing inside a binary-leaning accompaniment"
   - "Build horn solos that enter on the signal and resolve onto the sangban anchor"
-lead: "The lead djembe is Mandé drumming's improviser, signal-giver and dance partner. This chapter gives you its frame: Manjanin's measured swing, the fast Soli groove, and the signal and échauffement that shape a performance. Then you'll build a horn solo the way a lead djembe builds one."
+lead: "The lead djembe is Mandé drumming's improviser, signal-giver, and dance partner. This chapter gives you its frame: Manjanin's measured swing, the fast Soli groove, and the signal and échauffement that shape a performance. Then build a horn solo the way a lead djembe builds one."
 sections:
   - "Manjanin: the piece Polak measured"
   - "Meter discipline: fast Soli and slow Soli"
@@ -35,11 +35,11 @@ status: first-edition-draft
 
 # Mandé Lead Djembe and Swing: Manjanin, Soli, and Signals
 
-In Ch 3 the dununs built the melody. Now step into the **lead djembe's** shoes. The lead gives the signal, drives the échauffement, talks to the dancers and solos over a groove whose swing is **measurably structural**. You'll treat your horn as that lead voice.
+In Ch 3 the dununs built the melody. Now step into the **lead djembe's** shoes. The lead gives the signal, drives the échauffement, talks to the dancers, and solos over a groove whose swing is **measurably structural**. Treat your horn as that lead voice.
 
 ## Manjanin: the piece Polak measured
 
-Rainer Polak's study (Music Theory Online 16.4, 2010) is the anchor:
+Rainer Polak's study (Music Theory Online 16.4, 2010) is the anchor.
 
 - **Names:** manjanin, also menjani, mendiani or bundiani.
 - **Meter:** a **ternary 4-beat/12-pulse** cycle (usually notated 12/8).
@@ -139,7 +139,7 @@ Count: `1 . . 2 . . 3 . . 4 . .`
 
 ## Signals, breaks and échauffement
 
-Lead djembe players start, stop and steer the ensemble with **calls (signals)**. A published community arrangement of **Kuku** (The Smith/Vitae, in the Mamady Keïta teaching lineage) gives a 4/4 signal `o.OO.O.OO.SSS...` (tones and slaps), a break that the dunun and djembes play in unison, and an **échauffement** ("heating up"): a dense slap roll `OOSSSSSSSSSSSSSS` repeated several times before the signal to end.
+Lead djembe players start, stop, and steer the ensemble with **calls (signals)**. A published community arrangement of **Kuku** (The Smith/Vitae, in the Mamady Keïta teaching lineage) gives a 4/4 signal `o.OO.O.OO.SSS...` (tones and slaps), a break that the dunun and djembes play in unison, and an **échauffement** ("heating up"): a dense slap roll `OOSSSSSSSSSSSSSS` repeated several times before the signal to end.
 
 :::tubs title="Signal and échauffement cell on the body (4/4)" pulses=16
 ```text

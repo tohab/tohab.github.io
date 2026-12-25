@@ -12,7 +12,7 @@ focus:
   - "Contrast the standard bell with 6/8 clave without treating either tradition as derived from the other"
   - "Map Afro Blue's 3:2 and Coltrane's 2:3 onto the body, conceptually"
   - "Move one 6/8 horn motif across Ewe bell, Adowa frame and Afro-6/8 jazz feel"
-lead: "The same 12-pulse world sounds in Akan funeral music, Cuban Lucumí and Abakuá ceremonies, and some of the most famous jazz of the 1960s. This chapter keeps each one rooted in its own tradition and practices the shared rhythmic grammar, not a family tree."
+lead: "The same 12-pulse world sounds in Akan funeral music, Cuban Lucumí and Abakuá ceremonies, and some of the most famous jazz of the 1960s. Keep each one rooted in its own tradition, and practice the shared rhythmic grammar rather than a family tree."
 sections:
   - "Adowa: context and what's verified"
   - "Anku's frame: regulative beat and set orientation"
@@ -173,7 +173,7 @@ Switch between standard bell and 6/8 clave every 4 cycles **without the feet not
 
 ## Jazz bridge: Afro Blue and Footprints (conceptual)
 
-This section is about **rhythm only**. No melodies, chords or transcriptions are given.
+This section is about **rhythm only**. No melodies, chords, or transcriptions are given.
 
 - **Afro Blue** (Mongo Santamaría, first recorded 1959 with Cal Tjader's group) is described as the first jazz standard built on a typical African **3:2 cross-rhythm**: the bass plays six cross-beats per 12/8 measure against four main beats. **John Coltrane's** 1963 recordings (with Elvin Jones) put it in 3/4 with **2 cross-beats per measure (2:3)**.
 - **Footprints** (Wayne Shorter, on *Adam's Apple*, 1966, and Miles Davis's *Miles Smiles*, 1967) is often written in 3/4 or 6/8 but isn't a jazz waltz: the feel moves between simple and compound groupings. The *Miles Smiles* recording explores 12/8 against 4/4.

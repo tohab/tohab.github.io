@@ -12,7 +12,7 @@ focus:
   - "Lock 4:3 between hands and feet without a click"
   - "Displace three- and four-pulse cells by one pulse at a time"
   - "Turn tonal speech rhythm (dùndún idea) into horn phrasing"
-lead: "Same seven strokes as last chapter, but a new home and new names. In Yorùbá music the bell rhythm is konkonkolo, and the drums around it talk. This chapter flips meters on the same bell until 12/8 and 6/4 feel like two views of one object."
+lead: "The same seven strokes land in a new home with new names. In Yorùbá music the bell rhythm is konkonkolo, and the drums around it talk. Flip meters on that bell until 12/8 and 6/4 feel like two views of one object."
 sections:
   - "The Yorùbá frame: names and roles"
   - "A note on orientation (what is and isn't verified)"
@@ -35,7 +35,7 @@ status: first-edition-draft
 
 # Konkonkolo: One Bell, Two Meters (Yorùbá 12/8)
 
-Last chapter the gankogui taught you to steer by the bell. Now take the same seven strokes into a Yorùbá setting, where the bell rhythm has its own onomatopoeic name and the drums carry **speech**. The skill this week is **meter as a choice of listening**: 12/8 and 6/4 at the same time, then 4 against 3, then cells that slide one pulse at a time.
+Last chapter the gankogui taught you to steer by the bell. Take those same seven strokes into a Yorùbá setting, where the bell rhythm has its own onomatopoeic name and the drums carry **speech**. This week's skill is **meter as a choice of listening**: hold 12/8 and 6/4 at once, then 4 against 3, then slide cells one pulse at a time.
 
 ## The Yorùbá frame: names and roles
 
@@ -52,10 +52,10 @@ Last chapter the gankogui taught you to steer by the bell. Now take the same sev
 
 ## A note on orientation (what is and isn't verified)
 
-You may have read that "the Yorùbá start the bell on a different stroke than the Ewe." Here's what I could and couldn't confirm:
+You may have read that "the Yorùbá start the bell on a different stroke than the Ewe." Here is what I could and couldn't confirm:
 
 - **Verified:** A. M. Jones noticed in 1959 that different communities **phrase and accent** the pattern differently, and he pointed to its **rotations** (cited by Agawu). Kubik's rotated variant, the same attack points shifted against the main beats, is used **east of the Niger** (Igbo and Benue-Congo speakers). Yorùbá country is west of it. Wikipedia's audio file for that variant (triple Pattern 3) puts its onsets on pulses **1, 3, 5, 7, 8, 10, 12**: the same 2-2-2-1-2-2-1 intervals, entered at a different point.
-- **Not verified:** a fixed rule giving the Yorùbá a different starting pulse. So this chapter keeps the Ch 1 alignment (onsets 1-3-5-6-8-10-12) and trains **phrasing and rotation as listening skills** rather than claiming a regional "start".
+- **Not verified:** a fixed rule giving the Yorùbá a different starting pulse. This chapter keeps the Ch 1 alignment (onsets 1-3-5-6-8-10-12) and trains **phrasing and rotation as listening skills**, rather than claiming a regional "start".
 
 ## The 7-stroke konkonkolo on agogo
 
@@ -90,7 +90,7 @@ Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses bet
 
 ## Layer 2: sèkèrè translation
 
-The agogo-and-sèkèrè pairing is documented, but I couldn't verify a pulse-exact sèkèrè part. So this is a **training translation**, not a transcription: down on the six-feel, up in between. It's a texture that keeps all 12 pulses audible.
+The agogo-and-sèkèrè pairing is documented, but I couldn't verify a pulse-exact sèkèrè part. This is a **training translation**, not a transcription: down on the six-feel, up in between. It keeps all 12 pulses audible.
 
 :::tubs title="Sèkèrè training layer (not a transcription)" pulses=12
 ```text
@@ -122,7 +122,7 @@ Sèkèrè: `D u D u D u D u D u D u` (D = down)
 
 ## The flip: 12/8 and 6/4
 
-**Same 12 pulses, same bell, two bar-lines.** In 12/8 the pulses group in threes (four beats). In 6/4 they group in twos (six beats). Notated as a 6/4 bar the bell is **quarter, quarter, eighth, quarter, quarter, quarter, eighth**: the long-long-short shape made visible.
+The same 12 pulses and the same bell can take two bar-lines. In 12/8 the pulses group in threes (four beats), while in 6/4 they group in twos (six beats). Notated as a 6/4 bar, the bell is **quarter, quarter, eighth, quarter, quarter, quarter, eighth**, which makes the long-long-short shape visible.
 
 :::notation title="Konkonkolo re-barred in 6/4" meter=6/4
 ```abc
@@ -239,7 +239,7 @@ Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses bet
 
 ## Displacement: the pulse-shift ladder
 
-Take a cell and slide it one pulse later per round while the bell holds still. Your sax brain knows this as rhythmic displacement. Here the bell tells you exactly where you landed.
+Take a cell and slide it one pulse later on each round, while the bell holds still. Your sax brain knows this as rhythmic displacement. Here the bell tells you exactly where you landed.
 
 :::tubs title="Four-feel claps shifted by 0, 1, 2 pulses" pulses=12
 ```text
@@ -308,7 +308,7 @@ Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses bet
 
 ## Horn transfer: talking-drum phrasing
 
-Yorùbá is a tonal language, and dùndún players make the drum speak by matching pitch contour and syllable rhythm. Don't fake Yorùbá sentences. Borrow the **principle** instead.
+Yorùbá is a tonal language, and dùndún players make the drum speak by matching pitch contour to syllable rhythm. Don't fake Yorùbá sentences. Borrow the **principle** instead.
 
 :::practice title="Speech-to-horn" minutes=6
 1. **Contour calls:** pick three pitches (low, mid, high) for a minor-pentatonic cell. Speak a short English phrase with exaggerated pitch contour, then play its rhythm and contour on the horn. Fit it so it starts and ends on bell strokes.

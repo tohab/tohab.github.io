@@ -12,7 +12,7 @@ focus:
   - "Keep two interlocking omele-style ostinati and hear their composite (the gúdúgúdú principle)"
   - "Switch between slow-woro 2:3 and the fast-woro 12/8 timeline"
   - "Lead over a cycling support without breaking it"
-lead: "Dùndún players make drums speak because Yorùbá is a tonal language. Pitch changes meaning, so a drum that bends pitch can carry words. You won't fake Yorùbá sentences here. You'll take the principle, three relative pitch levels riding on rhythm, and build a lead–support conversation on your body and your horn."
+lead: "Dùndún players make drums speak because Yorùbá is a tonal language, and pitch changes meaning. A drum that bends pitch can carry words. You won't fake Yorùbá sentences here. Take three relative pitch levels riding on rhythm, and build a lead–support conversation on your body and your horn."
 sections:
   - "The dùndún family"
   - "Spellings and what I couldn't verify"
@@ -34,7 +34,7 @@ status: first-edition-draft
 
 # Yorùbá Dùndún: Speech-Tone Phrasing and Lead–Support Dialogue
 
-Ch 2 gave you the konkonkolo bell and the 12/8–6/4 flip. This chapter is about the **drums that talk**. Yorùbá speech has **three pitch levels (high, mid, low)**, and one word can mean different things depending on its tones. Dùndún drums can imitate those tones *and the glides between them*, so a skilled player can literally speak. Your job: borrow the **mechanism**, not the words.
+Ch 2 gave you the konkonkolo bell and the 12/8–6/4 flip. This chapter is about the **drums that talk**. Yorùbá speech has **three pitch levels (high, mid, low)**, and one word can mean different things depending on its tones. Dùndún drums can imitate those tones *and the glides between them*, so a skilled player can literally speak. Borrow the **mechanism**, not the words.
 
 ## The dùndún family
 
