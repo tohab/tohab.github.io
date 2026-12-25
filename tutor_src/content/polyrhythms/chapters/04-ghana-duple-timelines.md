@@ -13,7 +13,7 @@ focus:
   - "Hear clave-side orientation and displacement against fixed feet"
   - "Lock 4 against 3 in a binary grid (dotted eighths over quarters)"
   - "Comp and phrase on the horn with clave awareness"
-lead: "Same Ghana, different grid. Ewe and Ga musicians also run timelines in a duple 16-pulse frame. You get three documented ones: the Gahu bell, the Kpanlogo bell (son clave's identical twin), and an offbeat Borborbor figure. Then morph the 12/8 bell into 4/4 without losing the thread."
+lead: "Ghana keeps the region and changes the grid. Ewe and Ga musicians also run timelines in a duple 16-pulse frame. You get three documented ones: the Gahu bell, the Kpanlogo bell (son clave's identical twin), and an offbeat Borborbor figure. Then morph the 12/8 bell into 4/4 without losing the thread."
 sections:
   - "Three ensembles, three bells"
   - "Gahu: the five-stroke Ewe bell"

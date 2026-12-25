@@ -12,7 +12,7 @@ focus:
   - "Keep two interlocking omele-style ostinati and hear their composite (the gúdúgúdú principle)"
   - "Switch between slow-woro 2:3 and the fast-woro 12/8 timeline"
   - "Lead over a cycling support without breaking it"
-lead: "Dùndún players make drums speak because Yorùbá is a tonal language, and pitch changes meaning. A drum that bends pitch can carry words. You won't fake Yorùbá sentences here. Take the principle of three relative pitch levels riding on rhythm, and build a lead–support conversation on your body and your horn."
+lead: "Dùndún players make drums speak because Yorùbá is a tonal language, and pitch changes meaning. A drum that bends pitch can carry words. You won't fake Yorùbá sentences here. Take three relative pitch levels riding on rhythm, and build a lead–support conversation on your body and your horn."
 sections:
   - "The dùndún family"
   - "Spellings and what I couldn't verify"

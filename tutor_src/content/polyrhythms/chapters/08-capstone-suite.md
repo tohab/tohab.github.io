@@ -12,7 +12,7 @@ focus:
   - "Hit three cross-pulse checkpoints: 3:2, 4:3, 3:8"
   - "Execute explicit modulation cues, including the ternary-to-binary flip from Soko to Kuku"
   - "Improvise on the horn with a section-by-section roadmap"
-lead: "Everything you've built, in one take. The beat never changes. The bell, the subdivision and the tradition do. Perform it twice: once body-only to prove the transitions, once with a recorded body track and a live horn."
+lead: "Put everything you've built into one take. The beat stays put while the bell, subdivision, and tradition change. Perform it twice: body-only first, then horn over a recorded body track."
 sections:
   - "The plan at a glance"
   - "A · Ewe Agbadza bell"
