@@ -1,0 +1,45 @@
+name: Tutor books
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "tutor_src/**"
+      - "etc/tutor/**"
+      - "tutor/**"
+      - ".github/workflows/tutor.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "tutor_src/**"
+      - "etc/tutor/**"
+      - "tutor/**"
+      - ".github/workflows/tutor.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tutor:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install LilyPond, WeasyPrint, and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lilypond weasyprint poppler-utils python3-yaml
+          python3 -c "import weasyprint, yaml; print('weasyprint', weasyprint.__version__)"
+          lilypond --version | head -1
+      - name: Unit tests
+        run: python3 -m unittest discover -s tutor_src/tests -v
+      - name: Build tutor books
+        run: python3 tutor_src/build.py
+      - name: Validate content and published links
+        run: python3 -m tutor_src.validators
+      - name: Fail if committed published output is stale
+        run: |
+          git diff --exit-code -- etc/tutor tutor
