@@ -51,23 +51,49 @@ jobs:
           import subprocess
           from pathlib import Path
 
+          import yaml
+
+          titles = set()
+          for book_yaml in Path("tutor_src/content").glob("*/book.yaml"):
+              book = yaml.safe_load(book_yaml.read_text(encoding="utf-8"))
+              titles.add(book["title"])
+              for chapter in book.get("chapters") or []:
+                  titles.add(chapter["title"])
+
           def pdf_info(path: Path) -> tuple[int, str]:
               info = subprocess.check_output(["pdfinfo", str(path)], text=True)
               pages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
-              text = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)
-              collapsed = re.sub(r"\s+", " ", text).strip()
+              text = subprocess.check_output(["pdftotext", str(path), "-"], text=True)
+              # Running headers and page numbers move when WeasyPrint pagination
+              # differs across machines. Page count is checked separately.
+              lines = []
+              for line in text.splitlines():
+                  stripped = line.strip()
+                  if not stripped or re.fullmatch(r"\d+", stripped) or stripped in titles:
+                      continue
+                  lines.append(stripped)
+              collapsed = re.sub(r"\s+", " ", " ".join(lines)).strip()
               return pages, collapsed
 
-          committed = Path("/tmp/committed-method-book.pdf")
-          rebuilt = Path("etc/tutor/xaphoon/xaphoon-method-book.pdf")
-          committed.write_bytes(
-              subprocess.check_output(["git", "show", "HEAD:etc/tutor/xaphoon/xaphoon-method-book.pdf"])
-          )
-          old_pages, old_text = pdf_info(committed)
-          new_pages, new_text = pdf_info(rebuilt)
-          if old_pages != new_pages or old_text != new_text:
-              raise SystemExit(
-                  f"PDF content drifted: committed {old_pages} pages, rebuilt {new_pages} pages"
+          pdfs = sorted(Path("etc/tutor").glob("*/*.pdf"))
+          if not pdfs:
+              raise SystemExit("no published tutor PDFs found")
+          for rebuilt in pdfs:
+              committed = Path("/tmp") / f"committed-{rebuilt.parent.name}.pdf"
+              committed.write_bytes(
+                  subprocess.check_output(["git", "show", f"HEAD:{rebuilt.as_posix()}"])
               )
-          print(f"PDF page count and text match ({new_pages} pages)")
+              old_pages, old_text = pdf_info(committed)
+              new_pages, new_text = pdf_info(rebuilt)
+              if old_pages != new_pages or old_text != new_text:
+                  if old_text != new_text:
+                      limit = min(len(old_text), len(new_text))
+                      index = next((i for i in range(limit) if old_text[i] != new_text[i]), limit)
+                      print(f"{rebuilt}: text differs at character {index}")
+                      print("committed:", old_text[max(0, index - 80): index + 120])
+                      print("rebuilt:  ", new_text[max(0, index - 80): index + 120])
+                  raise SystemExit(
+                      f"{rebuilt}: PDF content drifted: committed {old_pages} pages, rebuilt {new_pages} pages"
+                  )
+              print(f"{rebuilt}: PDF page count and text match ({new_pages} pages)")
           PY

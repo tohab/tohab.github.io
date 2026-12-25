@@ -20,6 +20,8 @@ sections:
     label: Songs
   - id: practice
     label: Practice
+  - id: challenges
+    label: Challenges
 ---
 
 ## One hole at a time, G4 down to C4 {#descent}
@@ -230,4 +232,34 @@ tempos: ♩=60 | ♩=72 | ♩=88
 - 8 min — Amazing Grace in F, then Loch Lomond in F.
 - 4 min — G-major Amazing Grace excerpt, reading the signature.
 note: If the pinky fatigues, stop. A tired hole 9 is an open hole.
+:::
+
+
+## Optional challenges {#challenges}
+
+
+These are optional. They do not introduce new fingerings. Chapter 2 adds [[F4 · 123456---]], [[E4 · 1234567--]], [[D4 · 12345678-]], [[C4 · 123456789]], the half-hole [[C#4 · 12345678|]] and [[Eb4 · 1234567-9]].
+
+
+:::try_this
+**Challenge 1 · Low-register leaps.** Slur the leaps below at ♩=80. Each leap lands on C4 or D4 from above. Pass when C4 never jumps to its twelfth, and the half-hole C♯4 is the same pitch on every return.
+:::
+
+
+:::score slug=ch2-challenge-low-leaps title="Chapter 2 challenge · low-register leaps"
+```abc
+X:1
+T:Low Register Leaps
+M:4/4
+L:1/8
+Q:1/4=80
+K:C
+G2 C2 A2 D2| B2 C2 c2 ^C2| D2 G2 C2 E2| _E2 D2 C4|
+A2 C2 B2 D2| c2 ^C2 D2 C2| G2 E2 C2 D2| C8|
+```
+:::
+
+
+:::try_this
+**Challenge 2 · Amazing Grace in F, subtone verse.** Play Amazing Grace in F once at a full tone, then again with the first phrase in subtone, opening to mezzo-forte on the phrase "was blind, but now I see". Pass when the crescendo does not go sharp and C4 stays sealed at the softest point.
 :::

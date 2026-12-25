@@ -22,6 +22,8 @@ sections:
     label: Etudes
   - id: practice
     label: Practice
+  - id: challenges
+    label: Challenges
 ---
 
 ## What actually changes from saxophone {#transfer}
@@ -231,4 +233,34 @@ tempos: ♩=66 | ♩=80 | ♩=96
 - 8 min — one etude slowly, then the swing riff with accents.
 - 4 min — Dorian walk from memory, tuner on the stand.
 note: Stop while the seal is still honest. Tired fingers leak first.
+:::
+
+
+## Optional challenges {#challenges}
+
+
+These are optional. They do not introduce new fingerings. Chapter 1 covers [[G4 · 12345----]], [[A4 · 1234-----]], [[Bb4 · 123------]], the cross-fingering [[B4 · 12-45----]], [[C5 · 12-------]] and [[D5 · 1--------]].
+
+
+:::try_this
+**Challenge 1 · B4 cross-fingering, displaced accents.** Play the line below at ♩=96, then ♩=112. Accent the second eighth of beats 2 and 4, so the accent lands off the beat. The accents are not printed; place them yourself. Pass when B4 speaks with no grace-note blip from a late hole 4 or 5, and the accents do not pull the pulse.
+:::
+
+
+:::score slug=ch1-challenge-b4-accents title="Chapter 1 challenge · B4 with displaced accents"
+```abc
+X:1
+T:B4 Displaced Accents
+M:4/4
+L:1/8
+Q:1/4=96
+K:G
+G2 A2 B2 c2| d2 c2 B2 A2| G2 B2 d2 c2| B2 A2 G4|
+A2 B2 c2 d2| c2 B2 A2 G2| B2 c2 B2 A2| G8|
+```
+:::
+
+
+:::try_this
+**Challenge 2 · Dorian walk, pp, from memory.** Play the Chapter 1 Dorian walk from memory at ♩=72, entirely at **pp**, without letting G4 or A4 go airy. Then play it again at **ff** and compare the pitch of B♭4 on a tuner. Pass when B♭4 stays within a few cents between the two dynamics and no note drops out at pp.
 :::

@@ -29,51 +29,64 @@ chapters:
   range: C4–F5
   workout: 30 min
   focus: thumb hole 2, sharps, pentatonics, minor scales
-planned:
-- number: 4
+- id: chapter-4
+  number: 4
   title: Sharp Keys, Minor Colors & Accidental Agility
+  file: chapters/04-sharp-keys.md
+  range: C4–F5
+  workout: 30 min
   focus: F#4, G#4, C#5, multi-key reading
-  songs:
-  - Greensleeves — minor with sharp accidentals; planned chords Em, D, C, B7
-  - Auld Lang Syne — sharp-key fluency in G / D / A; planned chords G, C, D7, Em
-- number: 5
+- id: chapter-5
+  number: 5
   title: Upper-Register Overblow & Hole-1 Vent
-  focus: F#5–B5+, hole 1 as register vent, legato breath
-  songs:
-  - Shenandoah — upper-register phrasing and long-breath legato
-  - Auld Lang Syne — intonation across the break into the overblow
-- number: 6
+  file: chapters/05-overblow.md
+  range: C4–B5
+  workout: 30 min
+  focus: F#5–B5, hole 1 as register vent, legato breath
+- id: chapter-6
+  number: 6
   title: Full Chromatic Fluency & Cross-Finger Timing
+  file: chapters/06-chromatic.md
+  range: C4–B5
+  workout: 30 min
   focus: every accidental C4–F5 at tempo, clean cross-fingers
-  songs:
-  - Greensleeves — continued accidental agility in minor
-- number: 7
+- id: chapter-7
+  number: 7
   title: Blues, Swing Changes & Lead-Sheet Reading
+  file: chapters/07-blues.md
+  range: C4–B5
+  workout: 30 min
   focus: concert-C lead sheets, ii–V shapes, swing 8ths
-  songs:
-  - Play-by-ear shelf continues; no copyrighted heads engraved
-- number: 8
+- id: chapter-8
+  number: 8
   title: Two-Octave Compass & Performance Studies
+  file: chapters/08-two-octave-recital.md
+  range: C4–C6
+  workout: 30–35 min
   focus: upper register through C6, phrasing, recital studies
-  songs:
-  - Shenandoah — full upper-register arc and breath control
 cover:
   kicker: Standard C Xaphoon
   title: Standard C Xaphoon
   subtitle: For Experienced Saxophonists
   deck: Concert pitch · treble clef · open holes · no octave key
-  edition: Chapters 1–3 · Chapters 4–8 planned
-  blurb: Left-hand seal, low-register subtone, the thumb-hole break, and multi-key
-    fluency through F5.
+  edition: Chapters 1–8 · upper register included · Ch 1–3 challenges added
+  blurb: Left-hand seal, low-register subtone, the thumb-hole break, sharp-key agility,
+    upper-register overblow through C6, chromatic fluency, blues reading, and two-octave
+    recital studies.
   cite: Fingerings checked against the official chart at xaphoon.com
-  songs: 'Public-domain songs inside: Amazing Grace, Loch Lomond, and the first strain
-    of Danny Boy.'
+  songs: 'Public-domain songs inside: Amazing Grace, Loch Lomond, Danny Boy, Greensleeves,
+    Auld Lang Syne, Shenandoah, and Wayfaring Stranger.'
   toc:
   - Sax-to-Xaphoon transfer sheet and roadmap
-  - Verified chromatic chart, C4 to F5
+  - Verified chromatic chart, C4 to C6
   - Chapter 1. Left Hand Reset, Sealing & G4–D5
   - Chapter 2. Right Hand, Low Register & Subtone
   - Chapter 3. The Break, Intervals & Multi-Key Fluency
+  - Chapter 4. Sharp Keys, Minor Colors & Accidental Agility
+  - Chapter 5. Upper-Register Overblow & Hole-1 Vent
+  - Chapter 6. Full Chromatic Fluency & Cross-Finger Timing
+  - Chapter 7. Blues, Swing Changes & Lead-Sheet Reading
+  - Chapter 8. Two-Octave Compass & Performance Studies
 front:
   transfer_title: Sax to Xaphoon transfer sheet
   transfer_lead: You already read treble clef and shape a reed. What changes is the
@@ -90,9 +103,15 @@ front:
   - Chapter 1. Left hand, seal, G4–D5.
   - Chapter 2. Right hand, low register, F-major songs.
   - Chapter 3. The break, C4–F5, sharps, pentatonics, and the three minor scales.
-  roadmap_cite: Upper-register overblow control, F♯5–B5 and beyond, is planned for
-    Chapters 5 and 8. Hole 1 becomes the register vent.
-  chart_title: Verified chromatic chart · C4 to F5
+  - Chapter 4. Sharp keys, minor colors, Greensleeves in D minor, Auld Lang Syne in G.
+  - Chapter 5. Upper-register overblow, F♯5–B5, hole 1 as register vent.
+  - Chapter 6. Chromatic fluency C4–F5 and into the second register.
+  - Chapter 7. Blues, swing changes, and concert-C lead-sheet reading.
+  - Chapter 8. Two-octave compass through C6 and recital studies.
+  roadmap_cite: Upper-register overblow control, F♯5–C6, is taught in Chapters 5 and
+    8. Hole 1 becomes the register vent. Chapters 1–3 end with optional challenge
+    exercises.
+  chart_title: Verified chromatic chart · C4 to C6
   chart_lead: Closed holes are filled. Open holes are empty. A half-hole is marked
     |. Hole 2 is the left thumb on the back. Holes 4 and 5 sit slightly to the right.
   chart_hands: 'Left hand: 1 index, 2 thumb (back), 3 middle, 4 ring, 5 pinky. Right
@@ -105,14 +124,14 @@ landing:
   lead: For Experienced Saxophonists. Open holes, cylindrical bore, and the fingerings
     an experienced saxophonist actually needs.
   chips:
-  - text: Chapters 1–3 ready
-  - text: Chapters 4–8 planned
-    planned: true
-  - text: Upper register later
+  - text: Chapters 1–8 ready
+  - text: Upper register included
+  - text: Ch 1–3 challenges added
     amber: true
-  roadmap_title: Roadmap · Chapters 4–8
-  roadmap_lead: 'Later chapters spotlight **multi-key sharp and accidental fluency**,
-    **fingering fluency**, and **upper-register overblow control** from F♯5 through
-    B5 and beyond, using hole 1 as the register vent. Planned public-domain songs:
-    **Greensleeves**, **Auld Lang Syne**, and **Shenandoah**. Chapter 3 already opens
-    pentatonic and minor-scale work inside C4–F5.'
+  roadmap_title: The complete book · Chapters 1–8
+  roadmap_lead: 'All eight chapters are ready. Later chapters cover **multi-key sharp
+    and accidental fluency**, **upper-register overblow** from F♯5 through C6 with
+    hole 1 as the register vent, **chromatic timing**, **blues and lead-sheet reading**,
+    and **two-octave recital studies**. Public-domain songs include **Greensleeves**,
+    **Auld Lang Syne**, **Shenandoah**, **Wayfaring Stranger**, and the full **Danny
+    Boy**. Chapters 1–3 now end with optional challenge exercises.'
