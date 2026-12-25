@@ -57,7 +57,16 @@ Three facts worth keeping for the whole course:
 - **Breathing out longer than you breathe in** shows up in a lot of calming techniques.
 - **Breathing much faster or deeper than needed** lowers carbon dioxide. That can cause tingling, light-headedness and, in extreme cases, fainting. Chapters 5 to 7 use this deliberately and carefully.
 
+:::takeaway
+Carbon dioxide sets the pace. Slowing down, a longer exhale, and not over-breathing are the three facts this course keeps returning to.
+:::
+
 As a saxophonist you may take big, deliberate breaths and manage the exhale with precision. Useful. It can also make you "perform" the breath. For meditation, let it be smaller and less managed than a phrase on the horn.
+
+:::compare title="Two breaths" left="Performance breath" right="Meditation breath"
+- Big, deliberate, managed exhale | Smaller, less managed
+- Shape the phrase | Notice what is already happening
+:::
 
 ## Posture that lets the breath move
 
@@ -65,6 +74,10 @@ As a saxophonist you may take big, deliberate breaths and manage the exhale with
 - Let the spine be upright but not stiff. Think "tall and easy".
 - Rest hands on thighs. Relax the jaw, tongue and shoulders.
 - Keep the belly free of tight clothing or a tight belt.
+
+:::posture title="Posture checkpoints"
+Sit so the breath can move without gripping.
+:::
 
 ## Belly and rib breathing
 

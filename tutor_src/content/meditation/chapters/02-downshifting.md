@@ -83,6 +83,16 @@ In through the nose · short second inhale through the nose · long, slow exhale
 
 A single sigh can be a quick reset in a stressful moment. Cyclic sighing is the practice version.
 
+:::breath_compare title="Box and cyclic sighing" practice=box
+- box | Box breathing | 4-4-4-4 | 240
+- cyclic-sighing | Cyclic sighing | inhale-top-up-inhale-long-exhale | 300
+:::
+
+:::compare title="Two downshifts" left="Box breathing" right="Cyclic sighing"
+- Four equal sides, including short holds | Double inhale, then a long exhale
+- Counted, about 3-4 breaths per minute | Self-paced, no counting needed
+:::
+
 ## What the Stanford trial actually found
 
 Balban, Neri, Kogon, Weed, Nouriani, Jo, Holl, Zeitzer, Spiegel and Huberman published "Brief structured respiration practices enhance mood and reduce physiological arousal" in *Cell Reports Medicine* in January 2023 (volume 4, article 100895).
@@ -92,6 +102,10 @@ Balban, Neri, Kogon, Weed, Nouriani, Jo, Holl, Zeitzer, Spiegel and Huberman pub
 - **Limits to keep in mind:** the groups were modest in size, the study was remote, and one senior author became an advisor to WHOOP, the wearable company involved. It is one well-designed trial, not the last word.
 
 Honest summary: cyclic sighing looks promising. Low-cost, low-risk for most people. It beat a matched mindfulness practice on mood in this study. Mindfulness still has a job. Cyclic sighing is a strong daily tool.
+
+:::takeaway
+Cyclic sighing looks promising: low-cost, low-risk for most people, and stronger than matched mindfulness on mood in this one trial. Mindfulness still has a job.
+:::
 
 ## 10-minute core practice
 

@@ -78,12 +78,22 @@ An HRV app or chest strap that estimates resonance frequency is optional. You do
 Two minutes at each pace. Pick the one that feels smoothest.
 :::
 
+:::breath_compare title="Resonance pace finder" practice=coherence
+- coherence | About 6 per minute | 5-5 | 120
+- resonance | About 5.5 per minute | 5.5-5.5 | 120
+- slow | About 5 per minute | 6-6 | 120
+:::
+
 ## Smoothness matters more than depth
 
 - Keep the breath **easy**. Slow does not mean huge.
 - Avoid gulping air at the start of the inhale.
 - If you feel light-headed, you are probably breathing too deeply. Make each breath smaller.
 - Let the belly and lower ribs move, as in Chapter 1.
+
+:::takeaway
+Smoothness matters more than depth. Slow does not mean huge. If you feel light-headed, make each breath smaller.
+:::
 
 :::trap
 Turning slow breathing into breath-holding. On the saxophone you shape phrases with controlled releases and sometimes hold air before an entry. In resonance breathing, pauses break the smooth wave. Keep the breath flowing.

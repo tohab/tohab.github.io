@@ -61,6 +61,11 @@ Making ujjayi loud or tight. A saxophonist's instinct is to shape and project a 
 Inhale through the nose for 4 with a soft ocean sound · exhale through the nose for 6 with the same sound. Even 4-4 is fine to start.
 :::
 
+:::breath_compare title="Ujjayi pace" practice=ujjayi-even
+- ujjayi-even | Ujjayi 4-4 | 4-4 | 240
+- ujjayi | Ujjayi 4-6 | 4-6 | 240
+:::
+
 ## Nadi shodhana: alternate nostril breathing
 
 Nadi shodhana means "channel cleaning" in the traditional vocabulary. Close one nostril, breathe through the other, then switch.
@@ -102,6 +107,15 @@ What studies do measure:
 - **Overall:** reviews of pranayama find promising effects on stress and anxiety, but many studies are small.
 
 Some evidence of calming, cardiovascular effects. The "nadi clearing" explanation remains a traditional framework.
+
+:::compare title="Claims and measures" left="Traditional claim" right="Measured effect"
+- Nadi shodhana clears solar and lunar channels | Blood pressure, HRV, and attention in small studies
+- Energy model of prana | Slowed breath and a steady attention anchor
+:::
+
+:::takeaway
+Practice nadi shodhana without retentions first. Retentions wait until Chapter 8.
+:::
 
 ## 10-minute core practice
 
