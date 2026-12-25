@@ -70,6 +70,12 @@ A standard holotropic workshop typically includes:
 
 The group structure, screening and sitters are safety features. Do the full-intensity version alone, and those features are gone.
 
+:::compare title="Home practice and full intensity" left="Gentle home version" right="Full holotropic or intense connected breathwork"
+- Continuous, slightly deeper than normal, no pauses | Faster, deeper breathing for an extended period
+- Solo-safe alternative, close to normal depth | Trained facilitator, screening, and sitters
+- Stop if tingling, cramping, panic, or overwhelming emotion appears | Not a solo practice
+:::
+
 ## Mechanism: what is known and unknown
 
 **Known physiology:** faster, deeper breathing lowers carbon dioxide. Low CO₂ raises blood pH and narrows blood vessels in the brain, reducing cerebral blood flow. Tingling, light-headedness, and cramping of hands and face can follow.
@@ -101,6 +107,10 @@ Inhale flows into exhale, exhale flows into inhale. No pauses. Slightly deeper t
 :::
 
 Tingling or light-headedness means you are breathing too much. Make the breath smaller or stop.
+
+:::takeaway
+The gentle home version stays close to normal depth. It is not a guide to doing full holotropic breathwork alone.
+:::
 
 ## When to seek a trained facilitator
 

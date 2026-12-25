@@ -87,6 +87,10 @@ The Wim Hof Method's own safety page on shallow water blackout warns against pra
 
 Cold showers or plunges belong with normal breathing, separately.
 
+:::takeaway
+Water is the hard line. Never practice this breathing in or near water, including cold plunges during or right after the rounds.
+:::
+
 ## What the research shows
 
 - **Immune response:** Kox and colleagues (PNAS, 2014) trained 12 volunteers for 10 days in meditation, breathing techniques including cyclic hyperventilation followed by breath retention, and cold exposure. After an injected bacterial toxin, the trained group showed a faster rise in the anti-inflammatory cytokine IL-10 and lower levels of several pro-inflammatory cytokines than 12 untrained controls. Striking. Also small. The training combined breathing, meditation and cold, so it doesn't isolate breathing alone.

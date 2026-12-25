@@ -92,6 +92,10 @@ Forceful nasal inhale · forceful nasal exhale. 10-15 breaths per round, 2-3 rou
 
 Teachers vary in pace and details. If a video races ahead, stay with the beginner doses here until these feel easy for a couple of weeks.
 
+:::takeaway
+The safety gate is part of the technique. Short rounds, full recovery, and the contraindication list come before any activating practice.
+:::
+
 ## What happens in the body
 
 Forceful fast breathing blows off carbon dioxide. Lower CO₂ raises blood pH (respiratory alkalosis) and narrows blood vessels in the brain. Light-headedness or tingling can follow. Short rounds with full recovery keep this mild.

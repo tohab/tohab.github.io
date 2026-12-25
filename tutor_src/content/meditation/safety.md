@@ -9,6 +9,10 @@ status: first-edition-draft
 
 This course is for general education and practice. It is **not medical or mental health care**. It does not diagnose, treat or cure any condition. If you have a health condition, are pregnant, or take medication, check with a qualified clinician before starting stronger breathing practices.
 
+:::safety_guide title="Safety check"
+Answer honestly. This is education, not a diagnosis. The lists below stay the full rules.
+:::
+
 ## General rules for every practice
 
 - **Never practice in water.** No bath, shower, pool, lake or sea. This is critical for any practice with fast breathing or breath holding.
@@ -70,6 +74,12 @@ Use caution with asthma or COPD, panic disorder, or a history of fainting. A pub
 
 - Skip retentions or ask a clinician first if pregnant; with uncontrolled high blood pressure, heart disease or rhythm problems; stroke history; glaucoma or high eye pressure; epilepsy; panic disorder; or fainting history.
 - Keep retentions short and comfortable. No straining.
+
+:::compare title="Solo-safe and facilitator-only" left="Solo-safe home practice" right="Facilitator-only"
+- Gentle awareness, slow breathing, and body scan | Full holotropic or intense connected breathwork
+- Chapter 7 gentle connected breathing, close to normal depth | Unsupervised intense hyperventilation
+- Short comfortable holds when the retention gate allows | Long or strained retentions
+:::
 
 ## Meditation-specific cautions
 

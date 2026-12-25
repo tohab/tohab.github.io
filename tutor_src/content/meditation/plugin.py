@@ -6,11 +6,35 @@ from html import escape
 from pathlib import Path
 
 from tutor_src.engine.course_directives import register_course_directives
+from tutor_src.engine.directives import default_registry
 from tutor_src.engine.interactive_directives import register_meditation_directives
+from tutor_src.engine.parser import parse_chapter_text
+from tutor_src.lib.chapter_render import render_block
 from tutor_src.lib.flow import render_flow
 from tutor_src.lib.html import page, write
 
 SRC = Path(__file__).resolve().parent
+
+FRAGMENT_FRONTMATTER = """---
+id: fragment
+number: 1
+title: Fragment
+kicker: FRAGMENT
+range: n/a
+range_low: n/a
+range_high: n/a
+workout: n/a
+focus: n/a
+lead: Fragment
+sections: []
+---
+"""
+
+LANDING_WIDGETS = """
+:::safety_guide title="Safety check"
+Answer honestly before Chapter 1. This is education, not a diagnosis.
+:::
+"""
 
 
 def register_directives(registry) -> None:
@@ -51,6 +75,7 @@ def book_page_body(book: dict) -> str:
         for chip in landing.get("chips") or []
     )
     safety_href = escape(landing.get("safety_href") or "safety/")
+    widgets = _render_markdown(LANDING_WIDGETS, path="landing-widgets.md")
     return f"""
     <p class="lede"><a href="/etc/tutor/">Tutor</a> · short course</p>
     <header class="hero">
@@ -64,6 +89,7 @@ def book_page_body(book: dict) -> str:
       <div class="callout-label"><span>Start with safety</span></div>
       <p>Read the <a href="{safety_href}">safety and contraindications</a> page once before Chapter 1, and again before Chapters 5, 6, 7 and 8. This course is not medical care.</p>
     </aside>
+    {widgets}
     <div class="btn-row">
       <a class="btn" href="{escape(book["pdf_name"])}">Download the full course PDF</a>
       <a class="btn secondary" href="{escape(book["chapters"][0]["id"])}/">Open Chapter 1</a>
@@ -77,6 +103,7 @@ def book_page_body(book: dict) -> str:
       <h2>{escape(landing.get("roadmap_title") or "Roadmap")}</h2>
       {render_flow(landing.get("roadmap_lead") or "")}
     </section>
+    <script src="../assets/widgets.js" defer></script>
     """
 
 
@@ -84,7 +111,7 @@ def write_extra_pages(dest: Path, book: dict, chapters: list[dict]) -> None:
     safety_path = SRC / "safety.md"
     raw = safety_path.read_text(encoding="utf-8")
     body_md = _strip_frontmatter(raw)
-    article = render_flow(body_md)
+    article = _render_markdown(body_md, path=str(safety_path))
     body = f"""
     <p class="lede"><a href="/etc/tutor/">Tutor</a> · <a href="../">{escape(book["title"])}</a></p>
     <header class="hero">
@@ -110,14 +137,23 @@ def write_extra_pages(dest: Path, book: dict, chapters: list[dict]) -> None:
         body=body,
         css_href="../../assets/tutor.css",
         canonical="https://www.rohanprasad.org/etc/tutor/meditation/safety/",
+        extra_body='<script src="../../assets/widgets.js" defer></script>',
     )
     write(dest / "safety" / "index.html", html)
 
 
 def pdf_front_html(book: dict) -> str:
     front = book.get("front") or {}
-    safety = render_flow(_strip_frontmatter((SRC / "safety.md").read_text(encoding="utf-8")))
-    roadmap = render_flow(_strip_frontmatter((SRC / "roadmap.md").read_text(encoding="utf-8")))
+    safety = _render_markdown(
+        _strip_frontmatter((SRC / "safety.md").read_text(encoding="utf-8")),
+        path="safety.md",
+        for_pdf=True,
+    )
+    roadmap = _render_markdown(
+        _strip_frontmatter((SRC / "roadmap.md").read_text(encoding="utf-8")),
+        path="roadmap.md",
+        for_pdf=True,
+    )
     return f"""
   <section class="front">
     <h1>{escape(front.get("safety_title") or "Safety and Contraindications")}</h1>
@@ -128,6 +164,28 @@ def pdf_front_html(book: dict) -> str:
     {roadmap}
   </section>
 """
+
+
+def _course_registry():
+    registry = default_registry()
+    register_directives(registry)
+    return registry
+
+
+def _render_markdown(text: str, *, path: str, for_pdf: bool = False) -> str:
+    body = (text or "").strip()
+    if not body:
+        return ""
+    chapter = parse_chapter_text(
+        FRAGMENT_FRONTMATTER + body + "\n",
+        path=path,
+        registry=_course_registry(),
+    )
+    prefix = "assets" if for_pdf else "../assets"
+    return "".join(
+        render_block(block, music={}, asset_prefix=prefix, for_pdf=for_pdf)
+        for block in chapter.get("blocks") or []
+    )
 
 
 def _strip_frontmatter(text: str) -> str:

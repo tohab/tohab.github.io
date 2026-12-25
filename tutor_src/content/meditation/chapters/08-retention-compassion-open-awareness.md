@@ -78,6 +78,10 @@ In left 4 · hold 2 · out right 6 · in right 4 · hold 2 · out left 6. Only a
 
 A simple alternative is box breathing from Chapter 2, which already includes short holds.
 
+:::takeaway
+This course uses only short retentions of 2 to 4 counts, added to slow breathing you already know. Never hold until you strain.
+:::
+
 ## Loving-kindness (metta)
 
 Metta is a Buddhist practice of deliberately cultivating goodwill. Modern research on loving-kindness meditation is encouraging, and modest. Zeng and colleagues (2015) meta-analyzed studies and found loving-kindness meditation increased positive emotions, with effects ranging by study design.
@@ -103,6 +107,10 @@ If the phrases feel sentimental, use a simple wish: "May you be well." Feel noth
 
 **Open monitoring** means resting in awareness itself. Notice whatever arises. No single anchor required. Zen practice (*zazen*) often includes simply sitting, aware of posture and breath, letting thoughts come and go. Some Zen teachers count breaths or follow the breath. Others emphasize "just sitting".
 
+:::posture title="Posture checkpoints"
+Sit so the breath can move without gripping.
+:::
+
 **Non-dual inquiry** asks questions like: "What is aware of this breath?" or "Can I find the one who is listening?" Look for the sense of a separate observer and notice what turns up: sensations, thoughts, or simple openness. Don't force an insight. If inquiry feels confusing or destabilizing, return to the breath or to metta.
 
 :::trap
@@ -119,6 +127,17 @@ A sustainable plan for the coming months:
 - **Review monthly:** what did you actually do, and what helped?
 
 A daily 10-minute meditation goal, without requiring long sessions.
+
+:::session_builder title="Personal session builder" core=10 deeper=25
+- Cyclic sighing | 5 | core
+- Resonance breathing | 5 | core
+- Mindfulness of breathing | 5 | core
+- Loving-kindness | 4 | core
+- Short-retention nadi shodhana | 4 | core
+- Body scan | 12 | deeper
+- Open monitoring | 10 | deeper
+- Gentle inquiry | 5 | deeper
+:::
 
 ## 10-minute core practice
 
