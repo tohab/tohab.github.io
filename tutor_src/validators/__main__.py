@@ -92,8 +92,12 @@ def validate_subject(subject: str) -> list[str]:
             errors.append(f"{path.relative_to(ROOT)}: raw HTML is not allowed")
         if STYLE_RE.search(raw):
             errors.append(f"{path.relative_to(ROOT)}: style= is not allowed")
+        registry = default_registry()
+        plugin = load_plugin(subject)
+        if plugin and hasattr(plugin, "register_directives"):
+            plugin.register_directives(registry)
         try:
-            chapter = parse_chapter(path, registry=_registry_for(subject))
+            chapter = parse_chapter(path, registry=registry)
         except ContentError as exc:
             errors.append(str(exc))
             continue
@@ -141,7 +145,7 @@ def validate_chapter(chapter: dict, verified: set[str]) -> list[str]:
             if len(widths) > 1:
                 errors.append(f"{label}: TUBS rows have unequal cell counts")
             continue
-        if block.get("type") == "listen":
+        if block.get("type") == "listen" and block.get("items"):
             for item in block.get("items") or []:
                 url = item.get("url") or ""
                 if "youtube.com/watch" not in url:

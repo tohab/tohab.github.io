@@ -58,6 +58,7 @@ def main() -> int:
     (SRC / "assets" / "tutor.css").write_text(compiled, encoding="utf-8")
     (assets / "tutor.css").write_text(compiled, encoding="utf-8")
     shutil.copyfile(SRC / "engine" / "metronome.js", assets / "metronome.js")
+    shutil.copyfile(SRC / "engine" / "breath.js", assets / "breath.js")
 
     built = []
     for subject in subjects:

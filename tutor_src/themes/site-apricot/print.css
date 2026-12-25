@@ -135,7 +135,6 @@ table.prose-table th { background: var(--accent-soft); font-family: "Source Sans
 .tubs-label { font-weight: 700; text-align: left; padding: 0 5pt 0 0; white-space: nowrap; }
 .tubs-cell { width: 9.2pt; min-width: 9.2pt; text-align: center; padding: 0; }
 .tubs-pulse.is-beat { color: var(--theme); font-weight: 700; }
-.score-wrap h3 { margin-bottom: 1pt; }
 .listen { border-left: 3.5pt solid var(--theme); padding: 5pt 7pt; margin: 5pt 0 7pt; }
 .listen-item h3 { font-size: 10pt; margin: 4pt 0 1pt; }
 .listen-channel { font-family: "Source Sans 3", sans-serif; font-size: 8pt; color: var(--text-light); }
@@ -162,6 +161,21 @@ table.prose-table th { background: var(--accent-soft); font-family: "Source Sans
 .callout.check .callout-label { color: var(--danger-text); }
 .callout.try_this, .callout.shelf { background: var(--accent-soft); border-left-color: var(--theme); }
 .callout.try_this .callout-label, .callout.shelf .callout-label { color: var(--theme); }
+.callout.warning { background: var(--danger-bg); border-left-color: var(--danger); }
+.callout.warning .callout-label { color: var(--danger-text); }
+.challenge-card, .listen-card, .breath-card {
+  border: 1.2pt solid var(--theme);
+  padding: 7pt 9pt;
+  margin: 7pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.challenge-card { border-style: dashed; }
+.breath-interactive, .breath-controls, .breath-visual { display: none; }
+.breath-card .breath-static { display: block; }
+table.course-table { width: 100%; border-collapse: collapse; margin: 4pt 0 7pt; }
+table.course-table th, table.course-table td { border: 0.6pt solid var(--divider); padding: 3pt 4pt; text-align: left; vertical-align: top; }
+table.course-table th { background: var(--accent-soft); }
 .pull-quote {
   border-left: 4pt solid var(--theme);
   background: var(--accent-soft);

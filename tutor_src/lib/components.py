@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from html import escape
 
+from tutor_src.lib.flow import render_flow
 from tutor_src.lib.markup import render_inline, slug_note
 
 ICONS = {
@@ -31,11 +32,12 @@ def chapter_opener(chapter: dict) -> str:
         chips.append(f'<span class="chip">Range {escape(chapter["range"])}</span>')
     if chapter.get("workout"):
         chips.append(f'<span class="chip amber">Est. workout {escape(chapter["workout"])}</span>')
-    focus = chapter.get("focus")
-    if isinstance(focus, list):
-        focus = "; ".join(str(item) for item in focus if item)
-    if focus:
-        chips.append(f'<span class="chip slate">Focus {escape(str(focus))}</span>')
+    if chapter.get("focus"):
+        focus = chapter["focus"]
+        if isinstance(focus, list):
+            focus = focus[0] if focus else ""
+        if focus:
+            chips.append(f'<span class="chip slate">Focus {escape(str(focus))}</span>')
     kicker = escape(chapter.get("kicker") or f"Chapter {chapter['number']}")
     lead = render_inline(chapter.get("lead") or chapter.get("summary") or "")
     number = f"{int(chapter['number']):02d}"
@@ -63,7 +65,9 @@ def callout(kind: str, body: str | list[str], title: str | None = None) -> str:
     if isinstance(body, list):
         inner = "<ul>" + "".join(f"<li>{render_inline(item)}</li>" for item in body) + "</ul>"
     else:
-        inner = "".join(f"<p>{render_inline(p)}</p>" for p in str(body).split("\n\n") if p.strip())
+        inner = render_flow(str(body)) or "".join(
+            f"<p>{render_inline(p)}</p>" for p in str(body).split("\n\n") if p.strip()
+        )
     return f"""
     <aside class="callout {escape(kind)}">
       <div class="callout-label">{icon}<span>{escape(label)}</span></div>
@@ -83,10 +87,14 @@ def practice_card(practice: dict) -> str:
     )
     ladder = "".join(f"<span>{escape(step)}</span>" for step in practice.get("tempos", []))
     ladder_html = f'<div class="tempo-ladder">{ladder}</div>' if ladder else ""
+    minutes = (
+        f'<p class="note">{escape(str(practice["minutes"]))} min</p>' if practice.get("minutes") else ""
+    )
     note = f'<p class="note">{render_inline(practice["note"])}</p>' if practice.get("note") else ""
+    extra = f"\n      {minutes}" if minutes else ""
     return f"""
     <section class="practice" id="practice">
-      <h2>{escape(practice.get("title") or "Practice workout")}</h2>
+      <h2>{escape(practice.get("title") or "Practice workout")}</h2>{extra}
       {ladder_html}
       {items}
       {note}
@@ -291,8 +299,108 @@ def chapter_nav(book: dict, index: int, *, prefix: str) -> str:
             f'<a href="{prefix}{escape(nxt["id"])}/"><span class="dir">Next</span>'
             f'Chapter {nxt["number"]} · {escape(nxt["title"])}</a>'
         )
-    elif book.get("planned"):
-        next_html = '<span><span class="dir">Next</span>Chapters 4–8 are planned on the book roadmap.</span>'
     else:
-        next_html = f'<a href="{prefix}"><span class="dir">Next</span>Book contents</a>'
+        if book.get("planned"):
+            next_html = '<span><span class="dir">Next</span>Chapters 4–8 are planned on the book roadmap.</span>'
+        else:
+            next_html = f'<a href="{prefix}"><span class="dir">Next</span>Book contents</a>'
     return f'<nav class="chapter-nav" aria-label="Chapter">{prev_html}{next_html}</nav>'
+
+
+def warning_callout(block: dict) -> str:
+    title = block.get("title") or "Safety warning"
+    return f"""
+    <aside class="callout warning" role="alert">
+      <div class="callout-label"><span>{escape(title)}</span></div>
+      {render_flow(block.get("text") or "")}
+    </aside>
+    """
+
+
+def challenge_card(block: dict) -> str:
+    title = block.get("title") or "Challenge"
+    minutes = f'<span class="chip amber">{escape(str(block["minutes"]))} min</span>' if block.get("minutes") else ""
+    return f"""
+    <section class="challenge-card">
+      <div class="callout-label"><span>Challenge</span></div>
+      <h2>{escape(title)}</h2>
+      <div class="meta-row">{minutes}</div>
+      {render_flow(block.get("text") or "")}
+    </section>
+    """
+
+
+def listen_card(block: dict) -> str:
+    title = block.get("title") or "Listen"
+    return f"""
+    <section class="listen-card">
+      <div class="callout-label"><span>{escape(title)}</span></div>
+      {render_flow(block.get("text") or "")}
+    </section>
+    """
+
+
+def breath_card(block: dict, *, for_pdf: bool = False) -> str:
+    title = block.get("title") or "Breath pacer"
+    attrs = block.get("attrs") or {}
+    pattern = str(block.get("pattern") or attrs.get("pattern") or "natural")
+    phases = str(block.get("phases") or attrs.get("phases") or "")
+    duration = str(block.get("duration_min") or attrs.get("duration_min") or "")
+    cycles = str(block.get("cycles") or attrs.get("cycles") or "")
+    mode = str(block.get("mode") or attrs.get("mode") or "")
+    meta_bits = [f"Pattern {pattern}"]
+    if duration:
+        meta_bits.append(f"{duration} min")
+    if cycles:
+        meta_bits.append(f"{cycles} cycles")
+    if block.get("rounds") or attrs.get("rounds"):
+        meta_bits.append(f"{block.get('rounds') or attrs.get('rounds')} rounds")
+    if block.get("breaths_per_min") or attrs.get("breaths_per_min"):
+        meta_bits.append(f"{block.get('breaths_per_min') or attrs.get('breaths_per_min')} breaths/min")
+    chips = "".join(f'<span class="chip">{escape(bit)}</span>' for bit in meta_bits)
+    body = render_flow(block.get("text") or "")
+    static = f"""
+      <div class="breath-static">
+        <p><strong>{escape(title)}</strong></p>
+        <p>{escape(" · ".join(meta_bits))}</p>
+        {body}
+        <p class="breath-stop">Stop if you feel dizzy, faint, or unwell. Sit or lie down. This is a practice aid, not medical care.</p>
+      </div>
+    """
+    if for_pdf:
+        return f'<section class="breath-card is-print">{static}</section>'
+    data = " ".join(
+        [
+            f'data-pattern="{escape(pattern, quote=True)}"',
+            f'data-phases="{escape(phases, quote=True)}"',
+            f'data-duration-min="{escape(duration, quote=True)}"',
+            f'data-cycles="{escape(cycles, quote=True)}"',
+            f'data-mode="{escape(mode, quote=True)}"',
+        ]
+    )
+    return f"""
+    <section class="breath-card" data-breath-pacer {data}>
+      <div class="callout-label"><span>Breath pacer</span></div>
+      <h2>{escape(title)}</h2>
+      <div class="meta-row">{chips}</div>
+      {body}
+      <div class="breath-interactive">
+        <div class="breath-visual" aria-hidden="true">
+          <div class="breath-ring" data-breath-ring></div>
+          <div class="breath-bar-track"><div class="breath-bar" data-breath-bar></div></div>
+        </div>
+        <div class="breath-readout">
+          <p class="breath-phase" data-breath-phase>Ready</p>
+          <p class="breath-count" data-breath-count></p>
+          <p class="breath-timer">Elapsed <span data-breath-timer>0:00</span></p>
+        </div>
+        <div class="breath-controls">
+          <button type="button" class="btn" data-breath-start>Start</button>
+          <button type="button" class="btn secondary" data-breath-pause hidden>Pause</button>
+          <button type="button" class="btn secondary" data-breath-reset>Reset</button>
+        </div>
+      </div>
+      <p class="breath-stop">Stop if you feel dizzy, faint, or unwell. Sit or lie down, and return to natural breathing.</p>
+      {static}
+    </section>
+    """

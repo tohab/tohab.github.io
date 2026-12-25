@@ -228,6 +228,71 @@ a:hover, a:focus { color: var(--hover); }
 .callout.check .callout-label { color: var(--danger-text); }
 .callout.try_this, .callout.shelf { background: var(--card-warm); border-color: var(--footnote-border); border-left-color: var(--theme); }
 .callout.try_this .callout-label, .callout.shelf .callout-label { color: var(--theme); }
+.callout.warning {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  border-left-color: var(--danger);
+  border-left-width: 8px;
+  box-shadow: 0 0 0 1px var(--danger);
+}
+.callout.warning .callout-label { color: var(--danger-text); }
+.callout.warning, .callout.warning p, .callout.warning li { color: var(--text); }
+.challenge-card, .listen-card, .breath-card {
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  margin: 1.1rem 0;
+  break-inside: avoid;
+}
+.challenge-card {
+  background: var(--card);
+  border: 1.5px dashed var(--theme);
+}
+.challenge-card h2, .listen-card h2, .breath-card h2 { margin-top: 0.2rem; color: var(--theme); }
+.listen-card { background: var(--card-warm); border: 1.5px solid var(--footnote-border); }
+.breath-card { background: var(--card); border: 1.5px solid var(--theme); }
+.breath-interactive {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin: 0.8rem 0;
+}
+.breath-visual { display: grid; justify-items: center; gap: 0.55rem; }
+.breath-ring {
+  width: 7.2rem;
+  height: 7.2rem;
+  border-radius: 50%;
+  border: 6px solid var(--theme);
+  background: var(--card-warm);
+  transform: scale(0.72);
+  transition: transform 0.2s linear;
+}
+.breath-bar-track {
+  width: 7.2rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+.breath-bar { height: 100%; width: 0; background: var(--theme); }
+.breath-phase { font-family: var(--font-sans); font-weight: 800; font-size: 1.15rem; margin: 0; }
+.breath-count { font-family: var(--font-sans); font-size: 1.6rem; font-weight: 800; margin: 0.15rem 0; color: var(--theme); }
+.breath-timer, .breath-stop { color: var(--text-light); font-size: 0.95rem; }
+.breath-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.55rem; }
+.breath-controls .btn { border: 0; cursor: pointer; }
+.breath-card .breath-static { display: none; }
+.table-wrap { overflow-x: auto; margin: 0.8rem 0 1.1rem; }
+table.course-table { width: 100%; border-collapse: collapse; background: var(--card); }
+table.course-table th, table.course-table td {
+  border: 1px solid var(--divider);
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.course-table th { font-family: var(--font-sans); background: var(--card-warm); }
+.safety-page h2 { color: var(--theme); }
+ul, ol { padding-left: 1.3rem; }
+li { margin: 0.25rem 0; }
 .pull-quote {
   margin: 1.1rem 0;
   padding: 0.85rem 1rem 0.85rem 1.1rem;
@@ -495,13 +560,15 @@ code, .inline-code {
   .site-bar { flex-wrap: wrap; }
   .hero h1 { max-width: none; }
   .chapter-nav { grid-template-columns: 1fr; }
+  .breath-interactive { grid-template-columns: 1fr; }
   .score-hint { display: block; }
   .score img, .score svg { width: auto; min-width: 640px; height: auto; max-width: none; }
   .metronome { border-radius: 14px; }
 }
 @media print {
   body { background: var(--white); }
-  .site-bar, .site-foot, .btn-row, .chapter-nav, .section-nav, .metronome, .theme-toggle { display: none; }
+  .site-bar, .site-foot, .btn-row, .chapter-nav, .section-nav, .metronome, .theme-toggle, .breath-interactive, .breath-controls { display: none; }
+  .breath-card .breath-static { display: block; }
   .wrap { max-width: none; }
   .score, .card, .callout, .practice, .mini-card, .keep-with-song, .tubs, .listen { break-inside: avoid; }
   .tubs-scroll, .table-scroll { overflow: visible; }

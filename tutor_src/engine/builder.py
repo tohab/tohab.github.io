@@ -69,6 +69,8 @@ def build_book(subject: str, out_root: Path, workdir: Path) -> dict:
     music = _render_music(assets, workdir / "lily", chapters)
     _write_chapter_pages(dest, book, chapters, music, plugin)
     _write_book_page(dest, book, plugin)
+    if plugin and hasattr(plugin, "write_extra_pages"):
+        plugin.write_extra_pages(dest, book, chapters)
     _write_pdf(dest, book, chapters, music, workdir, theme, plugin)
     return book
 
@@ -109,9 +111,16 @@ def _write_chapter_pages(dest: Path, book: dict, chapters: list[dict], music: di
             body=body,
             css_href="../../assets/tutor.css",
             canonical=f"https://www.rohanprasad.org/etc/tutor/{book['id']}/{chapter['id']}/",
-            extra_body='<script src="../../assets/metronome.js" defer></script>',
+            extra_body=_chapter_scripts(plugin),
         )
         write(dest / chapter["id"] / "index.html", html)
+
+
+def _chapter_scripts(plugin) -> str:
+    scripts = ['<script src="../../assets/metronome.js" defer></script>']
+    if plugin and hasattr(plugin, "chapter_scripts"):
+        scripts.extend(plugin.chapter_scripts())
+    return "\n  ".join(scripts)
 
 
 def _write_book_page(dest: Path, book: dict, plugin) -> None:

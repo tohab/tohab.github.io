@@ -5,19 +5,22 @@ from __future__ import annotations
 from html import escape
 
 from tutor_src.lib.components import (
+    breath_card,
     callout,
+    challenge_card,
     chapter_opener,
     exit_check,
     fingering_cards,
     listen_block,
-    markdown_list,
-    markdown_table,
+    listen_card,
     practice_card,
     pull_quote,
     score_block,
     section_nav,
     tubs_block,
+    warning_callout,
 )
+from tutor_src.lib.flow import render_list, render_table
 from tutor_src.lib.markup import render_inline
 
 
@@ -56,21 +59,27 @@ def render_block(block: dict, *, music: dict[str, str], asset_prefix: str, for_p
     kind = block.get("type")
     if kind == "h2":
         sid = f' id="{escape(block["id"])}"' if block.get("id") else ""
-        return f"<h2{sid}>{escape(block['text'])}</h2>"
+        return f"<h2{sid}>{render_inline(block['text'])}</h2>"
     if kind == "h3":
-        return f"<h3>{escape(block['text'])}</h3>"
+        return f"<h3>{render_inline(block['text'])}</h3>"
     if kind == "prose":
         return f"<p>{render_inline(block['text'])}</p>"
-    if kind == "ul":
-        return markdown_list(block.get("items") or [], ordered=False)
-    if kind == "ol":
-        return markdown_list(block.get("items") or [], ordered=True)
+    if kind in {"ul", "ol"}:
+        return render_list(block)
     if kind == "table":
-        return markdown_table(block.get("headers") or [], block.get("rows") or [])
+        return render_table(block)
     if kind == "tubs":
         return tubs_block(block)
+    if kind == "warning":
+        return warning_callout(block)
+    if kind == "challenge":
+        return challenge_card(block)
     if kind == "listen":
-        return listen_block(block)
+        if block.get("items"):
+            return listen_block(block)
+        return listen_card(block)
+    if kind == "breath":
+        return breath_card(block, for_pdf=for_pdf)
     if kind in {"tip", "sax_trap", "trap", "check", "try_this", "shelf"}:
         return callout(kind, block["text"], title=block.get("title"))
     if kind == "fingering":
