@@ -38,6 +38,10 @@ status: first-edition-draft
 
 You've had 12/8 for three chapters. Now the same region shows you its **duple-pulse timelines**: four beats, 16 pulses, bells that sit in the clave family your hands already know from Latin jazz. The trap is that they all *feel* familiar, so you'll blur them. This chapter's job is **precision**: every stroke where it's documented, and nowhere else.
 
+:::takeaway title="Precision on the 16-pulse bells"
+**Every stroke where it's documented, and nowhere else.** Gahu, Kpanlogo, and the offbeat figure feel familiar. Do not blur them.
+:::
+
 ## Three ensembles, three bells
 
 - **Gahu (Ewe):** a gankogui bell, plus shaker, kagaŋ, kidi and sogo support drums (that's the support set analyzed in Jerry Leake's Gahu video, see Listening). Body: **clap** for the bell, **feet** for the beat.
@@ -84,6 +88,18 @@ Gahu:      X  .  .  X  .  .  X  .  .  .  X  .  .  .  X  .
 Son:       X  .  .  X  .  .  X  .  .  .  X  .  X  .  .  .
 ```
 Only the fifth stroke moves: pulse 15 (Gahu) against pulse 13 (son clave).
+:::
+
+:::compare title="Gahu and son clave" left="Gahu" right="Son clave"
+- Onsets 1, 4, 7, 11, 15 | Onsets 1, 4, 7, 11, 13
+- Last stroke on pulse 15 | Last stroke on pulse 13
+- Right angle in Toussaint's polygon | No right angle
+:::
+
+:::pulse_clock title="Gahu bell" pulses=16 bpm=108 pattern="X . . X . . X . . . X . . . X ."
+:::
+
+:::pulse_clock title="Son clave / Kpanlogo bell" pulses=16 bpm=100 pattern="X . . X . . X . . . X . X . . ."
 :::
 
 :::notation title="Gahu bell against son clave" meter=4/4
@@ -232,6 +248,18 @@ Fzzz Fzzz Fzzz Fzzz |]
 Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 :::
 
+:::compare title="Standard pattern morph" left="12/8 form" right="4/4 form"
+- Pulses 1, 3, 5, 6, 8, 10, 12 | Pulses 1, 4, 7, 8, 11, 13, 16
+- Triplet-middle "&" and triplet-last "a" | Eighth-note "&" and last 16th "a"
+- Beat stays the beat | Beat stays the beat
+:::
+
+:::pulse_clock title="Standard pattern in 12/8" pulses=12 bpm=96 pattern="X . X . X X . X . X . X"
+:::
+
+:::pulse_clock title="Standard pattern in 4/4" pulses=16 bpm=96 pattern="X . . X . . X X . . X . X . . X"
+:::
+
 :::practice title="Morph at the same beat" minutes=4
 1. Click quarter = dotted quarter = 96. Feet on the beat throughout.
 2. Clap the 12/8 bell for 4 bars, then the 4/4 form for 4 bars. Say the syllables (1, a, &, a, &, 4, a) aloud as you switch.
@@ -294,6 +322,10 @@ V:2 name="Feet"
 Fzzz Fzzz Fzzz Fzzz | Fzzz Fzzz Fzzz Fzzz | Fzzz Fzzz Fzzz Fzzz |]
 ```
 Count: `1 e & a 2 e & a 3 e & a 4 e & a`
+:::
+
+:::cross_rhythm title="Four against three in a duple grid" ratio=4:3 bpm=92
+Dotted eighths against quarters. Same 4:3 as Ch 2, now on a 16-pulse grid.
 :::
 
 :::trap

@@ -38,6 +38,10 @@ status: first-edition-draft
 
 Hold one beat for five minutes across three traditions. At beat = 100, a 4-beat bar lasts 2.4 seconds, so 25 bars make a minute. The form adds up to exactly **125 bars = 5:00**. Each section names its tradition, and every transition has a cue you can hear.
 
+:::takeaway title="The beat stays put"
+**Hold one beat for five minutes.** The bell, subdivision, and tradition change. The beat does not.
+:::
+
 ## The plan at a glance
 
 | Time | Bars | Section | Layer focus | Checkpoint |
@@ -82,6 +86,15 @@ Fzz Fzz Fzz Fzz |]
 Count: `1 . . 2 . . 3 . . 4 . .`
 :::
 
+:::tubs_player title="A: Agbadza layers" pulses=12 bpm=100
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Bell:      O  .  X  .  X  X  .  X  .  X  .  X
+Axatse:    s  .  s  u  s  s  u  s  u  s  u  s
+Feet:      F  .  .  F  .  .  F  .  .  F  .  .
+```
+:::
+
 **Cue into B:** on bar 19, drop the axatse. On bar 20, play the chest thump on ONE only (no claps). Bar 21 is B.
 
 ## B · 3:2 checkpoint and the Yorùbá 6/4 flip
@@ -96,6 +109,10 @@ Claps:     X  .  .  X  .  .  X  .  .  X  .  .
 Feet:      F  .  F  .  F  .  F  .  F  .  F  .
 ```
 Claps four-feel, feet six-feel: 3:2.
+:::
+
+:::cross_rhythm title="B checkpoint: 3:2" ratio=3:2 bpm=100
+Claps on the four-feel, feet on the six-feel.
 :::
 
 :::notation title="B: 3:2 checkpoint" meter=12/8
@@ -146,6 +163,10 @@ Feet:      F  .  .  .  F  .  .  .  F  .  .  .
 Hands every 3 pulses, feet every 4.
 :::
 
+:::cross_rhythm title="C checkpoint: 4:3" ratio=4:3 bpm=100
+Hands every 3 pulses, feet every 4, under the sung bell.
+:::
+
 :::notation title="C: 4:3 checkpoint" meter=12/8
 ```abc
 X:1
@@ -176,6 +197,15 @@ Bell:      X  X  .  X  X  .  C  .  X  X  .  X  X  .  C  .  X  X  .  X  X  .  C  
 Feet:      F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .
 ```
 Kadodo bell (Ch 5): open X, muted single C (pulses 7, 15, 23, my reading of the source).
+:::
+
+:::tubs_player title="D: kadodo 3:8 checkpoint" pulses=24 bpm=100
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12  1  2  3  4  5  6  7  8  9 10 11 12
+Bell:      X  X  .  X  X  .  C  .  X  X  .  X  X  .  C  .  X  X  .  X  X  .  C  .
+3:8:       O  .  .  .  .  .  .  .  O  .  .  .  .  .  .  .  O  .  .  .  .  .  .  .
+Feet:      F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .  F  .  .
+```
 :::
 
 :::notation title="D: kadodo with 3:8 checkpoint" meter=12/8
@@ -247,6 +277,18 @@ Pulse:     1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
 Kenkeni:   s  s  .  .  s  s  .  .  s  s  .  .  s  s  .  .
 Feet:      F  .  .  .  F  .  .  .  F  .  .  .  F  .  .  .
 ```
+:::
+
+:::compare title="Soko to Kuku flip" left="Last Soko bar" right="First Kuku bar"
+- Kenkeni 3 per beat | Kenkeni 4 per beat
+- 12-pulse ternary bar | 16-pulse binary bar
+- Beat unchanged | Beat unchanged
+:::
+
+:::pulse_clock title="Last Soko kenkeni" pulses=12 bpm=100 pattern="s . . s s . s . . s s ."
+:::
+
+:::pulse_clock title="First Kuku kenkeni" pulses=16 bpm=100 pattern="s s . . s s . . s s . . s s . ."
 :::
 
 :::notation title="F1: last Soko bar" meter=12/8

@@ -37,6 +37,16 @@ status: first-edition-draft
 
 Ewe and Yorùbá music gave you a bell to steer by. Mandé drumming spreads the reference across **three dunun drums, each with its own bell**, and their interlocking strokes make a melody that tells you which rhythm you're in. On top of that, Mandé swing is **measurably uneven**: a short, a medium, and a long subdivision inside each beat. You'll recognize the feel from jazz, but the geometry is different.
 
+:::compare title="Who steers" left="Ewe and Yorùbá" right="Mandé"
+- One timeline bell | Three dunun drums, each with its own bell
+- Steer by the bell phrase | Interlocking strokes make a melody
+- Even 12-pulse grid first | Then live in short-medium-long swing
+:::
+
+:::takeaway title="The dunun melody is the reference"
+**No timeline bell runs the show here.** The three dununs build a melody, and Mandé swing is a short-medium-long ramp, not jazz long-short.
+:::
+
 ## The Mandé ensemble
 
 - **Dununba** (largest, lowest dunun): **carries the rhythm's melody**. Its phrase often spans two bars. Body: **feet**.
@@ -146,6 +156,12 @@ Fzz zzF FzF FzF | Fzz zzz zzF FzF |]
 Count: `1 . . 2 . . 3 . . 4 . .` (dotted-quarter four-feel; `.` = the pulses between)
 :::
 
+:::compare title="Two Mandé meters" left="Soko, ternary 12/8" right="Kuku, binary 4/4"
+- Two-bar, 24-pulse cycle | 16-pulse bar, 32-pulse dununba phrase
+- Kenkeni in three per beat | Kenkeni in four per beat
+- Malinké, Faranah | Manian, Forest Guinea and Côte d'Ivoire
+:::
+
 ## The flip: same beat, 3 or 4 per beat
 
 Keep the **beat** fixed and change only what lives inside it. Feet step four beats per bar in both rhythms, and the kenkeni (shaker) shows you which world you're in.
@@ -198,6 +214,32 @@ GGzz GGzz GGzz GGzz |]
 Count: `1 e & a 2 e & a 3 e & a 4 e & a`
 :::
 
+:::pulse_clock title="Soko kenkeni, 3 per beat" pulses=12 bpm=110 pattern="s . . s s . s . . s s ."
+:::
+
+:::pulse_clock title="Kuku kenkeni, 4 per beat" pulses=16 bpm=110 pattern="s s . . s s . . s s . . s s . ."
+:::
+
+:::tubs_player title="Flip A: Soko kenkeni" pulses=12 bpm=110
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Feet:      F  .  .  F  .  .  F  .  .  F  .  .
+Kenkeni:   s  .  .  s  s  .  s  .  .  s  s  .
+```
+:::
+
+:::tubs_player title="Flip B: Kuku kenkeni" pulses=16 bpm=110
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
+Feet:      F  .  .  .  F  .  .  .  F  .  .  .  F  .  .  .
+Kenkeni:   s  s  .  .  s  s  .  .  s  s  .  .  s  s  .  .
+```
+:::
+
+:::takeaway title="Same beat, 3 or 4 per beat"
+**Keep the beat fixed.** Change only what lives inside it. The kenkeni tells you which world you are in.
+:::
+
 :::practice title="Same-beat flip" minutes=5
 1. Click on the beat at 110. Feet on the beat. Play Flip A for 4 bars, then Flip B for 4 bars, with **no gap and no tempo change**.
 2. Sing the matching dununba melody over each (Soko, then Kuku).
@@ -218,6 +260,16 @@ Your jazz swing is a 2-part long-short, while Mandé SML is a 3-part ramp, and i
 
 :::tip
 Don't quantize this in your head. Polak's point is that the unevenness is **stable and structural**, consistent within a couple of percent across cycles. Treat it the way you treat a great drummer's ride: it's the meter.
+:::
+
+:::compare title="Two swing geometries" left="Jazz swing" right="Mandé SML"
+- Two-part long-short | Three-part short-medium-long ramp
+- Often felt against straight eighths | About 25:33:42 inside an even beat
+- An expressive lilt | Stable, structural meter
+:::
+
+:::takeaway title="SML is the meter"
+**Don't quantize this in your head.** The unevenness is stable and structural. Treat it the way you treat a great drummer's ride.
 :::
 
 ## Displacement inside the dunun melody

@@ -36,6 +36,10 @@ status: first-edition-draft
 
 Ch 2 gave you the konkonkolo bell and the 12/8–6/4 flip. This chapter is about the **drums that talk**. Yorùbá speech has **three pitch levels (high, mid, low)**, and one word can mean different things depending on its tones. Dùndún drums can imitate those tones *and the glides between them*, so a skilled player can literally speak. Borrow the **mechanism**, not the words.
 
+:::takeaway title="Borrow the mechanism, not the words"
+**Three relative pitch levels riding on rhythm.** Do not fake Yorùbá sentences. Take low, mid, and high, and build a lead–support conversation.
+:::
+
 ## The dùndún family
 
 From the *Percussive Notes* article "Skin that Speaks" (March 2013), based on fieldwork with a dùndún family ensemble:
@@ -115,6 +119,12 @@ Fzz Fzz Fzz Fzz |]
 Count: `1 . . 2 . . 3 . . 4 . .`
 :::
 
+:::compare title="Two contours, same strokes" left="Contour A" right="Contour B"
+- L M H H M L H | H M L L M H L
+- Chest, thigh, clap, clap, thigh, chest, clap | Clap, thigh, chest, chest, thigh, clap, chest
+- Same konkonkolo rhythm | Opposite shape
+:::
+
 :::tip
 **Glides are part of the language.** The article stresses that dùndún imitates tones *and glides*. On the body you can't bend pitch, but on the horn you can. Scoop into the high level and fall off the low one, and keep the rhythm exact.
 :::
@@ -131,6 +141,16 @@ Omele hi:  .  X  X  .  .  X  .  X  X  .  .  X
 Composite: O  X  X  O  O  X  O  X  X  O  O  X
 ```
 Lower part on 1, 4, 5, 7, 10, 11 (chest). Higher part on the other six pulses (clap). Composite = gúdúgúdú principle.
+:::
+
+:::tubs_player title="Play the omele interlock" pulses=12 bpm=80
+```text
+Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
+Omele lo:  O  .  .  O  O  .  O  .  .  O  O  .
+Omele hi:  .  X  X  .  .  X  .  X  X  .  .  X
+Composite: O  X  X  O  O  X  O  X  X  O  O  X
+```
+Training ostinati, not a transcription. Mute one part to hear the other.
 :::
 
 :::notation title="Interlocking omele training parts" meter=12/8
@@ -170,6 +190,16 @@ Clap 3:    X  .  X  .  X  .  X  .  X  .  X  .
 Feet:      F  .  .  F  .  .  F  .  .  F  .  .
 ```
 Shaker on the four-feel (2 per half-bar), claps on the six-feel (3 per half-bar).
+:::
+
+:::cross_rhythm title="Slow woro, two against three" ratio=2:3 bpm=62
+Shaker on the four-feel, claps on the six-feel. Training rendering of the slow-woro feel.
+:::
+
+:::compare title="Woro paces" left="Slow woro" right="Fast woro"
+- Distinct 2 against 3 on the shekere | 12/8 timeline pattern
+- Training grid, not a transcription | Standard-pattern bell over the omele composite
+- Dotted quarter around 62 | Dotted quarter around 112
 :::
 
 :::notation title="Slow woro 2 against 3 (training)" meter=12/8
@@ -230,6 +260,9 @@ Pulse:     1  2  3  4  5  6  7  8  9 10 11 12
 7-stroke:  X  .  X  .  X  X  .  X  .  X  .  X
 ```
 Only the 7-stroke row is a verified konkonkolo form (= standard pattern).
+:::
+
+:::pulse_clock title="Verified 7-stroke konkonkolo" pulses=12 bpm=84 pattern="X . X . X X . X . X . X"
 :::
 
 :::notation title="Konkonkolo training cells (3 and 5) against the verified 7-stroke" meter=12/8
