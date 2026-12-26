@@ -284,3 +284,14 @@ python3 -m tutor_src.validators
 ```
 
 `--new-subject` writes `book.yaml` and a starter `.md` chapter. Rebuild publishes `/etc/tutor/<book>/`.
+
+## Word-count ratchet
+
+Each Tutor chapter, plus Meditation `safety.md` and `roadmap.md`, has a committed
+word-count ceiling in `scripts/tutor_word_ratchets.json`. `scripts/check_site.rb`
+fails if a chapter grows past that ceiling or if a new chapter is missing from
+the file.
+
+Counts strip YAML front matter and then count whitespace-separated tokens. To
+expand a chapter on purpose, recount it, raise that file's integer, and commit
+the baseline with the chapter. See `docs/build-validation.md`.

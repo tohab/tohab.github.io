@@ -7,6 +7,9 @@ on:
       - "tutor_src/**"
       - "etc/tutor/**"
       - "tutor/**"
+      - "scripts/check_site.rb"
+      - "scripts/tutor_word_ratchets.json"
+      - "tests/check_site_test.rb"
       - ".github/workflows/tutor.yml"
   pull_request:
     branches: ["main"]
@@ -14,6 +17,9 @@ on:
       - "tutor_src/**"
       - "etc/tutor/**"
       - "tutor/**"
+      - "scripts/check_site.rb"
+      - "scripts/tutor_word_ratchets.json"
+      - "tests/check_site_test.rb"
       - ".github/workflows/tutor.yml"
   workflow_dispatch:
 
@@ -34,6 +40,12 @@ jobs:
           sudo apt-get install -y lilypond weasyprint poppler-utils python3-yaml
           python3 -c "import weasyprint, yaml; print('weasyprint', weasyprint.__version__)"
           lilypond --version | head -1
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+        with:
+          bundler-cache: true
+      - name: Test site checks
+        run: bundle exec ruby tests/check_site_test.rb
       - name: Unit tests
         run: python3 -m unittest discover -s tutor_src/tests -v
       - name: Build tutor books
