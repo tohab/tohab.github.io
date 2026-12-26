@@ -41,7 +41,7 @@ jobs:
           python3 -c "import weasyprint, yaml; print('weasyprint', weasyprint.__version__)"
           lilypond --version | head -1
       - name: Setup Ruby
-        uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           bundler-cache: true
       - name: Test site checks
