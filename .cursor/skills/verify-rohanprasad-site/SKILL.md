@@ -62,7 +62,7 @@ curl -sf http://127.0.0.1:4173/etc/tutor/
 
 3. Drive the mapped feature for the change under test. Start with [`features/README.md`](features/README.md). Prefer route paths and stable handles (`#navbar`, `[role=main]`, `main`, `.post-list`, `#ft-gate`) over coordinates.
 
-The helper `drive` command runs the two Ruby checks and the core-route HTTP/DOM assertions.
+The helper `drive` command runs the two Ruby checks and the core-route HTTP/DOM assertions. `scripts/check_site.rb` also enforces Tutor chapter word-count ceilings from `scripts/tutor_word_ratchets.json`.
 
 ## Evidence
 

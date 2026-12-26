@@ -8,6 +8,30 @@ Run `bundle exec ruby tests/check_site_test.rb`, `bash bin/build`, and
 `bundle exec ruby scripts/check_site.rb` before opening a PR. The deploy workflow
 runs the same checks and only uploads/deploys on main after they pass.
 
+## Tutor chapter word-count ratchet
+
+`scripts/check_site.rb` enforces committed Tutor chapter ceilings in
+`scripts/tutor_word_ratchets.json`. Covered files are:
+
+- `tutor_src/content/*/chapters/*.md`
+- `tutor_src/content/*/safety.md`
+- `tutor_src/content/*/roadmap.md`
+
+The count algorithm is `utf8-frontmatter-stripped-whitespace-tokens`: read the
+Markdown as UTF-8, strip a leading YAML front-matter block, then count
+whitespace-separated tokens. A chapter may stay at or shrink below its ceiling.
+Growing past the ceiling fails the check.
+
+To expand a chapter on purpose:
+
+1. Edit the chapter Markdown.
+2. Recount with `SiteCheck.tutor_chapter_word_count`.
+3. Set that chapter's integer in `scripts/tutor_word_ratchets.json` to the new count.
+4. Commit the chapter and the baseline together.
+
+A new Tutor chapter must be added to the baseline file before merge. Failure
+messages include a `fix:` clause that names the file and the allowed repair.
+
 ## RCG ownership boundary
 
 The RCG listing is unpublished. `_pages/rcg.md` and `_pages/rcg-apply.html` stay

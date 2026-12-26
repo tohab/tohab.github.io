@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'fileutils'
+require 'json'
 require 'tmpdir'
 require 'jekyll'
 require_relative '../scripts/check_site'
@@ -117,7 +118,7 @@ Dir.mktmpdir('site-check') do |root|
 
   File.write(File.join(output, 'sitemap.xml'), '<urlset><url><loc>https://site.invalid/rcg/</loc></url></urlset>')
   result = check.call
-  assert(!result.run && result.errors.include?('RCG must stay out of the sitemap'), 'RCG in the sitemap must fail')
+  assert(!result.run && result.errors.any? { |error| error.include?('RCG must stay out of the sitemap') && error.include?('fix:') }, 'RCG in the sitemap must fail')
   File.write(File.join(output, 'sitemap.xml'), '<urlset></urlset>')
   FileUtils.mkdir_p(File.join(output, 'rcg'))
   File.write(File.join(output, 'rcg/index.html'), '<html></html>')
@@ -212,4 +213,82 @@ Dir.mktmpdir('site-check') do |root|
   assert(check.call.run, 'Site should pass after restoring the valid fixture')
 end
 
-puts 'Build tests passed (duplicate outputs, authored/generated summaries, valid output, links/assets, JavaScript, unpublished RCG output, RCG sitemap exclusion, private files, pagination, Cloudflare beacon, published tests, Tutor sitemap, core routes/nav, unused images, CSS sanity, and broken-variant coverage).'
+def write_tutor_ratchet_fixture(source, chapters)
+  FileUtils.mkdir_p(File.join(source, 'scripts'))
+  chapters.each do |relative, body|
+    path = File.join(source, relative)
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, body)
+  end
+  ceilings = chapters.transform_values { |body| SiteCheck.tutor_chapter_word_count(body) }
+  File.write(
+    File.join(source, 'scripts/tutor_word_ratchets.json'),
+    JSON.pretty_generate(
+      'algorithm' => SiteCheck::TUTOR_WORD_COUNT_ALGORITHM,
+      'chapters' => ceilings
+    ) + "\n"
+  )
+  ceilings
+end
+
+Dir.mktmpdir('tutor-word-ratchet') do |root|
+  source = File.join(root, 'source')
+  output = File.join(root, 'output')
+  FileUtils.mkdir_p(File.join(source, '_pages'))
+  File.write(File.join(source, '_pages/blog.md'), "---\npagination:\n  per_page: 1\n---\n")
+  %w[
+    index.html blog/index.html blog/page/2/index.html music/index.html work/index.html
+    etc/index.html etc/tutor/index.html etc/games/index.html etc/films/index.html
+    resume/index.html secret/index.html tree/index.html tutor/index.html feed.xml sitemap.xml
+  ].each do |path|
+    FileUtils.mkdir_p(File.dirname(File.join(output, path)))
+    File.write(File.join(output, path), page_html)
+  end
+  File.write(File.join(output, 'sitemap.xml'), '<urlset></urlset>')
+  File.write(File.join(output, 'blog/index.html'), page_html('<ul class="post-list"><li>post</li></ul><a href="/blog/page/2/">next</a>'))
+  FileUtils.mkdir_p(File.join(output, 'meet'))
+  File.write(File.join(output, 'meet/index.html'), '<html><meta http-equiv="refresh" content="0; url=https://cal.com/example"></html>')
+  File.write(File.join(output, 'tutor/index.html'), '<html><meta http-equiv="refresh" content="0; url=/etc/tutor/"></html>')
+  FileUtils.mkdir_p(File.join(output, 'assets/css'))
+  FileUtils.mkdir_p(File.join(output, 'assets/fonts'))
+  FileUtils.mkdir_p(File.join(output, 'assets/img/home'))
+  File.write(File.join(output, 'assets/css/main.css'), MAIN_CSS)
+  File.write(File.join(output, 'assets/fonts/tabler-icons.woff2'), 'font')
+  File.write(File.join(output, 'assets/img/home/sapiens-first-mark.png'), 'png')
+  File.write(File.join(output, 'assets/img/home/banner.png'), 'png')
+
+  chapter_path = 'tutor_src/content/xaphoon/chapters/01-left-hand.md'
+  chapter_body = "---\nid: chapter-1\ntitle: Left Hand\n---\n\nSeal the open holes and keep hole 1 down.\n"
+  write_tutor_ratchet_fixture(source, chapter_path => chapter_body)
+  check = -> { SiteCheck.new(output, source: source) }
+  result = check.call
+  assert(result.run, "Tutor chapters at the committed baseline should pass: #{result.errors.join('; ')}")
+
+  File.write(File.join(source, chapter_path), chapter_body.sub('open holes', 'holes'))
+  result = check.call
+  assert(result.run, "Tutor chapters below the committed baseline should pass: #{result.errors.join('; ')}")
+  File.write(File.join(source, chapter_path), chapter_body)
+
+  File.write(File.join(source, chapter_path), chapter_body + "Extra padding words must fail the ratchet.\n")
+  result = check.call
+  assert(!result.run, 'Tutor chapter exceeding its baseline must fail')
+  exceed = result.errors.find { |error| error.include?('Tutor chapter exceeds word-count ratchet') }
+  assert(exceed, 'Exceeding a Tutor baseline must name the ratchet failure')
+  assert(exceed.include?(chapter_path), 'Exceeding a Tutor baseline must name the chapter path')
+  assert(exceed.include?('fix:'), 'Exceeding a Tutor baseline must include a fix: self-correction')
+  assert(exceed.include?('scripts/tutor_word_ratchets.json'), 'Exceeding a Tutor baseline must say how to update the committed ceiling')
+  File.write(File.join(source, chapter_path), chapter_body)
+  assert(check.call.run, 'Tutor ratchet fixture should pass after restoring the chapter')
+
+  new_chapter = 'tutor_src/content/meditation/chapters/01-meet-your-breath.md'
+  FileUtils.mkdir_p(File.dirname(File.join(source, new_chapter)))
+  File.write(File.join(source, new_chapter), "---\nid: chapter-1\n---\n\nMeet the breath before you try to control it.\n")
+  result = check.call
+  assert(!result.run, 'A new Tutor chapter missing from the baseline must fail')
+  missing = result.errors.find { |error| error.include?('Untracked Tutor chapter missing from word-count ratchet') }
+  assert(missing, 'Untracked Tutor chapters must be flagged')
+  assert(missing.include?(new_chapter), 'Untracked Tutor chapter errors must name the new file')
+  assert(missing.include?('fix:'), 'Untracked Tutor chapter errors must include a fix: self-correction')
+end
+
+puts 'Build tests passed (duplicate outputs, authored/generated summaries, valid output, links/assets, JavaScript, unpublished RCG output, RCG sitemap exclusion, private files, pagination, Cloudflare beacon, published tests, Tutor sitemap, core routes/nav, unused images, CSS sanity, Tutor chapter word-count ratchets, and broken-variant coverage).'
