@@ -48,44 +48,71 @@ post.data['description'] = nil
 Jekyll::AutoDescription.update(post)
 assert(post.data['description'] == 'First sentence.', 'Custom plugin must generate a missing summary')
 
+BEACON = '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "test"}\'></script>'
+NAV = <<~HTML.freeze
+  <nav id="navbar">
+    <a href="/blog/">blog</a>
+    <a href="/music/">music</a>
+    <a href="/work/">work</a>
+    <a href="/etc/">etc.</a>
+    <a href="/etc/tutor/">tutor</a>
+  </nav>
+HTML
+MAIN_CSS = <<~CSS.freeze
+  @font-face{font-family:tabler-icons;src:url('../fonts/tabler-icons.woff2')}
+  @media (max-width:767.98px){.navbar-nav{display:block}}
+  @media (max-width:860px){.home-hero{grid-template-columns:1fr}}
+  @media (max-width:640px){.home{padding:0}}
+CSS
+
+def page_html(body = 'content', beacon: BEACON, title: 'ok', nav: NAV)
+  "<html><head><title>#{title}</title></head><body>#{nav}<div role=\"main\">#{body}<img src=\"/assets/img/home/banner.png\" alt=\"\"></div>#{beacon}</body></html>"
+end
+
 Dir.mktmpdir('site-check') do |root|
   source = File.join(root, 'source')
   output = File.join(root, 'output')
   FileUtils.mkdir_p(File.join(source, '_pages'))
   File.write(File.join(source, '_pages/blog.md'), "---\npagination:\n  per_page: 1\n---\n")
-  beacon = '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "test"}\'></script>'
   %w[
     index.html blog/index.html blog/page/2/index.html music/index.html work/index.html
     etc/index.html etc/tutor/index.html etc/games/index.html etc/films/index.html
-    resume/index.html secret/index.html feed.xml sitemap.xml
+    resume/index.html secret/index.html tree/index.html tutor/index.html feed.xml sitemap.xml
   ].each do |path|
     FileUtils.mkdir_p(File.dirname(File.join(output, path)))
-    File.write(File.join(output, path), "<html>#{beacon}</html>")
+    File.write(File.join(output, path), page_html)
   end
   File.write(File.join(output, 'sitemap.xml'), '<urlset></urlset>')
-  File.write(File.join(output, 'blog/index.html'), "<ul class=\"post-list\"><li>post</li></ul><a href=\"/blog/page/2/\">next</a>#{beacon}")
+  File.write(File.join(output, 'blog/index.html'), page_html('<ul class="post-list"><li>post</li></ul><a href="/blog/page/2/">next</a>'))
   FileUtils.mkdir_p(File.join(output, 'meet'))
   File.write(File.join(output, 'meet/index.html'), '<html><meta http-equiv="refresh" content="0; url=https://cal.com/example"></html>')
-  FileUtils.mkdir_p(File.join(output, 'tutor'))
   File.write(File.join(output, 'tutor/index.html'), '<html><meta http-equiv="refresh" content="0; url=/etc/tutor/"></html>')
+  FileUtils.mkdir_p(File.join(output, 'assets/css'))
+  FileUtils.mkdir_p(File.join(output, 'assets/fonts'))
+  FileUtils.mkdir_p(File.join(output, 'assets/img/home'))
+  File.write(File.join(output, 'assets/css/main.css'), MAIN_CSS)
+  File.write(File.join(output, 'assets/fonts/tabler-icons.woff2'), 'font')
+  File.write(File.join(output, 'assets/img/home/sapiens-first-mark.png'), 'png')
+  File.write(File.join(output, 'assets/img/home/banner.png'), 'png')
   check = -> { SiteCheck.new(output, source: source) }
-  assert(check.call.run, 'Valid site should pass')
+  result = check.call
+  assert(result.run, "Valid site should pass: #{result.errors.join('; ')}")
 
-  File.write(File.join(output, 'index.html'), "<a href=\"/missing/\">broken</a>#{beacon}")
+  File.write(File.join(output, 'index.html'), page_html('<a href="/missing/">broken</a>'))
   result = check.call
   assert(!result.run && result.errors.any? { |error| error.include?('Missing internal target /missing/') }, 'Missing internal target must fail')
 
-  File.write(File.join(output, 'index.html'), "<a href=\"https://site.invalid/missing/\">absolute internal link</a>#{beacon}")
+  File.write(File.join(output, 'index.html'), page_html('<a href="https://site.invalid/missing/">absolute internal link</a>'))
   assert(!check.call.run, 'Absolute same-host links must also be checked')
-  File.write(File.join(output, 'index.html'), "<a href=\"https://external.invalid/unavailable/\">external</a>#{beacon}")
+  File.write(File.join(output, 'index.html'), page_html('<a href="https://external.invalid/unavailable/">external</a>'))
   assert(check.call.run, 'External requests must not be part of offline release checks')
 
-  File.write(File.join(output, 'index.html'), "<script src=\"/missing.js\"></script>#{beacon}")
+  File.write(File.join(output, 'index.html'), page_html('<script src="/missing.js"></script>'))
   assert(!check.call.run, 'Missing JavaScript asset must fail')
-  File.write(File.join(output, 'index.html'), "<script>const = ;</script>#{beacon}")
+  File.write(File.join(output, 'index.html'), page_html('<script>const = ;</script>'))
   result = check.call
   assert(!result.run && result.errors.any? { |error| error.include?('Inline JavaScript') }, 'Invalid JavaScript must fail')
-  File.write(File.join(output, 'index.html'), "<script>const answer = 42;</script>#{beacon}")
+  File.write(File.join(output, 'index.html'), page_html('<script>const answer = 42;</script>'))
   assert(check.call.run, 'Valid JavaScript should pass')
 
   File.write(File.join(output, 'sitemap.xml'), '<urlset><url><loc>https://site.invalid/rcg/</loc></url></urlset>')
@@ -112,15 +139,15 @@ Dir.mktmpdir('site-check') do |root|
   assert(!result.run && result.errors.any? { |error| error.include?('secret_plain') }, 'Private draft directory must fail')
   FileUtils.rm_r(File.join(output, 'secret_plain'))
 
-  File.write(File.join(output, 'blog/index.html'), "<ul class=\"post-list\"></ul>#{beacon}")
+  File.write(File.join(output, 'blog/index.html'), page_html('<ul class="post-list"></ul>'))
   result = check.call
   assert(!result.run && result.errors.any? { |error| error.include?('posts per page') }, 'Disabled pagination must fail')
-  File.write(File.join(output, 'blog/index.html'), "<ul class=\"post-list\"><li>post</li></ul><a href=\"/blog/page/2/\">next</a>#{beacon}")
+  File.write(File.join(output, 'blog/index.html'), page_html('<ul class="post-list"><li>post</li></ul><a href="/blog/page/2/">next</a>'))
 
-  File.write(File.join(output, 'index.html'), '<html></html>')
+  File.write(File.join(output, 'index.html'), page_html('content', beacon: ''))
   result = check.call
   assert(!result.run && result.errors.any? { |error| error.include?('Missing Cloudflare beacon') }, 'Missing Cloudflare beacon must fail')
-  File.write(File.join(output, 'index.html'), "<html>#{beacon}</html>")
+  File.write(File.join(output, 'index.html'), page_html)
   assert(check.call.run, 'Redirect stubs may omit the Cloudflare beacon')
 
   FileUtils.mkdir_p(File.join(output, 'etc/tutor/flashcards/tests'))
@@ -135,6 +162,54 @@ Dir.mktmpdir('site-check') do |root|
   assert(!result.run && result.errors.any? { |error| error.include?('Legacy Tutor redirect') }, 'Legacy Tutor redirects in the sitemap must fail')
   File.write(File.join(output, 'sitemap.xml'), '<urlset></urlset>')
   assert(check.call.run, 'Site should pass after removing legacy Tutor sitemap URLs')
+
+  File.write(File.join(output, 'index.html'), page_html('<a href="/missing/">broken</a>'))
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Missing internal target /missing/') }, 'Broken internal link variant must fail')
+  File.write(File.join(output, 'index.html'), page_html)
+
+  File.write(File.join(output, 'music/index.html'), page_html('content', beacon: ''))
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Missing Cloudflare beacon: music/index.html') }, 'Missing beacon variant must fail')
+  File.write(File.join(output, 'music/index.html'), page_html)
+
+  File.write(File.join(output, 'sitemap.xml'), '<urlset><url><loc>https://site.invalid/tutor/</loc></url></urlset>')
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Legacy Tutor redirect') }, 'Legacy sitemap URL variant must fail')
+  File.write(File.join(output, 'sitemap.xml'), '<urlset></urlset>')
+
+  File.write(File.join(output, 'assets/img/home/orphan.png'), 'png')
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Unreferenced image: assets/img/home/orphan.png') }, 'Unreferenced image variant must fail')
+  File.delete(File.join(output, 'assets/img/home/orphan.png'))
+  assert(check.call.run, 'Allowlisted unused homepage mark must not fail the unused-image check')
+
+  File.write(File.join(output, 'index.html'), page_html('content', title: ''))
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Empty title on /') }, 'Empty title must fail')
+  File.write(File.join(output, 'index.html'), page_html)
+
+  File.write(File.join(output, 'work/index.html'), page_html('content', nav: '<nav id="navbar"><a href="/blog/">blog</a></nav>'))
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Missing nav link /music/ on /work/') }, 'Broken nav variant must fail')
+  File.write(File.join(output, 'work/index.html'), page_html)
+
+  File.write(File.join(output, 'index.html'), page_html('<img src="/assets/img/prof_pic.png" alt="">'))
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Legacy deleted asset referenced') }, 'Legacy deleted PNG reference must fail')
+  File.write(File.join(output, 'index.html'), page_html)
+
+  File.write(File.join(output, 'assets/css/main.css'), MAIN_CSS + "@font-face{font-family:tabler-icons;src:url('../fonts/tabler-icons.woff2')}\n")
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Duplicate Tabler icon font declarations') }, 'Duplicate Tabler font declarations must fail')
+  File.write(File.join(output, 'assets/css/main.css'), MAIN_CSS)
+
+  FileUtils.mkdir_p(File.join(output, 'tutor/assets'))
+  File.write(File.join(output, 'tutor/assets/tutor.css'), 'body{}')
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Legacy Tutor asset copied') }, 'Copied legacy Tutor assets must fail')
+  FileUtils.rm_r(File.join(output, 'tutor/assets'))
+  assert(check.call.run, 'Site should pass after restoring the valid fixture')
 end
 
-puts 'Build tests passed (duplicate outputs, authored/generated summaries, valid output, links/assets, JavaScript, unpublished RCG output, RCG sitemap exclusion, private files, pagination, Cloudflare beacon, published tests, Tutor sitemap).'
+puts 'Build tests passed (duplicate outputs, authored/generated summaries, valid output, links/assets, JavaScript, unpublished RCG output, RCG sitemap exclusion, private files, pagination, Cloudflare beacon, published tests, Tutor sitemap, core routes/nav, unused images, CSS sanity, and broken-variant coverage).'

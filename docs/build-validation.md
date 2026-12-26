@@ -12,12 +12,11 @@ runs the same checks and only uploads/deploys on main after they pass.
 
 The RCG listing is unpublished. `_pages/rcg.md` and `_pages/rcg-apply.html` stay
 in the repo with `published: false`, and `assets/rcg/` is excluded in `_config.yml`.
-`scripts/check_site.rb` fails if `/rcg`, `/rcg-apply`, or `assets/rcg` appear in
-the built site, and if `/rcg/` appears in the sitemap. There is no
-`_layouts/encrypted_gallery.html` in the current tree.
+There is no `_layouts/encrypted_gallery.html` in the current tree.
 
-That check proves build preservation, not successful password unlock or rendering
-inside the encrypted content. Those remain the RCG workstream's runtime checks.
+Release checks prove unpublished RCG output stays out of `_site`. They do not prove
+password unlock or rendering inside encrypted content. Those remain the RCG
+workstream's runtime checks.
 Rebase this branch onto current main before merge and rerun validation if the gallery
 changes. Never copy uncommitted changes from another agent's checkout.
 
@@ -25,14 +24,13 @@ changes. Never copy uncommitted changes from another agent's checkout.
 
 - Image generation and HTML/JS minification remain off during this migration. Existing
   responsive image files are retained. They need their own performance/compatibility pass.
-- Internal file targets and inline JavaScript syntax block publishing. External links
-  have a separate manual audit, without suppressed failures, because external services
-  can return bot-blocking responses. This does not assert all external links are healthy.
-- All internal targets in rendered page links, image/script sources, stylesheets,
-  and iframe sources must exist. There is no missing-link allowlist.
+- External links have a separate manual audit, without suppressed failures, because
+  external services can return bot-blocking responses. This does not assert all
+  external links are healthy.
+- There is no missing-link allowlist.
 - A pre-write hook rejects duplicate output destinations. The unused profiles theme
   sample is excluded because it also claimed /work/.
-- Source assets embedded in CSS or in runtime-generated JavaScript are not fully crawled.
+- Runtime-generated JavaScript asset references are not fully crawled.
 - Docker configuration uses the same Ruby/gems, but must also be built on a Docker host.
 
 ## First-pass validation recorded on 2026-10-28
