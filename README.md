@@ -28,9 +28,9 @@ This fork of the **al-folio** theme powers [rohanprasad.org](https://www.rohanpr
 
 - Navigation labels/URLs: `_config.yml`
 - Home page layout: `_layouts/home.liquid` + `_sass/_home.scss`
-- Collapsible panel styling/behavior: `_sass/_layout.scss` + `assets/js/collapsible-panels.js`
+- Collapsible panel styling/behavior: `_sass/_layout.scss`
 - Footnote tooltips: `assets/js/footnotes.js` + `_sass/_layout.scss`
-- Blog hover previews: `_includes/scripts/blog_hover_preview.liquid` + `assets/js/blog-hover-previews.js`
+- Blog hover previews: `_includes/scripts/blog_hover_preview.liquid`
 - Secret posts list + unlock UI: `_pages/secret.md` + `_layouts/secret_post.html`
 - Game gallery + game pages: `_pages/etc-games.md` + `_layouts/games.liquid` + `_layouts/game.liquid`
 
@@ -81,7 +81,7 @@ bash bin/build
 bundle exec ruby scripts/check_site.rb
 ```
 
-Every pull request runs these checks. They verify core routes, eight-post pagination, internal link targets, inline JavaScript syntax, excluded development/private files, that unpublished RCG listing output is absent, and that `/rcg` stays out of the sitemap. PRs never deploy; a successful main-branch run publishes through Pages. The external-link audit remains a separate manual workflow because third-party sites can block CI requests.
+Every pull request runs these checks. PRs never deploy; a successful main-branch run publishes through Pages. The external-link audit remains a separate manual workflow because third-party sites can block CI requests.
 
 The root npm dependencies remain formatting tools. RCG's browser code, encryption, and assets are owned by its separate workstream; this build migration does not add, update, or bundle its JavaScript dependencies. See [build validation](docs/build-validation.md) for scope and known limitations.
 
@@ -199,7 +199,7 @@ How it works:
 - Previews pull `preview_image` or `thumbnail` if present; otherwise they show text only.
 - The summary is `description` if provided, else a truncated excerpt of the post body.
 - The hover card only shows on pointer/hover devices; it is disabled on touch-first screens.
-- The shared data + styles live in `_includes/scripts/blog_hover_preview.liquid`, and the behavior lives in `assets/js/blog-hover-previews.js`.
+- The shared data + styles live in `_includes/scripts/blog_hover_preview.liquid`.
 
 ### Secret posts (password-gated content)
 
