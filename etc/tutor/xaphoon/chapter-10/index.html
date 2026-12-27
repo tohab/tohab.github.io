@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 10 · Extended Techniques · Standard C Xaphoon</title>
+  <meta name="description" content="The published chart ends at ordinary notes. This chapter keeps those notes honest, then opens the colours the maker actually names, and labels everything else Experimental.">
+  <link rel="canonical" href="https://www.rohanprasad.org/etc/tutor/xaphoon/chapter-10/">
+  
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css" media="" id="highlight_theme_light">
+  <link rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css" media="none" id="highlight_theme_dark">
+  <script src="/assets/js/theme.js"></script>
+  <script>initTheme();</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700|Source+Sans+3:400,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/tutor.css">
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  
+  <header>
+    <nav id="navbar" class="navbar navbar-light navbar-expand-md fixed-top" role="navigation">
+      <div class="container">
+        <a class="navbar-brand title font-weight-bold" href="/">Rohan Prasad</a>
+        <button
+          class="navbar-toggler collapsed ml-auto"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar top-bar"></span>
+          <span class="icon-bar middle-bar"></span>
+          <span class="icon-bar bottom-bar"></span>
+        </button>
+        <div class="collapse navbar-collapse text-right" id="navbarNav">
+          <ul class="navbar-nav ml-auto flex-nowrap">
+            <li class="nav-item"><a class="nav-link" href="/blog/">blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="/music/">music</a></li>
+            <li class="nav-item"><a class="nav-link" href="/work/">work</a></li>
+            <li class="nav-item dropdown active">
+              <a
+                class="nav-link dropdown-toggle"
+                href="/etc/"
+                id="navbarDropdown-etc"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >etc.<span class="sr-only">(current)</span></a>
+              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown-etc">
+                <a class="dropdown-item" href="/etc/films/">films</a>
+                <a class="dropdown-item" href="/etc/games/">games</a>
+                <a class="dropdown-item active" href="/etc/tutor/">tutor</a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <button id="search-toggle" type="button" title="Search">
+                <span class="nav-link"><i class="ti ti-search"></i></span>
+              </button>
+            </li>
+            <li class="nav-item toggle-container">
+              <button id="light-toggle" type="button" title="Change theme">
+                <span class="nav-link">
+                  <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
+                  <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  
+  <main id="main" class="wrap">
+    
+    <header class="hero" id="top">
+      <div class="hero-num" aria-hidden="true">10</div>
+      <span class="kicker">EXTENDED · C4–C6</span>
+      <h1 class="chapter-title">Extended Techniques</h1>
+      <p class="lead">The published chart ends at ordinary notes. This chapter keeps those notes honest, then opens the colours the maker actually names, and labels everything else Experimental.</p>
+      <div class="meta-row"><span class="chip">Range C4–C6</span><span class="chip amber">Est. workout 30–35 min</span><span class="chip slate">Focus bends, microtones, colour fingerings, documented effects, experimental multiphonics</span></div>
+    </header>
+    
+<nav class="section-nav" aria-label="Chapter sections"><a href="#documented">Documented</a><a href="#bends">Bends</a><a href="#colour">Colour</a><a href="#sax">From sax</a><a href="#multi">Multiphonics</a><a href="#practice">Practice</a><a href="#references">References</a></nav>
+<h2 id="documented">What the maker actually documents</h2>
+<p>The official fingering-charts page is short and useful. Notes bend easily. You can make &quot;unique sound effects by <strong>trilling and bending together</strong>, or by <strong>humming while playing</strong>, which makes a bluesy wail.&quot; Then the closer: the Xaphoon is a new instrument, and there are no rules.</p>
+<p>The Pocket Sax booklet documents <strong>jaw vibrato</strong> as the same motion that fine-tunes pitch, and it invites exaggerated lip motion for expressive bends. The European booklet says tone colour can also be changed by <strong>vibrating the tongue</strong> or other variations, and that the horn can be overblown twice if you want to try.</p>
+<p>That is the documented list. Everything else in this chapter is either a transfer from saxophone and clarinet technique, or <strong>Experimental</strong>. No fingering in this chapter is new unless it already lives on the verified C chart. A4 stays <span class="note-pill">A4 · 1234-----</span>.</p>
+
+    <aside class="callout takeaway">
+      <div class="callout-label"><span>Documented, then experimental</span></div>
+      <p><strong>Humming, bends, trills-plus-bends, and jaw vibrato are on the maker&#x27;s pages.</strong> Multiphonics, altissimo fingerings above C6, and most colour fingerings are not. Those stay Experimental.</p>
+    </aside>
+    
+<blockquote class="pull-quote">The chart gives you the notes. The lip gives you the rest of the sentence.</blockquote>
+<h2 id="bends">Bends, glissandi, and quarter tones</h2>
+<p>Chapter 1 already asked for a quarter-step jaw bend on G4. Chapter 7 used the same bend on blue notes. The official pages say notes bend easily, and the European booklet puts the range at about a half-step up or down with lip pressure.</p>
+<p><strong>Lip bend.</strong> Hold G4. Drop the jaw a quarter tone, return, then a half step if the reed allows it. Do not uncover a hole to fake the bend. The seal stays shut.</p>
+<p><strong>Finger-shade bend.</strong> Roll the pad so a closed hole becomes a partial hole. Pitch falls as the hole opens. This is the same mechanic as the C♯4 half-hole <span class="note-pill">C#4 · 12345678|</span>, used as a continuous control instead of a landing.</p>
+<p><strong>Glissando.</strong> Combine them. Shade the lowest closed hole while the jaw follows. On a long G4, roll hole 5 open by degrees. The official chart uses a half-hole on only two published notes, C♯4 and G♯5 <span class="note-pill">G#5 · -2345678|</span>. A continuous shade is a colour, not a new chart note.</p>
+
+    
+    <div class="metronome" data-metronome
+         data-slug="ch10-lip-bends"
+         data-bpm="60"
+         data-beats="4"
+         data-meter="4/4"
+         data-subdivision="1"
+         data-dot-step="1"
+         data-feel=""
+         data-pattern=""
+         role="group"
+         aria-label="Metronome for ch10-lip-bends, 60 BPM, 4/4">
+      <button type="button" class="metro-play" aria-pressed="false" aria-label="Play metronome">Play</button>
+      <button type="button" class="metro-minus" aria-label="Decrease tempo">−</button>
+      <span class="metro-bpm" aria-live="polite">60</span>
+      <button type="button" class="metro-plus" aria-label="Increase tempo">+</button>
+      <span class="metro-dots" aria-hidden="true"><span class="metro-dot" data-beat="0" aria-hidden="true"></span><span class="metro-dot" data-beat="1" aria-hidden="true"></span><span class="metro-dot" data-beat="2" aria-hidden="true"></span><span class="metro-dot" data-beat="3" aria-hidden="true"></span></span>
+      <button type="button" class="metro-sub" data-sub="1" aria-pressed="true" aria-label="Subdivision 1×">1×</button>
+      <button type="button" class="metro-sub" data-sub="2" aria-pressed="false" aria-label="Subdivision 2×">2×</button>
+      <button type="button" class="metro-sub" data-sub="3" aria-pressed="false" aria-label="Subdivision 3×">3×</button>
+    </div>
+    
+    <div class="score-wrap">
+      <h3>Lip bends on G4 and C5</h3>
+      <p class="note">Hold each note. Bend down a quarter tone on the second half of the bar, then return. Tuner optional; ears required.</p>
+      <p class="score-hint">scroll →</p>
+      <div class="score"><img src="../assets/music/ch10-lip-bends.svg" alt="Lip bends on G4 and C5 in treble clef"></div>
+    </div>
+    
+
+    <aside class="callout try_this">
+      <div class="callout-label"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8c2-4 8-4 10 0-2 4-8 4-10 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span>Try this</span></div>
+      <p><strong>Quarter-tone ladder, Experimental as a scale, verified as a mechanic.</strong> Play G4. Shade hole 5 until the tuner reads about 50 cents flat. Hold that quarter tone for four counts. Then shade further to F♯4 territory without jumping to the F♯4 cross-fingering <span class="note-pill">F#4 · 12345-78-</span>. Pass when you can park the quarter tone twice in a row. The 50-cent landing is ear training, not a published fingering.</p>
+    </aside>
+    
+
+    <aside class="callout check">
+      <div class="callout-label"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.6 8.2 7 10.5 11.5 5.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Seal / intonation check</span></div>
+      <p>A half-hole that wanders makes a quarter tone, which Chapter 2 already warned about. Here the wander is the point. Park it on purpose, then close the hole fully and recover G4.</p>
+    </aside>
+    
+
+    <section class="tutor-widget tutor-widget-drone" data-widget="drone" data-root="G4" data-bpm="66">
+      <h2>Bend against G4</h2>
+      <div class="widget-live">
+      <p>Hold G4, bend a quarter tone flat with the jaw, return. Then shade hole 5 and listen to the same drop from the finger.</p>
+      <p>Root <strong>G4</strong> · 66 BPM</p>
+      <div class="widget-controls widget-roots"><button type="button" class="widget-choice" data-drone-root="C4">C4</button><button type="button" class="widget-choice" data-drone-root="F4">F4</button><button type="button" class="widget-choice" data-drone-root="G4">G4</button><button type="button" class="widget-choice" data-drone-root="A4">A4</button><button type="button" class="widget-choice" data-drone-root="Bb4">Bb4</button><button type="button" class="widget-choice" data-drone-root="C5">C5</button></div>
+      <div class="widget-controls widget-intervals"><button type="button" class="widget-choice" data-interval="unison">Unison</button><button type="button" class="widget-choice" data-interval="P5">Fifth</button><button type="button" class="widget-choice" data-interval="P8">Octave</button></div>
+      <div class="widget-controls">
+        <button type="button" class="widget-choice" data-play data-drone-play>Play drone</button>
+      </div>
+    </div>
+      <div class="widget-print">
+      <p><strong>Bend against G4</strong></p>
+      <p>Hold G4, bend a quarter tone flat with the jaw, return. Then shade hole 5 and listen to the same drop from the finger.</p>
+      <p>Root G4 · 392.0 Hz concert · 66 BPM. Hold the written note against the drone and listen for beats.</p>
+    </div>
+    </section>
+    
+<p>Wikipedia notes that the short tube and large holes make pitch easy to raise and lower, which is why players use the horn for scales outside twelve-tone equal temperament. That is a description of the instrument, not a published microtonal fingering chart. Treat non-equal steps as <strong>Experimental</strong> ear work on top of verified fingerings.</p>
+<h2 id="colour">Vibrato, subtone, humming, trills</h2>
+<p><strong>Vibrato.</strong> Official booklet: slight regular chewing motion of the lower jaw, pitch moving with lip pressure. Establish the pitch, add a subtle vibrato toward the end of the note, finish on the pitch. Same as a singer. Your sax jaw vibrato transfers. Keep it narrower than a ballad tenor vibrato until the open holes stop leaking.</p>
+<p><strong>Subtone.</strong> Already in Chapter 2. Air with less core. Pitch wants to go sharp as you soften if the jaw closes. On C4, practise <strong>pp</strong> to <strong>mf</strong> with the tuner still.</p>
+<p><strong>Humming.</strong> Documented. Play a stable G4 and hum a fifth above, then a unison, then a fourth. The maker calls the result a bluesy wail. Keep the reed speaking. If the hum kills the reed, the hum is too loud or the lip collapsed.</p>
+<p><strong>Trill plus bend.</strong> Documented as a pair. Trill G4 to A4, <span class="note-pill">G4 · 12345----</span> to <span class="note-pill">A4 · 1234-----</span>, and sag the jaw on the A4. Then reverse: trill, and lift the pitch on the upper note. Slow first.</p>
+
+    
+    <div class="metronome" data-metronome
+         data-slug="ch10-trill-bend"
+         data-bpm="72"
+         data-beats="4"
+         data-meter="4/4"
+         data-subdivision="1"
+         data-dot-step="1"
+         data-feel=""
+         data-pattern=""
+         role="group"
+         aria-label="Metronome for ch10-trill-bend, 72 BPM, 4/4">
+      <button type="button" class="metro-play" aria-pressed="false" aria-label="Play metronome">Play</button>
+      <button type="button" class="metro-minus" aria-label="Decrease tempo">−</button>
+      <span class="metro-bpm" aria-live="polite">72</span>
+      <button type="button" class="metro-plus" aria-label="Increase tempo">+</button>
+      <span class="metro-dots" aria-hidden="true"><span class="metro-dot" data-beat="0" aria-hidden="true"></span><span class="metro-dot" data-beat="1" aria-hidden="true"></span><span class="metro-dot" data-beat="2" aria-hidden="true"></span><span class="metro-dot" data-beat="3" aria-hidden="true"></span></span>
+      <button type="button" class="metro-sub" data-sub="1" aria-pressed="true" aria-label="Subdivision 1×">1×</button>
+      <button type="button" class="metro-sub" data-sub="2" aria-pressed="false" aria-label="Subdivision 2×">2×</button>
+      <button type="button" class="metro-sub" data-sub="3" aria-pressed="false" aria-label="Subdivision 3×">3×</button>
+    </div>
+    
+    <div class="score-wrap">
+      <h3>Trill G4–A4, then bend</h3>
+      <p class="note">Trill the eighths. On the half notes, add a jaw bend down and back.</p>
+      <p class="score-hint">scroll →</p>
+      <div class="score"><img src="../assets/music/ch10-trill-bend.svg" alt="Trill G4–A4, then bend in treble clef"></div>
+    </div>
+    
+
+    <aside class="callout try_this">
+      <div class="callout-label"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8c2-4 8-4 10 0-2 4-8 4-10 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span>Try this</span></div>
+      <p>Hum a concert D5 while holding G4. Then hum G4 against G4. Record eight seconds of each. Pass when the reed stays in the sound and the hum is a separate pitch, not a growl that chokes the reed.</p>
+    </aside>
+    
+<h2 id="sax">Techniques you already own on saxophone</h2>
+<p>These are ordinary saxophone colours. They are not printed as Xaphoon fingerings. Transfer them, then listen, because the shorter tube and open holes change the noise.</p>
+<p><strong>Flutter tongue.</strong> Roll an R, or flutter the throat. Pitch often sags. Park G4, flutter for two counts, stop the flutter, recover the pitch. <strong>Experimental</strong> only in the sense that no Maui page names it; the mechanic is standard single-reed technique.</p>
+<p><strong>Growl.</strong> Hum a rough pitch while playing, which is the documented hum with more noise, or flutter. Start from the documented hum, then roughen it.</p>
+<p><strong>Slap tongue.</strong> A sax slap is a suction pop of the reed. On this mouthpiece the reed is a tenor reed on a wide table, so the slap can speak. Keep it dry and short. If the slap pulls the reed off the table, the ligature is loose. Not documented on the Maui pages. Treat as a sax transfer.</p>
+<p><strong>Circular breathing.</strong> Same bagpipe logic as on sax: cheeks as reservoir, inhale through the nose, keep the reed vibrating. Easier on a resistant horn than on a flute. This horn is not a high-resistance alto. Practise on G5 <span class="note-pill">G5 · -23456789</span> first, where the second-register lip already firms the reed. <strong>Experimental</strong> on Xaphoon; standard on sax.</p>
+<p><strong>Alternate and timbral fingerings.</strong> The official chart gives one primary fingering per chromatic note, plus the lip variants for E♭4 and F♯5. Cross-fingerings already on the chart, such as B4 <span class="note-pill">B4 · 12-45----</span>, G♯4 <span class="note-pill">G#4 · 1234-67--</span>, and C♯5 <span class="note-pill">C#5 · 1-345----</span>, are alternate colours by construction. Any other hole pattern is <strong>Experimental</strong>. Do not invent a nine-character code and treat it as chart. If a colour fingering speaks, write the holes in words, check it against a tuner, and keep it in a notebook.</p>
+
+    <aside class="callout try_this">
+      <div class="callout-label"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8c2-4 8-4 10 0-2 4-8 4-10 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span>Try this</span></div>
+      <p><strong>Timbral pair, Experimental.</strong> Play B♭4 as <span class="note-pill">Bb4 · 123------</span>. Then play the same pitch with the B4 fingering <span class="note-pill">B4 · 12-45----</span> and a flatter lip, if it will speak as B♭. Compare colour. If the second version will not sit on B♭, drop it. The chart&#x27;s B♭4 remains <span class="fingering">123------</span>.</p>
+    </aside>
+    
+<p><strong>Altissimo, beyond the published range.</strong> The official C chart ends at <strong>C6</strong>. Chapter 8 stops there on purpose. The European booklet says the instruments can be overblown twice. Wikipedia says experienced players can extend the larger horns above the standard two octaves. No official fingering above C6 is published. Anything above C6 is <strong>Experimental</strong>: start from C6, keep the seal, add a little more mouthpiece and lip, and see whether a stable pitch appears. Do not write a fingering into the chart. If it squeals, you are biting.</p>
+
+    <aside class="callout trap">
+      <div class="callout-label"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 14.4 13H1.6Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 6v3.2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="11.2" r="0.7" fill="currentColor"/></svg><span>Saxophonist trap</span></div>
+      <p>Sax altissimo fingerings do not transfer as a list. The bore overblows at the twelfth, hole 1 is a vent rather than a speaker key, and the published compass ends at C6. Explore above that only as ear work.</p>
+    </aside>
+    
+<h2 id="multi">Multiphonics</h2>
+<p><strong>No documented Xaphoon multiphonic fingerings turned up</strong> on xaphoon.com, the official C, B♭, D, or Low G charts, the Pocket Sax booklet, or the European instruction booklet. Clarinet and saxophone multiphonic charts do not transfer as facts. A cylindrical pipe that overblows at the twelfth can still split into two pitches when a fingering leaves competing resonances, which is ordinary single-reed acoustics. That possibility is not a fingering chart.</p>
+<p>So: multiphonics may be possible. Treat every multiphonic fingering as <strong>Experimental</strong>.</p>
+<p>A method for finding them, without inventing codes:</p>
+<ol><li>Start from a stable, verified fingering, for example G4 <span class="note-pill">G4 · 12345----</span> or C4 <span class="note-pill">C4 · 123456789</span>.</li><li>Open or shade <strong>one</strong> hole that is not simply the next scale step. Leave the rest sealed.</li><li>Change only one thing at a time: lip, depth, or air speed.</li><li>Listen for two pitches, or a beat that is not vibrato. If you hear a noisy leak, it is a leak.</li><li>Write the holes in words, the pitch pair if you can name it, and the date. If it does not repeat tomorrow, it was a squeak.</li></ol>
+
+    <aside class="callout try_this">
+      <div class="callout-label"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8c2-4 8-4 10 0-2 4-8 4-10 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span>Try this</span></div>
+      <p><strong>Experimental multiphonic hunt, four minutes.</strong> From G4, lift hole 3 only, keep 1, 2, 4, and 5 closed, and blow as for G4. Then try the same shape with second-register lip. Write what you hear. Do not add the result to the chapter chart. If nothing splits, that is a valid result.</p>
+    </aside>
+    
+
+    <aside class="callout check">
+      <div class="callout-label"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.6 8.2 7 10.5 11.5 5.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Seal / intonation check</span></div>
+      <p>A multiphonic that only appears when hole 9 leaks is a seal failure. Reset C4, then hunt again.</p>
+    </aside>
+    
+<h2 id="practice">Practice</h2>
+<p>Work one colour at a time. The ordinary notes still have to sit in tune, or the effects are just noise.</p>
+
+    
+    <div class="metronome" data-metronome
+         data-slug="ch10-colour-study"
+         data-bpm="66"
+         data-beats="4"
+         data-meter="4/4"
+         data-subdivision="1"
+         data-dot-step="1"
+         data-feel=""
+         data-pattern=""
+         role="group"
+         aria-label="Metronome for ch10-colour-study, 66 BPM, 4/4">
+      <button type="button" class="metro-play" aria-pressed="false" aria-label="Play metronome">Play</button>
+      <button type="button" class="metro-minus" aria-label="Decrease tempo">−</button>
+      <span class="metro-bpm" aria-live="polite">66</span>
+      <button type="button" class="metro-plus" aria-label="Increase tempo">+</button>
+      <span class="metro-dots" aria-hidden="true"><span class="metro-dot" data-beat="0" aria-hidden="true"></span><span class="metro-dot" data-beat="1" aria-hidden="true"></span><span class="metro-dot" data-beat="2" aria-hidden="true"></span><span class="metro-dot" data-beat="3" aria-hidden="true"></span></span>
+      <button type="button" class="metro-sub" data-sub="1" aria-pressed="true" aria-label="Subdivision 1×">1×</button>
+      <button type="button" class="metro-sub" data-sub="2" aria-pressed="false" aria-label="Subdivision 2×">2×</button>
+      <button type="button" class="metro-sub" data-sub="3" aria-pressed="false" aria-label="Subdivision 3×">3×</button>
+    </div>
+    
+    <div class="score-wrap">
+      <h3>Colour study · bend, hum, recover</h3>
+      <p class="note">Hold G4, bend, recover. Then C5. Hum on the last two bars if you want; the notes stay the same.</p>
+      <p class="score-hint">scroll →</p>
+      <div class="score"><img src="../assets/music/ch10-colour-study.svg" alt="Colour study · bend, hum, recover in treble clef"></div>
+    </div>
+    
+
+    <section class="exit-check" id="exit-check">
+      <h2>Exit check</h2>
+      <label class="check-row"><input type="checkbox"> <span>A jaw bend on G4 returns to the original pitch.</span></label><label class="check-row"><input type="checkbox"> <span>A parked quarter-tone shade holds for four counts, then G4 returns clean.</span></label><label class="check-row"><input type="checkbox"> <span>Humming on G4 leaves the reed speaking.</span></label><label class="check-row"><input type="checkbox"> <span>You can say that no official Xaphoon multiphonic chart was found, and you have a written Experimental note from the hunt.</span></label>
+    </section>
+    
+
+    <section class="practice" id="practice">
+      <h2>30–35 minute workout</h2>
+      <div class="tempo-ladder"><span>♩=60</span><span>♩=72</span></div>
+      <label class="check-row"><input type="checkbox"> <span>5 min — tuning check from Chapter 9, then jaw vibrato on G4 and C5.</span></label><label class="check-row"><input type="checkbox"> <span>6 min — lip bends and the quarter-tone shade, tuner on.</span></label><label class="check-row"><input type="checkbox"> <span>5 min — trill plus bend, then humming on G4.</span></label><label class="check-row"><input type="checkbox"> <span>5 min — flutter, slap, and a short circular-breath attempt on G5.</span></label><label class="check-row"><input type="checkbox"> <span>6 min — Experimental multiphonic hunt, notes in a notebook.</span></label><label class="check-row"><input type="checkbox"> <span>4 min — colour study, then the exit check.</span></label>
+      <p class="note">If the reed stops speaking, you left the documented techniques and started fighting the horn. Go back to G4.</p>
+    </section>
+    
+<h2 id="references">References</h2>
+<ul><li>Maui Xaphoon, <a href="https://xaphoon.com/pages/fingering-charts" rel="noopener noreferrer">Fingering charts</a>: bends, trilling and bending together, humming while playing.</li><li>Maui Xaphoon, <a href="https://cdn.shopify.com/s/files/1/0267/3777/0547/files/pocketsax-booklet.pdf" rel="noopener noreferrer">Pocket Sax booklet PDF</a>: jaw vibrato, lip bends, fine tuning.</li><li>Maui Xaphoon, <a href="https://cdn.shopify.com/s/files/1/0267/3777/0547/files/fingeringchart.pdf" rel="noopener noreferrer">two-page C chart</a> and <a href="https://xaphoon.com/pages/xaphoon-fingering-instructions" rel="noopener noreferrer">fingering instructions</a>: published range, half-holes on C♯4 and G♯5, A4 as <span class="fingering">1234-----</span>.</li><li>Xaphoon Europe English booklet, <a href="https://xaphoon.de/images/xaphoon/info-eu/Heft07_english_DS.pdf" rel="noopener noreferrer">makes your fingers dance</a>: half-step lip bends, tongue vibration, overblowing twice.</li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Xaphoon" rel="noopener noreferrer">Xaphoon</a>: pitch flexibility, range extension by experienced players.</li><li>UNSW, <a href="https://www.phys.unsw.edu.au/jw/clarinetacoustics.html" rel="noopener noreferrer">Clarinet acoustics</a>: closed cylindrical bore, twelfth, cross-fingering.</li><li>This book&#x27;s verified Standard C chart, checked against the official C PDF.</li></ul><nav class="chapter-nav" aria-label="Chapter"><a href="../chapter-9/"><span class="dir">Previous</span>Chapter 9 · Tuning, Xaphoon Types &amp; Embouchure</a><a href="../"><span class="dir">Next</span>Book contents</a></nav>
+  </main>
+  <footer class="site-foot">
+    <p><a href="/">rohanprasad.org</a> · <a href="/etc/tutor/">tutor</a></p>
+  </footer>
+  
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+  <script src="/assets/js/bootstrap.bundle.min.js"></script>
+
+  <script src="../../assets/metronome.js" defer></script>
+  <script src="../../assets/widgets.js" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a286f0e0e98a463aacf4e251da02c72b"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

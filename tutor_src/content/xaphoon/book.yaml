@@ -64,15 +64,29 @@ chapters:
   range: C4–C6
   workout: 30–35 min
   focus: upper register through C6, phrasing, recital studies
+- id: chapter-9
+  number: 9
+  title: Tuning, Xaphoon Types & Embouchure
+  file: chapters/09-tuning-types-embouchure.md
+  range: C4–C6
+  workout: 25–30 min
+  focus: lip tuning, warm-up, instrument keys, sax vs clarinet embouchure
+- id: chapter-10
+  number: 10
+  title: Extended Techniques
+  file: chapters/10-extended-techniques.md
+  range: C4–C6
+  workout: 30–35 min
+  focus: bends, microtones, colour, documented effects, experimental multiphonics
 cover:
   kicker: Standard C Xaphoon
   title: Standard C Xaphoon
   subtitle: For Experienced Saxophonists
   deck: Concert pitch · treble clef · open holes · no octave key
-  edition: Chapters 1–8 · upper register included · Ch 1–3 challenges added
+  edition: Chapters 1–10 · upper register included · tuning and extended techniques
   blurb: Left-hand seal, low-register subtone, the thumb-hole break, sharp-key agility,
-    upper-register overblow through C6, chromatic fluency, blues reading, and two-octave
-    recital studies.
+    upper-register overblow through C6, chromatic fluency, blues reading, two-octave
+    recital studies, tuning and instrument types, and extended techniques.
   cite: Fingerings checked against the official chart at xaphoon.com
   songs: 'Public-domain songs inside: Amazing Grace, Loch Lomond, Danny Boy, Greensleeves,
     Auld Lang Syne, Shenandoah, and Wayfaring Stranger.'
@@ -87,6 +101,8 @@ cover:
   - Chapter 6. Full Chromatic Fluency & Cross-Finger Timing
   - Chapter 7. Blues, Swing Changes & Lead-Sheet Reading
   - Chapter 8. Two-Octave Compass & Performance Studies
+  - Chapter 9. Tuning, Xaphoon Types & Embouchure
+  - Chapter 10. Extended Techniques
 front:
   transfer_title: Sax to Xaphoon transfer sheet
   transfer_lead: You already read treble clef and shape a reed. What changes is the
@@ -108,9 +124,11 @@ front:
   - Chapter 6. Chromatic fluency C4–F5 and into the second register.
   - Chapter 7. Blues, swing changes, and concert-C lead-sheet reading.
   - Chapter 8. Two-octave compass through C6 and recital studies.
+  - Chapter 9. Tuning, Xaphoon types, and embouchure for a saxophonist.
+  - Chapter 10. Extended techniques, with Experimental labels where the maker is silent.
   roadmap_cite: Upper-register overblow control, F♯5–C6, is taught in Chapters 5 and
     8. Hole 1 becomes the register vent. Chapters 1–3 end with optional challenge
-    exercises.
+    exercises. Chapters 9 and 10 are reference chapters after the recital.
   chart_title: Verified chromatic chart · C4 to C6
   chart_lead: Closed holes are filled. Open holes are empty. A half-hole is marked
     |. Hole 2 is the left thumb on the back. Holes 4 and 5 sit slightly to the right.
@@ -124,14 +142,16 @@ landing:
   lead: For Experienced Saxophonists. Open holes, cylindrical bore, and the fingerings
     an experienced saxophonist actually needs.
   chips:
-  - text: Chapters 1–8 ready
+  - text: Chapters 1–10 ready
   - text: Upper register included
-  - text: Ch 1–3 challenges added
+  - text: Tuning and extended techniques
     amber: true
-  roadmap_title: The complete book · Chapters 1–8
-  roadmap_lead: 'All eight chapters are ready. Later chapters cover **multi-key sharp
+  roadmap_title: The complete book · Chapters 1–10
+  roadmap_lead: 'All ten chapters are ready. Later chapters cover **multi-key sharp
     and accidental fluency**, **upper-register overblow** from F♯5 through C6 with
     hole 1 as the register vent, **chromatic timing**, **blues and lead-sheet reading**,
-    and **two-octave recital studies**. Public-domain songs include **Greensleeves**,
+    and **two-octave recital studies**. Chapter 9 covers **tuning, Xaphoon types, and
+    embouchure**. Chapter 10 covers **extended techniques**, with Experimental labels
+    where no official fingering exists. Public-domain songs include **Greensleeves**,
     **Auld Lang Syne**, **Shenandoah**, **Wayfaring Stranger**, and the full **Danny
     Boy**. Chapters 1–3 now end with optional challenge exercises.'
