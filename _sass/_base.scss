@@ -1029,11 +1029,19 @@ html.transition *:after {
   transition-delay: 0 !important;
 }
 
+// Width and height attributes only reserve space. Without this, an image whose
+// CSS sets just a width would keep its full height. Any other rule wins.
+:where(img[width][height]) {
+  height: auto;
+}
+
 // Responsive images in posts and pages: never wider than the text column,
 // keep aspect ratio, and don't let tall images exceed the viewport height.
 .post-content img,
 article img {
-  max-width: 100%;
+  // The image's width attribute fixes its width, so the height cap below has to
+  // limit the width too. _plugins/image_dimensions.rb sets --img-ratio.
+  max-width: min(100%, calc(85vh * var(--img-ratio, 999)));
   height: auto;
   max-height: 85vh;
   object-fit: contain;
