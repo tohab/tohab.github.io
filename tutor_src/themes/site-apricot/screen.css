@@ -44,7 +44,7 @@ a { color: var(--theme); overflow-wrap: anywhere; word-break: break-word; }
 a:hover, a:focus { color: var(--hover); }
 .btn {
   display: inline-block;
-  background: var(--theme);
+  background: var(--theme-fill);
   color: var(--white) !important;
   text-decoration: none;
   padding: 0.72rem 1.1rem;
@@ -53,7 +53,7 @@ a:hover, a:focus { color: var(--hover); }
   font-weight: 700;
   letter-spacing: 0.01em;
 }
-.btn:hover, .btn:focus { background: var(--highlight); outline: 2px solid var(--theme); outline-offset: 2px; }
+.btn:hover, .btn:focus { background: var(--theme-fill); outline: 2px solid var(--theme); outline-offset: 2px; }
 .btn.secondary { background: var(--text); color: var(--bg) !important; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 1rem 0 1.4rem; }
 .card, .subject-card, .chapter-card {
@@ -73,7 +73,7 @@ a:hover, a:focus { color: var(--hover); }
 }
 .kicker {
   display: inline-block;
-  background: var(--theme);
+  background: var(--theme-fill);
   color: var(--white);
   border-radius: 999px;
   padding: 0.22rem 0.7rem;
@@ -382,7 +382,7 @@ table.upper img { width: 74px; }
   cursor: pointer;
 }
 .metronome button:focus { outline: 2px solid var(--theme); outline-offset: 1px; }
-.metronome .metro-play[aria-pressed="true"] { background: var(--theme); color: var(--white); border-color: var(--theme); }
+.metronome .metro-play[aria-pressed="true"] { background: var(--theme-fill); color: var(--white); border-color: var(--theme); }
 .metronome .metro-bpm { font-weight: 800; min-width: 2.2rem; text-align: center; }
 .metronome .metro-dots { display: flex; gap: 0.22rem; align-items: center; }
 .metronome .metro-dot {
@@ -393,7 +393,7 @@ table.upper img { width: 74px; }
   border: 1px solid var(--text-light);
 }
 .metronome .metro-dot.is-active { background: var(--theme); border-color: var(--theme); }
-.metronome .metro-sub[aria-pressed="true"] { background: var(--theme); color: var(--white); }
+.metronome .metro-sub[aria-pressed="true"] { background: var(--theme-fill); color: var(--white); }
 .prose-list { margin: 0.4rem 0 0.9rem 1.2rem; padding: 0; }
 .prose-list li { margin: 0.2rem 0; }
 .table-scroll { overflow-x: auto; margin: 0.7rem 0 1.1rem; }
@@ -509,7 +509,7 @@ code, .inline-code {
 .tutor-widget button[aria-pressed="true"],
 .tutor-widget button.is-hit,
 .tutor-widget .tubs-cell.is-hit {
-  background: var(--theme);
+  background: var(--theme-fill);
   color: var(--white);
   border-color: var(--theme);
 }
@@ -572,7 +572,7 @@ code, .inline-code {
 .widget-controls button.btn[aria-pressed="true"],
 .widget-choice.btn[aria-pressed="true"],
 .widget-toggle.btn[aria-pressed="true"] {
-  background: var(--theme);
+  background: var(--theme-fill);
   color: var(--white) !important;
   border-color: var(--theme);
 }
@@ -606,7 +606,7 @@ code, .inline-code {
 .widget-controls button.is-selected,
 .widget-choice.is-selected,
 .widget-toggle.is-selected {
-  background: var(--theme);
+  background: var(--theme-fill);
   color: var(--white);
   border-color: var(--theme);
 }
@@ -758,7 +758,7 @@ code, .inline-code {
 }
 .tubs-player .solo-btn[aria-pressed="true"],
 .tubs-player .widget-solo[aria-pressed="true"] {
-  background: var(--theme);
+  background: var(--theme-fill);
   color: var(--white);
   border-color: var(--theme);
 }
