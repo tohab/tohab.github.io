@@ -5,55 +5,87 @@
 hero:
   first: Rohan
   last: Prasad
-  zh: 卜天蓝
-  line: I'm a writer, creator, and thinker navigating the 21st century.
-  note: I'm the founder of a political movement known as
-  note_link: Sapiens First
-  note_href: https://sapiensfirst.org
+  zh: 卜天藍
+  # Markdown, for the link.
+  line: Co-founder, [Sapiens First](https://sapiensfirst.org). Activist. Writer. Citizen.
+  note: Fighting for a brighter future.
   caption: Berkeley, California
 
 essays:
   label: Writing
   title: Selected essays
   all: All posts since 2019
+  # Cards. `art` is an SVG in _includes/home/.
+  featured:
+    - file: 2026-06-07-the-root-of-the-ai-crisis
+      topic: democracy
+      art: assembly
+      quote: The root of the crisis is our failing democracy.
+    - file: 2026-07-25-history-is-made-up-of-fictions
+      topic: movements
+      art: resonance
+      quote: Ideas are brought to life by belief, and there is nothing like an ardent believer.
+    - file: 2023-05-18-welcome-home-sir
+      topic: belonging
+      art: passage
+      quote: The US was the place I was born, but the UK was the place where I grew up.
+  # Ruled list under the cards.
   posts:
-    - file: 2019-11-03-shrek-and-human-supremacy
-      topic: animal rights
-      quote: If you haven't seen it, you have a deep problem that needs addressing.
-    - file: 2020-12-28-cyborgs-at-harkness-table
-      topic: technology
-      quote: "Here's a thought: Are English majors Cyborgs when they sit around a discussion table?"
-    - file: 2021-01-04-ode-to-buttercup
-      topic: grief
-      quote: Strong-willed. Determined.
-    - file: 2024-04-23-kindness-on-april-23rd-2024
-      topic: taiwan
-      quote: My old jazz professor Ben Goldberg once wrote, "there are some downbeats that last a lifetime."
     - file: 2026-11-15-on-emotional-design
       topic: politics
-      quote: Suddenly, you realize politics is not about policy, it's about stories.
+    - file: 2026-06-11-the-death-of-specialists
+      topic: technology
+    - file: 2024-04-23-kindness-on-april-23rd-2024
+      topic: taiwan
+    - file: 2019-12-22-the-revolution-wont-happen-online
+      topic: social change
+    - file: 2019-11-03-shrek-and-human-supremacy
+      topic: animal rights
+
+# `text` is Markdown. `mark` is an optional logo before the links.
+about:
+  label: About
+  lede: I'm a political activist, writer, and movement-builder.
+  parts:
+    - label: Now
+      text: "I hope dearly for a pro-human future: one that values human life, democracy, and shared prosperity. Right now, these ideals are being threatened by frontier artificial intelligence. But we have a chance to save humanity by advancing legislation in California."
+      mark: home/sapiens-first-mark.png
+      links:
+        - { title: Sapiens First, url: "https://sapiensfirst.org" }
+    - label: Before
+      text: "I grew up in London and went to college at Berkeley, where I organized for animal rights. I taught English in Taiwan, then worked at Constellation, an AI safety research center, until I left to found Sapiens First."
+      links:
+        - { title: Work, url: /work/ }
+    - label: Fun
+      text: "I speak fluent Mandarin. I love to run barefoot, play jazz saxophone and folk guitar."
+      links:
+        - { title: Blog, url: /blog/ }
+        - { title: Music, url: /music/ }
+        - { title: Etc., url: /etc/ }
 
 play:
   label: Off the page
   title: Music, films & games
-  line: I love to write on this blog, bike, run, play the alto saxophone, and strum acoustic guitar.
-  music:
-    kind: Album
-    title: 補習BAND
-    line: I played alto saxophone on most tracks, and also some flute and voice.
-    url: /music/
-    go: Listen
-    cover: home/buxiband-cover.webp
-  film:
-    kind: Film
-    title: Banana Story
-    line: Here's a story I performed with my friend Leon about an unusual tour bus experience shortly after we moved to Taiwan.
-    url: /etc/films/
-    go: Watch
-    still: home/banana-story.webp
+  tiles:
+    - kind: Album, 13 tracks
+      title: 補習BAND
+      url: /music/
+      art: album
+      image: home/buxiband-cover.webp
+    - kind: Film
+      title: Banana Story
+      url: /etc/films/
+      art: film
+      image: home/banana-story.webp
+  # The first three games on /etc/games/, set by `order` in _games/*.js.
   games:
-    kind: Games
-    title: Rainbow ragdoll playground, and others
+    title: Games
+    all: All games
     url: /etc/games/
-    go: Play
-    images: [conway-life, fractal-mouse-generator, ragdoll-playground]
+
+connect:
+  label: Correspondence
+  title: Connect
+  photo: home/taiwan-window.webp
+  alt: Sunset over the coast of Taiwan, seen past a blue jet engine from a plane window
+  caption: Flying into Taiwan, 2022

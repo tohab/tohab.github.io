@@ -1,0 +1,20 @@
+{%- comment -%} Shared body of the tag, category and year archives. Params: label, title, posts, date. {%- endcomment -%}
+<div class="home blog blog-archive">
+  <header class="blog-archive__head">
+    <div class="home-label">{{ include.label }}</div>
+    <h1>{{ include.title }}</h1>
+    <p>
+      {{ include.posts.size }} {% if include.posts.size == 1 %}post{% else %}posts{% endif %}
+      <a class="home-quiet" href="{{ '/blog/' | relative_url }}">back to the blog</a>
+    </p>
+  </header>
+  {% if include.posts.size > 0 %}
+    <ul class="home-shelf">
+      {% for post in include.posts %}
+        {% include blog/row.liquid post=post date=include.date %}
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No posts found here yet.</p>
+  {% endif %}
+</div>

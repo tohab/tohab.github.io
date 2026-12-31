@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign home = site.data.home %}
 {% assign hero = home.hero %}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&display=swap&text={{ hero.zh | append: home.play.music.title | url_encode }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap&text={{ hero.zh | append: '補習BAND' | url_encode }}">
 
 <div class="home" data-home>
   <!-- 1. Hero -->
@@ -13,56 +13,67 @@ layout: default
         <span class="home-name__row" aria-hidden="true">{{ hero.first }}</span>
         <em class="home-name__row" aria-hidden="true">{{ hero.last }}</em>
       </h1>
-      <p class="home-zh home-hero__zh home-r" lang="zh" style="--d: 0.2s">{{ hero.zh }}</p>
-      <p class="home-hero__line home-r" style="--d: 0.35s">{{ hero.line }}</p>
-      {% if hero.note %}
-        <p class="home-hero__note home-r" style="--d: 0.45s">
-          {{ hero.note }}
-          {% if hero.note_link and hero.note_href %}<a href="{{ hero.note_href }}">{{ hero.note_link }}</a>{% endif %}.
-        </p>
-      {% endif %}
+      <div class="home-hero__line home-r" style="--d: 0.2s">{{ hero.line | markdownify }}</div>
+      <p class="home-hero__note home-r" style="--d: 0.3s">{{ hero.note }}</p>
+      <p class="home-hero__go home-r" style="--d: 0.4s">
+        <a class="home-btn" href="#writing">Read the essays <span aria-hidden="true">↓</span></a>
+        <a class="home-quiet" href="#about">About me</a>
+      </p>
     </div>
-    <div class="home-print-wrap home-r" style="--d: 0.25s">
-      <figure class="home-print">
-        <img
-          src="{{ 'assets/img/prof_pic-800.webp' | relative_url }}"
-          srcset="{{ 'assets/img/prof_pic-480.webp' | relative_url }} 480w, {{ 'assets/img/prof_pic-800.webp' | relative_url }} 800w"
-          sizes="(min-width: 860px) 280px, 62vw"
-          alt="Rohan Prasad"
-          width="800"
-          height="1200"
-          loading="eager"
-        >
-        <figcaption>{{ hero.caption }}</figcaption>
-      </figure>
-    </div>
+    <p class="home-hero__zh home-zh home-r" lang="zh-Hant" style="--d: 0.15s">{{ hero.zh }}</p>
+    <figure class="home-print home-r" style="--d: 0.25s">
+      <img
+        src="{{ 'assets/img/prof_pic-800.webp' | relative_url }}"
+        srcset="{{ 'assets/img/prof_pic-480.webp' | relative_url }} 480w, {{ 'assets/img/prof_pic-800.webp' | relative_url }} 800w"
+        sizes="(min-width: 860px) 320px, 62vw"
+        alt="Rohan Prasad"
+        width="800"
+        height="1200"
+        loading="eager"
+      >
+      <figcaption>{{ hero.caption }}</figcaption>
+    </figure>
   </header>
 
   <!-- 2. Writing -->
   {% assign essays = home.essays %}
-  <section class="home-writing home-sect" aria-labelledby="home-writing">
-    <div class="home-head">
+  <section class="home-writing home-sect" id="writing" aria-labelledby="home-writing">
+    <div class="home-head home-r">
       <div>
-        <div class="home-label home-r">{{ essays.label }}</div>
-        <h2 class="home-r" id="home-writing" style="--d: 0.1s">{{ essays.title }}</h2>
+        <div class="home-label">{{ essays.label }}</div>
+        <h2 id="home-writing">{{ essays.title }}</h2>
       </div>
-      <a class="home-quiet home-r" style="--d: 0.2s" href="{{ '/blog/' | relative_url }}">{{ essays.all }} →</a>
+      <a class="home-quiet" href="{{ '/blog/' | relative_url }}">{{ essays.all }}</a>
     </div>
+    <ul class="home-cards">
+      {% for e in essays.featured %}
+        {% assign needle = '_posts/' | append: e.file | append: '.md' %}
+        {% assign p = site.posts | where: 'path', needle | first %}
+        {% if p %}
+          <li class="home-r" style="--d: {{ forloop.index | times: 0.1 }}s">
+            <a class="home-card" href="{{ p.url | relative_url }}">
+              <span class="home-art home-art--{{ e.art }}">{% include home/{{ e.art }}.svg %}</span>
+              <span class="home-card__body">
+                <span class="home-card__meta"><span>{{ e.topic }}</span><span>{{ p.date | date: '%Y' }}</span></span>
+                <span class="home-card__t">{{ p.title }}</span>
+                <span class="home-card__q">“{{ e.quote }}”</span>
+              </span>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
     <ul class="home-shelf home-r" style="--d: 0.2s">
       {% for e in essays.posts %}
         {% assign needle = '_posts/' | append: e.file | append: '.md' %}
         {% assign p = site.posts | where: 'path', needle | first %}
         {% if p %}
-          <li style="--i: {{ forloop.index0 }}">
+          <li>
             <a href="{{ p.url | relative_url }}">
-              {% assign words = p.content | strip_html | number_of_words %}
-              {% assign mins = words | plus: 199 | divided_by: 200 %}
-              <span class="home-shelf__yr">{{ p.date | date: '%Y' }}<small>{{ mins }} min</small></span>
-              <span class="home-shelf__body">
-                <span class="home-shelf__t">{{ p.title }}</span>
-                <span class="home-shelf__q">“{{ e.quote }}”</span>
-              </span>
+              <span class="home-shelf__yr">{{ p.date | date: '%Y' }}</span>
+              <span class="home-shelf__t">{{ p.title }}</span>
               <span class="home-shelf__tag">{{ e.topic }}</span>
+              <span class="home-shelf__arrow" aria-hidden="true">→</span>
             </a>
           </li>
         {% endif %}
@@ -70,60 +81,113 @@ layout: default
     </ul>
   </section>
 
-  <!-- 3. Music, films & games -->
+  <!-- 3. About -->
+  {% assign about = home.about %}
+  <section class="home-band home-sect" id="about" aria-labelledby="home-about">
+    <div class="home-r">
+      <h2 class="home-label" id="home-about">{{ about.label }}</h2>
+      <p class="home-about__lede">{{ about.lede | smartify }}</p>
+    </div>
+    <div class="home-about__parts">
+      {% for part in about.parts %}
+        <div class="home-about__part home-r" style="--d: {{ forloop.index | times: 0.1 }}s">
+          <h3>{{ part.label }}</h3>
+          {{ part.text | markdownify }}
+          <p class="home-about__go">
+            {% if part.mark %}
+              <img src="{{ '/assets/img/' | append: part.mark | relative_url }}" alt="" width="192" height="192" loading="lazy">
+            {% endif %}
+            {% for link in part.links %}
+              <span><a href="{{ link.url | relative_url }}">{{ link.title }}</a> <span aria-hidden="true">→</span></span>
+            {% endfor %}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 4. Music, films & games -->
   {% assign play = home.play %}
   <section class="home-play home-sect" aria-labelledby="home-play">
-    <div class="home-head home-head--split">
+    <div class="home-head home-r">
       <div>
-        <div class="home-label home-r">{{ play.label }}</div>
-        <h2 class="home-r" id="home-play" style="--d: 0.1s">{{ play.title }}</h2>
+        <div class="home-label">{{ play.label }}</div>
+        <h2 id="home-play">{{ play.title }}</h2>
       </div>
-      <p class="home-head__aside home-r" style="--d: 0.2s">{{ play.line }}</p>
     </div>
-    <div class="home-bento">
-      <a class="home-tile home-tile--music home-r" style="--d: 0.15s" href="{{ play.music.url | relative_url }}">
-        <span class="home-tile__top">
-          <span class="home-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="home-tile__go">{{ play.music.go }} →</span>
-        </span>
-        <span class="home-tile__big home-zh" lang="zh">{{ play.music.title }}</span>
-        {% if play.music.cover %}
-          <span class="home-sleeve" aria-hidden="true">
-            <span class="home-sleeve__disc"></span>
-            <img src="{{ '/assets/img/' | append: play.music.cover | relative_url }}" alt="" width="640" height="640" loading="lazy" decoding="async">
-          </span>
-        {% endif %}
-        <span class="home-tile__cap">
-          <span class="home-tile__kind">{{ play.music.kind }}</span>
-          <span class="home-tile__line">{{ play.music.line }}</span>
-        </span>
-      </a>
-      <a class="home-tile home-tile--film home-r" style="--d: 0.25s" href="{{ play.film.url | relative_url }}">
-        {% if play.film.still %}
-          <span class="home-still" aria-hidden="true">
-            <img src="{{ '/assets/img/' | append: play.film.still | relative_url }}" alt="" width="360" height="640" loading="lazy" decoding="async">
-            <span class="home-still__play">▶</span>
-          </span>
-        {% endif %}
-        <span class="home-tile__cap">
-          <span class="home-tile__kind">{{ play.film.kind }}</span>
-          <span class="home-tile__t">{{ play.film.title }}</span>
-          <span class="home-tile__line">{{ play.film.line }}</span>
-          <span class="home-tile__go">{{ play.film.go }} →</span>
-        </span>
-      </a>
-      <a class="home-tile home-tile--games home-r" style="--d: 0.35s" href="{{ play.games.url | relative_url }}">
-        <span class="home-fan" aria-hidden="true">
-          {% for img in play.games.images %}
-            <img src="{{ '/assets/img/games/' | append: img | append: '.jpg' | relative_url }}" alt="" width="660" height="495" loading="lazy" decoding="async">
-          {% endfor %}
-        </span>
-        <span class="home-tile__cap">
-          <span class="home-tile__kind">{{ play.games.kind }}</span>
-          <span class="home-tile__t">{{ play.games.title }}</span>
-          <span class="home-tile__go">{{ play.games.go }} →</span>
-        </span>
-      </a>
+    <ul class="home-cards home-cards--play">
+      {% for t in play.tiles %}
+        <li class="home-r" style="--d: {{ forloop.index | times: 0.1 }}s">
+          <a class="home-card home-card--{{ t.art }}" href="{{ t.url | relative_url }}">
+            <span class="home-stage" aria-hidden="true">
+              {% case t.art %}
+                {% when 'album' %}
+                  <span class="home-sleeve">
+                    <span class="home-sleeve__disc"></span>
+                    <img src="{{ '/assets/img/' | append: t.image | relative_url }}" alt="" width="640" height="640" loading="lazy" decoding="async">
+                  </span>
+                {% when 'film' %}
+                  <span class="home-still">
+                    <img src="{{ '/assets/img/' | append: t.image | relative_url }}" alt="" width="360" height="640" loading="lazy" decoding="async">
+                    <span class="home-still__play">▶</span>
+                  </span>
+              {% endcase %}
+            </span>
+            <span class="home-card__body">
+              <span class="home-card__meta"><span>{{ t.kind }}</span></span>
+              <span class="home-card__t{% if t.art == 'album' %} home-zh{% endif %}"{% if t.art == 'album' %} lang="zh-Hant"{% endif %}>{{ t.title }}</span>
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="home-subhead home-r">
+      <h3>{{ play.games.title }}</h3>
+      <a class="home-quiet" href="{{ play.games.url | relative_url }}">{{ play.games.all }}</a>
+    </div>
+    {% assign top_games = site.games | sort: 'order' %}
+    <ul class="home-cards">
+      {% for game in top_games limit: 3 %}
+        {% assign game_slug = game.path | split: '/' | last | remove: '.js' %}
+        {% assign default_preview = '/assets/img/games/' | append: game_slug | append: '.jpg' %}
+        <li class="home-r" style="--d: {{ forloop.index | times: 0.1 }}s">
+          <a class="home-card" href="{{ game.url | replace: '.js', '/' | relative_url }}">
+            <span class="home-shot">
+              <img src="{{ game.preview_image | default: default_preview | relative_url }}" alt="" width="660" height="495" loading="lazy" decoding="async">
+            </span>
+            <span class="home-card__body">
+              <span class="home-card__t">{{ game.title | capitalize }}</span>
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- 5. Connect. Handles come from _config.yml. -->
+  {% assign connect = home.connect %}
+  <section class="home-connect home-sect" id="connect" aria-labelledby="home-connect">
+    <figure class="home-print home-r">
+      <img src="{{ '/assets/img/' | append: connect.photo | relative_url }}" alt="{{ connect.alt }}" width="720" height="900" loading="lazy" decoding="async">
+      <figcaption>{{ connect.caption }}</figcaption>
+    </figure>
+    <div class="home-r" style="--d: 0.15s">
+      <div class="home-label">{{ connect.label }}</div>
+      <h2 id="home-connect">{{ connect.title }}</h2>
+      {% assign substack = site.substack_url | remove: 'https://' | remove: '.substack.com' %}
+      {% assign linkedin = site.linkedin_username | prepend: 'https://www.linkedin.com/in/' %}
+      {% assign instagram = site.instagram_id | prepend: 'https://instagram.com/' %}
+      {% assign youtube = site.youtube_id | prepend: 'https://youtube.com/@' %}
+      {% assign github = site.github_username | prepend: 'https://github.com/' %}
+      {% assign ig = site.instagram_id | prepend: '@' %}
+      {% assign yt = site.youtube_id | prepend: '@' %}
+      <ul class="home-ledger">
+        {% include home/connect-row.liquid icon='substack' name='Substack' handle=substack url=site.substack_url %}
+        {% include home/connect-row.liquid icon='linkedin' name='LinkedIn' handle=site.linkedin_username url=linkedin %}
+        {% include home/connect-row.liquid icon='instagram' name='Instagram' handle=ig url=instagram %}
+        {% include home/connect-row.liquid icon='youtube' name='YouTube' handle=yt url=youtube %}
+        {% include home/connect-row.liquid icon='github' name='GitHub' handle=site.github_username url=github %}
+      </ul>
     </div>
   </section>
 </div>

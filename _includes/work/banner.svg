@@ -1,0 +1,115 @@
+<svg class="home-art__scene" viewBox="0 0 1160 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+  <circle class="home-art__sun" cx="1002" cy="168" r="50"/>
+  <path class="home-art__line home-art__cap" d="M586 32H626"/>
+  <path class="home-art__line home-art__cap" d="M560 41H644"/>
+  <path class="home-art__line home-art__cap" d="M542 50H630"/>
+  <path class="home-art__line home-art__cap" d="M566 59H660"/>
+  <path class="home-art__line home-art__cap" d="M1069 39H1101"/>
+  <path class="home-art__line home-art__cap" d="M1048 46H1115"/>
+  <path class="home-art__line home-art__cap" d="M1034 53H1104"/>
+  <path class="home-art__line home-art__cap" d="M1053 60H1128"/>
+  <path class="home-art__line home-art__cap" d="M120 30H150"/>
+  <path class="home-art__line home-art__cap" d="M100 36H163"/>
+  <path class="home-art__line home-art__cap" d="M86 43H152"/>
+  <path class="home-art__line home-art__cap" d="M104 50H175"/>
+  <path class="home-art__paper" d="M0 204H1160V260H0Z"/>
+  <path class="home-art__line" style="opacity:1.00" d="M0 204H1160"/>
+  <path class="home-art__line" style="opacity:0.61" d="M0 213H1160"/>
+  <path class="home-art__line" style="opacity:0.52" d="M0 223H1160"/>
+  <path class="home-art__line" style="opacity:0.43" d="M0 234H1160"/>
+  <path class="home-art__line" style="opacity:0.34" d="M0 246H1160"/>
+  <path class="home-art__line" style="opacity:0.25" d="M0 259H1160"/>
+  <rect class="home-art__leaf" x="668" y="168" width="36" height="36"/>
+  <circle class="home-art__line" cx="686.0" cy="186.0" r="14"/>
+  <circle class="home-art__line" cx="686.0" cy="186.0" r="9"/>
+  <circle class="home-art__line" cx="686.0" cy="186.0" r="4"/>
+  <rect class="home-art__leaf" x="704" y="168" width="36" height="36"/>
+  <rect class="home-art__leaf" x="740" y="168" width="36" height="36"/>
+  <circle class="home-art__ink" cx="749" cy="177" r="2.2"/>
+  <circle class="home-art__ink" cx="749" cy="186" r="2.2"/>
+  <circle class="home-art__ink" cx="749" cy="195" r="2.2"/>
+  <circle class="home-art__ink" cx="758" cy="177" r="2.2"/>
+  <circle class="home-art__ink" cx="758" cy="186" r="2.2"/>
+  <circle class="home-art__ink" cx="758" cy="195" r="2.2"/>
+  <circle class="home-art__ink" cx="767" cy="177" r="2.2"/>
+  <circle class="home-art__ink" cx="767" cy="186" r="2.2"/>
+  <circle class="home-art__ink" cx="767" cy="195" r="2.2"/>
+  <rect class="home-art__leaf" x="740" y="132" width="36" height="36"/>
+  <path class="home-art__line" d="M740 141q9 -6 18 0t18 0"/>
+  <path class="home-art__line" d="M740 150q9 -6 18 0t18 0"/>
+  <path class="home-art__line" d="M740 159q9 -6 18 0t18 0"/>
+  <rect class="home-art__leaf" x="776" y="168" width="36" height="36"/>
+  <rect class="home-art__leaf" x="776" y="132" width="36" height="36"/>
+  <rect class="home-art__ink" x="776" y="132" width="36" height="36"/>
+  <rect class="home-art__leaf" x="812" y="168" width="36" height="36"/>
+  <circle class="home-art__ink" cx="821" cy="177" r="2.2"/>
+  <circle class="home-art__ink" cx="821" cy="186" r="2.2"/>
+  <circle class="home-art__ink" cx="821" cy="195" r="2.2"/>
+  <circle class="home-art__ink" cx="830" cy="177" r="2.2"/>
+  <circle class="home-art__ink" cx="830" cy="186" r="2.2"/>
+  <circle class="home-art__ink" cx="830" cy="195" r="2.2"/>
+  <circle class="home-art__ink" cx="839" cy="177" r="2.2"/>
+  <circle class="home-art__ink" cx="839" cy="186" r="2.2"/>
+  <circle class="home-art__ink" cx="839" cy="195" r="2.2"/>
+  <rect class="home-art__leaf" x="812" y="132" width="36" height="36"/>
+  <circle class="home-art__line" cx="830.0" cy="150.0" r="14"/>
+  <circle class="home-art__line" cx="830.0" cy="150.0" r="9"/>
+  <circle class="home-art__line" cx="830.0" cy="150.0" r="4"/>
+  <rect class="home-art__leaf" x="812" y="96" width="36" height="36"/>
+  <path class="home-art__line" d="M812 105q9 -6 18 0t18 0"/>
+  <path class="home-art__line" d="M812 114q9 -6 18 0t18 0"/>
+  <path class="home-art__line" d="M812 123q9 -6 18 0t18 0"/>
+  <rect class="home-art__leaf" x="848" y="168" width="36" height="36"/>
+  <rect class="home-art__leaf" x="848" y="132" width="36" height="36"/>
+  <circle class="home-art__line" cx="866.0" cy="150.0" r="14"/>
+  <circle class="home-art__line" cx="866.0" cy="150.0" r="9"/>
+  <circle class="home-art__line" cx="866.0" cy="150.0" r="4"/>
+  <rect class="home-art__leaf" x="848" y="96" width="36" height="36"/>
+  <circle class="home-art__ink" cx="857" cy="105" r="2.2"/>
+  <circle class="home-art__ink" cx="857" cy="114" r="2.2"/>
+  <circle class="home-art__ink" cx="857" cy="123" r="2.2"/>
+  <circle class="home-art__ink" cx="866" cy="105" r="2.2"/>
+  <circle class="home-art__ink" cx="866" cy="114" r="2.2"/>
+  <circle class="home-art__ink" cx="866" cy="123" r="2.2"/>
+  <circle class="home-art__ink" cx="875" cy="105" r="2.2"/>
+  <circle class="home-art__ink" cx="875" cy="114" r="2.2"/>
+  <circle class="home-art__ink" cx="875" cy="123" r="2.2"/>
+  <rect class="home-art__leaf" x="884" y="168" width="36" height="36"/>
+  <rect class="home-art__leaf" x="884" y="132" width="36" height="36"/>
+  <path class="home-art__line" d="M884 141q9 -6 18 0t18 0"/>
+  <path class="home-art__line" d="M884 150q9 -6 18 0t18 0"/>
+  <path class="home-art__line" d="M884 159q9 -6 18 0t18 0"/>
+  <rect class="home-art__leaf" x="884" y="96" width="36" height="36"/>
+  <rect class="home-art__ink" x="884" y="96" width="36" height="36"/>
+  <rect class="home-art__leaf" x="884" y="60" width="36" height="36"/>
+  <rect class="home-art__leaf" x="920" y="168" width="36" height="36"/>
+  <circle class="home-art__ink" cx="929" cy="177" r="2.2"/>
+  <circle class="home-art__ink" cx="929" cy="186" r="2.2"/>
+  <circle class="home-art__ink" cx="929" cy="195" r="2.2"/>
+  <circle class="home-art__ink" cx="938" cy="177" r="2.2"/>
+  <circle class="home-art__ink" cx="938" cy="186" r="2.2"/>
+  <circle class="home-art__ink" cx="938" cy="195" r="2.2"/>
+  <circle class="home-art__ink" cx="947" cy="177" r="2.2"/>
+  <circle class="home-art__ink" cx="947" cy="186" r="2.2"/>
+  <circle class="home-art__ink" cx="947" cy="195" r="2.2"/>
+  <rect class="home-art__leaf" x="920" y="132" width="36" height="36"/>
+  <circle class="home-art__line" cx="938.0" cy="150.0" r="14"/>
+  <circle class="home-art__line" cx="938.0" cy="150.0" r="9"/>
+  <circle class="home-art__line" cx="938.0" cy="150.0" r="4"/>
+  <rect class="home-art__leaf" x="920" y="96" width="36" height="36"/>
+  <rect class="home-art__leaf" x="920" y="60" width="36" height="36"/>
+  <path class="home-art__line" d="M920 69q9 -6 18 0t18 0"/>
+  <path class="home-art__line" d="M920 78q9 -6 18 0t18 0"/>
+  <path class="home-art__line" d="M920 87q9 -6 18 0t18 0"/>
+  <rect class="home-art__dash" x="884" y="24" width="36" height="36"/>
+  <g class="home-art__reader"><path d="M781 129L787 120L790 110L790 96"/><path d="M790 110L799 118L798 129"/><path d="M779 80L781 91L790 97L800 91L802 80"/></g>
+  <circle class="home-art__ink" cx="790.5" cy="87" r="5.6"/>
+  <rect class="home-art__sun" x="773" y="41" width="36" height="36"/>
+  <path class="home-art__trunk" d="M1085.6 204Q1088.5 194.0 1087.8 184H1092.2Q1091.5 194.0 1094.4 204Z"/>
+  <circle class="home-art__leaf" cx="1090" cy="168.6" r="22"/>
+  <circle class="home-art__line" cx="1090" cy="168.6" r="16"/>
+  <circle class="home-art__line" cx="1090" cy="168.6" r="10"/>
+  <circle class="home-art__line" cx="1090" cy="168.6" r="4"/>
+  <circle class="home-art__sun" cx="1081" cy="173.6" r="3.6"/>
+  <circle class="home-art__sun" cx="1100" cy="162.6" r="3.6"/>
+</svg>

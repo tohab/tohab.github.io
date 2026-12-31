@@ -28,7 +28,13 @@ class SiteCheck
 
   # TODO: homepage redesign left assets/img/home/sapiens-first-mark.png unused.
   # Keep it allowlisted until a content decision uses or removes the file.
-  UNUSED_IMAGE_ALLOWLIST = Set['assets/img/home/sapiens-first-mark.png'].freeze
+  # The painted blog banner is kept so `banner: painted` in _pages/blog.md can bring it back.
+  # The ferry photo is a spare for the home page's Connect section (_data/home.yml).
+  UNUSED_IMAGE_ALLOWLIST = Set[
+    'assets/img/home/sapiens-first-mark.png',
+    'assets/img/blog-banner.png',
+    'assets/img/home/penghu-ferry.webp'
+  ].freeze
 
   LEGACY_ASSET_PATHS = %w[
     /assets/img/prof_pic.png

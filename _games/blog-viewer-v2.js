@@ -10,7 +10,7 @@ element_class: blog-network embed-responsive-item
 element_role: application
 element_aria_label: Blog network graph visualization
 aspect_ratio: embed-responsive-4by3
-order: 8
+order: 1
 full_width: true
 full_height: true
 ---

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <circle class="home-art__line" cx="150" cy="176" r="38" style="opacity:1.00"/>
+  <circle class="home-art__line" cx="150" cy="176" r="65" style="opacity:0.93"/>
+  <circle class="home-art__line" cx="150" cy="176" r="92" style="opacity:0.86"/>
+  <circle class="home-art__line" cx="150" cy="176" r="119" style="opacity:0.80"/>
+  <circle class="home-art__line" cx="150" cy="176" r="146" style="opacity:0.73"/>
+  <circle class="home-art__line" cx="150" cy="176" r="173" style="opacity:0.66"/>
+  <circle class="home-art__line" cx="150" cy="176" r="200" style="opacity:0.59"/>
+  <circle class="home-art__line" cx="150" cy="176" r="227" style="opacity:0.52"/>
+  <circle class="home-art__line" cx="150" cy="176" r="254" style="opacity:0.46"/>
+  <circle class="home-art__line" cx="150" cy="176" r="281" style="opacity:0.39"/>
+  <circle class="home-art__line" cx="150" cy="176" r="308" style="opacity:0.32"/>
+  <circle class="home-art__line" cx="150" cy="176" r="335" style="opacity:0.25"/>
+  <circle class="home-art__line" cx="150" cy="176" r="362" style="opacity:0.18"/>
+  <circle class="home-art__sun" cx="150" cy="176" r="21"/>
+</svg>

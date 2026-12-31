@@ -10,7 +10,7 @@ element_class: embed-responsive-item
 element_role: img
 element_aria_label: "Conway's Game of Life simulation"
 aspect_ratio: embed-responsive-4by3
-order: 3
+order: 5
 ---
 
 (() => {

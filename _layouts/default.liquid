@@ -22,7 +22,7 @@
 
     <!-- Content -->
     {% assign container_class = 'container' %}
-    {% if page.full_width %}
+    {% if page.full_width or page.paper or layout.paper %}
       {% assign container_class = 'container-fluid px-4 px-md-5' %}
     {% endif %}
     <div class="{{ container_class }} mt-5" role="main">

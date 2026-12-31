@@ -12,7 +12,11 @@
   const root = document.querySelector("[data-home]");
   if (!root) return;
 
-  const sections = root.querySelectorAll(".home-sect");
+  // A section reveals the .home-r items inside it. An item outside any section
+  // (such as "Now" on /work/) reveals itself.
+  const sections = Array.from(root.querySelectorAll(".home-sect, .home-r")).filter(
+    (el) => el.matches(".home-sect") || !el.closest(".home-sect")
+  );
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -30,7 +34,9 @@
         }
       });
     },
-    { threshold: 0.12 }
+    // Measured in pixels of the window, not a share of the section: a long
+    // section (every case open, on a phone) could never show 12% of itself.
+    { rootMargin: "0px 0px -10% 0px" }
   );
   sections.forEach((s) => io.observe(s));
 })();

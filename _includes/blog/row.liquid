@@ -1,0 +1,10 @@
+{%- comment -%} One line in a post list. Params: post, date (strftime format). {%- endcomment -%}
+{% assign href = include.post.redirect | default: include.post.url %}
+{% assign read_time = include.post.content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+<li>
+  <a href="{{ href | relative_url }}">
+    <span class="home-shelf__yr">{{ include.post.date | date: include.date }}</span>
+    <span class="home-shelf__t">{{ include.post.title }}</span>
+    <span class="home-shelf__tag">{{ read_time }} min</span>
+  </a>
+</li>

@@ -27,11 +27,17 @@ This fork of the **al-folio** theme powers [rohanprasad.org](https://www.rohanpr
 ## Where to Edit What
 
 - Navigation labels/URLs: `_config.yml`
-- Home page layout: `_layouts/home.liquid` + `_sass/_home.scss`
+- Home page layout: `_layouts/home.liquid` + `_sass/_home.scss` (words in `_data/home.yml`)
+- Text sizes: five, set as `--t-*` at the top of `_sass/_home.scss`. Use those instead of new sizes
+- Blog list and tag/year archives: `_pages/blog.md`, `_includes/blog/`, `_sass/_blog.scss`
+- Blog banner: `banner: illustrated` or `banner: painted` (the original) in `_pages/blog.md`
 - Collapsible panel styling/behavior: `_sass/_layout.scss`
 - Footnote tooltips: `assets/js/footnotes.js` + `_sass/_layout.scss`
 - Blog hover previews: `_includes/scripts/blog_hover_preview.liquid`
 - Secret posts list + unlock UI: `_pages/secret.md` + `_layouts/secret_post.html`
+- Music and films: `_pages/music.md` + `_pages/etc-films.md` + `_layouts/music.liquid`. Playlists and their track lists are in `_data/playlists.yml`, shown by `_includes/playlist.liquid`; add new tracks there by hand
+- Navbar and search: `_sass/_nav.scss` + `assets/js/nav.js`, `_sass/_search.scss` + `assets/js/search-ui.js`
+- Résumé: `_includes/resume_content.md` + `_layouts/resume.liquid` + `_sass/_resume.scss`. The download is `assets/pdf/rohan-prasad-resume.pdf`; run `bin/resume-pdf` after changing the content to rebuild it
 - Game gallery + game pages: `_pages/etc-games.md` + `_layouts/games.liquid` + `_layouts/game.liquid`
 
 ## Getting Started
@@ -104,16 +110,13 @@ The root npm dependencies remain formatting tools. RCG's browser code, encryptio
 | `docs/` | Repository records, such as `docs/build-validation.md`. |
 | `FAQ.md`, `INSTALL.md`, `CUSTOMIZE.md` | Upstream al-folio references for deeper theme tweaks. |
 
-## Work Page Collapsible Toggles
+## Work Page
 
-The work page (`_pages/work.md`) uses `<details class="collapsible-panel work-case">` panels. The styling lives in `_sass/_layout.scss` under `.collapsible-panel`. Two CSS custom properties make the visuals easy to toggle:
+Everything on `/work/` comes from `_data/work.yml`: the Sapiens First card (`now`), the one-line summaries (`highlights`, matched to a case by number), the case studies, and the side projects. Layout is in `_layouts/work.liquid`, styles in `_sass/_work.scss`.
 
-- `--collapsible-panel-border`: Controls the panel border. It is set to `none` for work cases to remove the border. Restore the old look by setting it to `2px solid #000`.
-- `--collapsible-panel-triangle-display`: Controls the triangular bullet next to each summary. It is set to `inline-block` for work cases (showing the triangle). Turn it off by setting it to `none`.
+Each case is a `<details>` element, so it opens without JavaScript. `assets/js/work.js` adds the "Open all" switch and opens the case named in the URL (`/work/#case-3`). The red line on top of each card marks its years on the 2019-to-now axis above the list.
 
-The triangle rotates when the panel opens (via the `[open]` attribute) and respects reduced motion settings.
-
-**Typography gotcha:** `_sass/_base.scss` sets `font-size: 1.08em` on `p`, `div`, and most text elements, so nested markdown (like `div > p`) compounds to ~1.17em. Collapsible panels force inheritance to avoid runaway scaling; if panels look smaller than surrounding text, it is usually because the surrounding content is already compounded.
+**Typography gotcha:** `_sass/_base.scss` sets `font-size: 1.08em` on `p`, `div`, `span`, and most text elements, so nested elements compound. The home, blog, and work styles set their own `rem` sizes on each element to avoid runaway scaling.
 
 ## Content Workflow
 
@@ -275,7 +278,7 @@ To add or update a game:
    element_role: img
    element_aria_label: Interactive ragdoll simulation
    aspect_ratio: embed-responsive-4by3  # Bootstrap ratio helper class
-   order: 10                            # lower numbers appear first on /etc/games/
+   order: 10                            # lower numbers appear first on /etc/games/; the first three are also on the home page
    ---
    (() => {
      // your game JS, typically wrapped in an IIFE

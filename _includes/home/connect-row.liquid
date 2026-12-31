@@ -1,0 +1,14 @@
+<li>
+  <a class="home-ledger__row" href="{{ include.url }}" rel="me">
+    <span class="home-ledger__icon" aria-hidden="true">
+      {%- if include.icon == 'substack' -%}
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+      {%- else -%}
+        <i class="fa-brands fa-{{ include.icon }}"></i>
+      {%- endif -%}
+    </span>
+    <span class="home-ledger__name">{{ include.name }}</span>
+    <span class="home-ledger__handle">{{ include.handle }}</span>
+    <span class="home-ledger__arrow" aria-hidden="true">↗</span>
+  </a>
+</li>

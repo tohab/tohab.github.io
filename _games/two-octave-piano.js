@@ -13,7 +13,7 @@ element_class: "interactive-piano embed-responsive-item"
 element_role: application
 element_aria_label: Interactive two octave piano
 aspect_ratio: embed-responsive-21by9
-order: 4
+order: 6
 ---
 
 (() => {

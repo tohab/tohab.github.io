@@ -1,0 +1,260 @@
+/*******************************************************************************
+ * Résumé (_layouts/resume.liquid, content in _includes/resume_content.md).
+ *
+ * One design for the page and the PDF. Sizes inside the sheet are in em, so print
+ * only changes the size of the sheet's text and its page margins.
+ ******************************************************************************/
+
+.resume {
+  max-width: 1000px;
+  padding: 1rem 0 2rem;
+}
+
+.home .resume__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 1.4rem;
+}
+
+.resume__sheet {
+  position: relative;
+  padding: clamp(1.6rem, 5vw, 3.6rem);
+  font-size: var(--t-body);
+  background: var(--h-paper);
+  border: 1px solid var(--h-line);
+
+  // _base.scss gives these a size and line height of their own.
+  p,
+  li,
+  span,
+  em,
+  strong,
+  a {
+    font-size: 1em;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  strong {
+    font-weight: 400;
+  }
+}
+
+.resume__sheet .resume__seal {
+  position: absolute;
+  top: clamp(1.6rem, 5vw, 3.6rem);
+  right: clamp(1.6rem, 5vw, 3.6rem);
+  padding: 0.35em 0.22em;
+  font-family: "Noto Serif TC", "Songti TC", serif;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  writing-mode: vertical-rl;
+  color: #fff;
+  background: #b80000;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.home .resume__sheet {
+  h1 {
+    margin: 0;
+    padding-right: 2em;
+    font-size: var(--t-head);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+
+    // LinkedIn and site.
+    + p {
+      margin: 0.9em 0 0;
+    }
+  }
+
+  // Section: a red label with a rule running to the edge.
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin: 1.9em 0 0.9em;
+    font-size: 1em;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--h-red);
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--h-line);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+
+  // Role, organization, then place and dates on the right.
+  h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2em 0.7em;
+    margin: 1.5em 0 0;
+    font-size: 1em;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  h2 + h3 {
+    margin-top: 0;
+  }
+
+  .resume-org {
+    font-weight: 400;
+  }
+
+  .resume-dates {
+    margin-left: auto;
+    font-size: var(--t-small);
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--h-soft);
+  }
+
+  ul {
+    margin: 0.5em 0 0;
+  }
+
+  li {
+    position: relative;
+    margin: 0.35em 0 0;
+    padding-left: 1.1em;
+    line-height: 1.6;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0.1em;
+      top: calc(0.5lh - 0.16em); // the middle of the first line
+      width: 0.32em;
+      height: 0.32em;
+      border-radius: 50%;
+      background: var(--h-red);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .home .resume__sheet h3 {
+    flex-direction: column;
+  }
+
+  .home .resume__sheet .resume-dates {
+    margin-left: 0;
+    white-space: normal;
+  }
+}
+
+/* --------------------------------------------------------------- Print */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.4in 0.55in;
+  }
+
+  html:has(.resume) {
+    // Ink on white, whichever theme is showing.
+    --global-text-color: #000;
+    --global-theme-color: #b80000;
+    --h-soft: #444;
+    --h-line: #c9b8a8;
+    background: #fff;
+  }
+
+  body:has(.resume) {
+    min-width: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+
+    > header,
+    > footer,
+    > script,
+    > ninja-keys,
+    #back-to-top,
+    .resume__actions {
+      display: none !important;
+    }
+
+    > [role="main"] {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  .home.resume {
+    max-width: none;
+    padding: 0;
+  }
+
+  // Sized so that everything fits on one page. If the text grows past it, trim
+  // the text or let it run to a second page; smaller than this is hard to read.
+  .home .resume__sheet {
+    padding: 0;
+    font-size: 7.6pt;
+    background: none;
+    border: 0;
+
+    .resume__seal {
+      top: 0;
+      right: 0;
+    }
+
+    // The framework underlines links in print.
+    a {
+      text-decoration: none;
+    }
+
+    h1 {
+      font-size: 2.7em;
+
+      + p {
+        margin-top: 0.6em;
+      }
+    }
+
+    h2 {
+      margin: 0.85em 0 0.35em;
+    }
+
+    // Phone styles can apply to a printed page, which is narrow too.
+    h3 {
+      flex-direction: row;
+      margin-top: 0.7em;
+    }
+
+    h2 + h3 {
+      margin-top: 0;
+    }
+
+    .resume-dates {
+      margin-left: auto;
+      font-size: 0.9em;
+    }
+
+    ul {
+      margin-top: 0.15em;
+    }
+
+    li {
+      margin-top: 0.1em;
+      line-height: 1.4;
+      break-inside: avoid;
+    }
+
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+  }
+}

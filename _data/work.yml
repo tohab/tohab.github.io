@@ -3,6 +3,9 @@
 # numbers, `n` + short `label`), problem, approach, impact. Start each
 # approach/impact item with a bold lead-in ("**Grew the team.** ...") so the
 # page can be skimmed by lead-ins alone.
+#
+# On the page each case is a closed card (title, its highlight, stats) that
+# opens to the full story.
 
 intro:
   eyebrow: work portfolio
@@ -11,7 +14,18 @@ intro:
   summary: |
     I thrive with autonomy and a clear north-star. My instinct is to build structure where it's missing — whether that's documentation, processes, or team systems — so impactful work compounds as organizations scale.
 
-# Each highlight links to the case study it comes from (case: its number below).
+now:
+  label: Now
+  title: Sapiens First
+  role: Co-founder and Executive Director
+  years: 2026 – present
+  goal: Our goal is to put powerful artificial intelligence in the hands of the people.
+  body: "Sapiens First is a volunteer-powered nonprofit building a pro-human movement, city by city and state by state. We start local groups, bring people together at town halls and workshops, and campaign for AI safety legislation in California. If you want a say in where AI takes us, join as a member or find your local group."
+  url: https://sapiensfirst.org
+  go: Visit Sapiens First
+  mark: home/sapiens-first-mark.png
+
+# The one-line summary on each case card (case: its number below).
 highlights:
   - text: "**Scaled a member services team four-fold** at Constellation, building infrastructure that enabled doubling of daily attendance with premier service quality throughout"
     case: 1
