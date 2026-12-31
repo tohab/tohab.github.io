@@ -32,7 +32,6 @@ pagination:
     {% endif %}
     <h1>{{ site.blog_name }}</h1>
   </header>
-  <p class="blog-tagline">{{ site.blog_description }}</p>
 
   <div class="blog-layout">
     <div class="blog-main">
