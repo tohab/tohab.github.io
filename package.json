@@ -1,6 +1,24 @@
 {
+  "private": true,
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"_sass/_*.scss\" \"assets/css/*.css\" \"tutor_src/**/*.css\" \"etc/tutor/flashcards/*.css\"",
+    "test": "node --test \"tests/*.mjs\" \"etc/tutor/flashcards/tests/*.mjs\"",
+    "check": "bin/check"
+  },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@shopify/prettier-plugin-liquid": "1.4.0",
-    "prettier": "3.1.1"
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "lighthouse": "^13.9.1",
+    "prettier": "3.1.1",
+    "puppeteer-core": "^26.3.0",
+    "purgecss": "^7.0.2",
+    "stylelint": "^16.26.1",
+    "stylelint-config-recommended-scss": "^14.1.0"
   }
 }

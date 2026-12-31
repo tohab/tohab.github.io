@@ -14,6 +14,7 @@ light:
   text: "#000000"
   text_light: "#575757"
   theme: "#b80000"
+  theme_fill: "#b80000"
   highlight: "#b71c1c"
   hover: "#ff0000"
   card: "#ffffff"
@@ -38,6 +39,8 @@ dark:
   text: "#ffff00"
   text_light: "#d8d887"
   theme: "#ff3636"
+  # Behind white text, where the brighter dark-mode red is too light to read.
+  theme_fill: "#d91f1f"
   highlight: "#ff3636"
   hover: "#ff3636"
   card: "#000000"

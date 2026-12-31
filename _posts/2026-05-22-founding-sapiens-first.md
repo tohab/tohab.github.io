@@ -10,7 +10,6 @@ tags:
 - politics
 - social change
 - founding
-- belief
 - update
 title: Founding Sapiens First
 ---

@@ -1,10 +1,46 @@
+# Built or generated
+_site/
+_generated/
+_site_test/
+node_modules/
+vendor/
+.jekyll-cache/
+.superpowers/
+tutor_src/.build/
+etc/tutor/**/*.html
+etc/tutor/assets/
+tutor/
+package-lock.json
+
+# Third-party
 **/*.map
 **/*.min.css
 **/*.min.js
+**/third_party/
+assets/js/search/
+_sass/font-awesome/
+
+# Writing. Reflowing it would bury real edits in noise.
+*.md
+
+# Jekyll front matter on top of JavaScript or Sass, which Prettier can't parse
+_games/
 assets/css/main.scss
-assets/js/search-data.js
-assets/js/distillpub/template.v2.js
-assets/js/search/*.js
-assets/plotly/demo.html
-_sass/font-awesome/*.scss
-_sass/tabler-icons/*.scss
+assets/js/search-data.json
+
+# Tutor books and the unpublished room listing have their own workstreams
+tutor_src/
+etc/tutor/
+_pages/rcg-apply.html
+_includes/rcg_recruitment.html
+assets/rcg/
+scripts/rcg-export-public-model.mjs
+scripts/tutor_word_ratchets.json
+
+# Written by scripts/check_budgets.mjs --tighten
+scripts/page_budgets.json
+secret/
+
+# Encrypted content
+_layouts/secret_post.html
+docs/

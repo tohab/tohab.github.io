@@ -7,7 +7,7 @@ slug: 2022-01-the-killing-fields-by-roland-joffe
 tags:
 - review
 - politics
-- justice
+- ethics
 title: The Killing Fields by Roland Joffe
 ---
 I truly enjoyed our first day of "Hacks of the Silver Screen", a course with Mark Danner. The theme is

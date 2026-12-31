@@ -6,7 +6,7 @@ published: true
 slug: 2020-06-maybe-youve-heard-this-poem-before
 tags:
 - politics
-- justice
+- ethics
 - economics
 title: Whitey's off to space
 ---

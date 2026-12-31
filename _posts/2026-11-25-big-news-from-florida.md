@@ -7,8 +7,6 @@ slug: 2026-11-25-big-news-from-florida
 tags:
 - family
 - travel
-- balance
-- update
 title: Big News from Florida!
 ---
 

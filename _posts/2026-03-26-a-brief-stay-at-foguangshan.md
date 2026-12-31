@@ -9,7 +9,7 @@ tags:
 - travel
 - philosophy
 - health
-- identity
+- belonging
 title: A Brief Stay at Foguangshan
 ---
 

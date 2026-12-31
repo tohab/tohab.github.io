@@ -1,0 +1,112 @@
+---
+# The search index, loaded by assets/js/search.js when search is first opened.
+# `title` is HTML (escaped). `external` opens in a new tab; `theme` switches the theme.
+sitemap: false
+---
+{%- capture socials -%}
+telegram_username|Telegram|https://telegram.me/|
+whatsapp_number|WhatsApp|https://wa.me/|
+orcid_id|ORCID|https://orcid.org/|
+scholar_userid|Google Scholar|https://scholar.google.com/citations?user=|
+semanticscholar_id|Semantic Scholar|https://www.semanticscholar.org/author/|
+publons_id|Publons|https://publons.com/a/|/
+lattes_id|Lattes|http://lattes.cnpq.br/|
+osf_id|Open Science Framework|https://osf.io/|/
+research_gate_profile|ResearchGate|https://www.researchgate.net/profile/|/
+ieee_id|IEEE Xplore|https://ieeexplore.ieee.org/author/|/
+acm_id|ACM DL|https://dl.acm.org/profile/|/
+scopus_id|Scopus|https://www.scopus.com/authid/detail.uri?authorId=|
+github_username|GitHub|https://github.com/|
+linkedin_username|LinkedIn|https://www.linkedin.com/in/|
+x_username|X|https://twitter.com/|
+mastodon_username|Mastodon|https://|
+medium_username|Medium|https://medium.com/@|
+quora_username|Quora|https://www.quora.com/profile/|
+flickr_id|Flickr|https://www.flickr.com/|
+substack_url|Substack||
+blogger_url|Blogger||
+work_url|Work||
+wikidata_id|Wikidata|https://www.wikidata.org/wiki/|
+wikipedia_id|Wikipedia|https://wikipedia.org/wiki/User:|
+strava_userid|Strava|https://www.strava.com/athletes/|
+keybase_username|Keybase|https://keybase.io/|
+gitlab_username|GitLab|https://gitlab.com/|
+dblp_url|DBLP||
+stackoverflow_id|Stackoverflow|https://stackoverflow.com/users/|
+kaggle_id|Kaggle|https://www.kaggle.com/|
+lastfm_id|Last FM|https://www.last.fm/user/|
+spotify_id|Spotify|https://open.spotify.com/user/|
+pinterest_id|Pinterest|https://www.pinterest.com/|
+unsplash_id|Unsplash|https://unsplash.com/@|
+instagram_id|Instagram|https://instagram.com/|
+facebook_id|Facebook|https://facebook.com/|
+bluesky_url|Bluesky|https://bsky.app/profile/|
+youtube_id|YouTube|https://youtube.com/@|
+discord_id|Discord|https://discord.com/users/|
+zotero_username|Zotero|https://www.zotero.org/|
+{%- endcapture -%}
+{%- assign about = site.pages | where: 'permalink', '/' | first -%}
+[
+{"section": "Pages", "title": {{ about.title | strip | truncatewords: 13 | jsonify }}, "url": {{ '/' | relative_url | jsonify }}}
+{%- assign sorted_pages = site.pages | sort: 'nav_order' -%}
+{%- for p in sorted_pages -%}
+  {%- if p.nav == true and p.autogen == null -%}
+    {%- if p.dropdown -%}{%- assign links = p.children -%}{%- else -%}{%- assign links = '' | split: '' | push: p -%}{%- endif -%}
+    {%- for link in links -%}
+      {%- if link.title == 'divider' -%}{%- continue -%}{%- endif -%}
+      {%- if p.dropdown -%}{%- assign url = link.permalink -%}{%- else -%}{%- assign url = p.url -%}{%- endif -%}
+      {%- if link.permalink contains '/blog/' -%}{%- assign url = '/blog/' -%}{%- endif -%}
+      {%- assign description = link.description | strip_html | strip_newlines | escape | strip %},
+{"section": "Pages", "title": {{ link.title | escape | strip | truncatewords: 13 | jsonify }}, "url": {{ url | relative_url | jsonify }}
+      {%- if description != '' %}, "description": {{ description | jsonify }}{% endif -%}
+}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for post in site.posts -%}
+  {%- assign description = post.description | strip_html | strip_newlines | escape | strip %},
+{"section": "Posts", "title": {{ post.title | escape | strip | truncatewords: 13 | jsonify }}, "url":
+  {%- if post.redirect == blank %} {{ post.url | relative_url | jsonify -}}
+  {%- elsif post.redirect contains '://' %} {{ post.redirect | jsonify }}, "external": true, "icon": true
+  {%- else %} {{ post.redirect | relative_url | jsonify -}}
+  {%- endif -%}
+  {%- if description != '' %}, "description": {{ description | jsonify }}{% endif -%}
+}
+{%- endfor -%}
+{%- for collection in site.collections -%}
+  {%- if collection.label != 'posts' -%}
+    {%- for item in collection.docs -%}
+      {%- if item.inline -%}{%- assign title = item.content -%}{%- else -%}{%- assign title = item.title -%}{%- endif -%}
+      {%- assign title = title | newline_to_br | replace: '<br />', ' ' | replace: '<br/>', ' ' | strip_html | strip_newlines | escape | strip -%}
+      {%- assign description = item.description | strip_html | strip_newlines | escape | strip %},
+{"section": {{ collection.label | capitalize | jsonify }}, "title": {{ title | truncatewords: 13 | jsonify }}
+      {%- unless item.inline %}, "url": {{ item.url | relative_url | jsonify }}{% endunless -%}
+      {%- if description != '' %}, "description": {{ description | jsonify }}{% endif -%}
+}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if site.socials_in_search -%}
+  {%- if site.email %},
+{"section": "Socials", "title": "Send email", "url": {{ site.email | encode_email | prepend: 'mailto:' | jsonify }}, "external": true}
+  {%- endif -%}
+  {%- assign rows = socials | newline_to_br | strip_newlines | split: '<br />' -%}
+  {%- for row in rows -%}
+    {%- assign parts = row | append: '|end' | split: '|' -%}
+    {%- assign key = parts[0] -%}
+    {%- if site[key] %},
+{"section": "Socials", "title": {{ parts[1] | jsonify }}, "url": {{ site[key] | prepend: parts[2] | append: parts[3] | jsonify }}, "external": true
+      {%- if key == 'x_username' %}, "description": "Twitter"{% endif -%}
+}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if site.rss_icon %},
+{"section": "Socials", "title": "RSS Feed", "url": {{ '/feed.xml' | relative_url | jsonify }}, "external": true}
+  {%- endif -%}
+{%- endif -%}
+{%- if site.enable_darkmode %},
+{"section": "Theme", "title": "Change theme to light", "description": "Change the theme of the site to Light", "theme": "light"},
+{"section": "Theme", "title": "Change theme to dark", "description": "Change the theme of the site to Dark", "theme": "dark"},
+{"section": "Theme", "title": "Use system default theme", "description": "Change the theme of the site to System Default", "theme": "system"}
+{%- endif %}
+]

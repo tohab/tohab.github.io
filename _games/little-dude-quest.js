@@ -68,7 +68,7 @@ order: 4
     invuln: 0,
   };
 
-  let camera = { x: 0, y: 0 };
+  const camera = { x: 0, y: 0 };
   let levelLength = 0;
   let platforms = [];
   let monsters = [];

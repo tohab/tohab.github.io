@@ -52,7 +52,7 @@
 {% endif %}
 
 {% assign og_image = page.og_image %}
-{% if og_image == nil or og_image == '' %}
+{% if og_image == null or og_image == '' %}
   {% if page.preview_image %}
     {% assign og_image = page.preview_image %}
   {% elsif page.thumbnail %}

@@ -5,7 +5,7 @@ layout: post
 published: true
 slug: 2021-04-ingrid-newkirk-head-honcho-of-peta
 tags:
-- activism
+- social change
 - animal-rights
 - ethics
 title: Ingrid Newkirk, head honcho of PETA

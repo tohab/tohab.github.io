@@ -1,0 +1,84 @@
+{
+  "maxImageBytes": 327680,
+  "maxFontBytes": 0,
+  "external": [
+    "https://fonts.googleapis.com/",
+    "https://static.cloudflareinsights.com/beacon.min.js",
+    "https://cdn.jsdelivr.net/npm/medium-zoom@"
+  ],
+  "pages": [
+    {
+      "match": "/",
+      "html": 7936,
+      "css": 24832,
+      "js": 12032,
+      "images": 51456
+    },
+    {
+      "match": "/etc/games/blog-view*/",
+      "html": 34304,
+      "css": 24832,
+      "js": 11264,
+      "images": 0
+    },
+    {
+      "match": "/etc/games/*/",
+      "html": 13312,
+      "css": 24832,
+      "js": 11264,
+      "images": 0
+    },
+    {
+      "match": "/etc/tutor/**",
+      "html": 12288,
+      "css": 30976,
+      "js": 25600,
+      "images": 0,
+      "external": [
+        "https://cdn.jsdelivr.net/npm/jquery@"
+      ]
+    },
+    {
+      "match": "/tutor/**",
+      "html": 512,
+      "css": 0,
+      "js": 0,
+      "images": 0
+    },
+    {
+      "match": "/tree/",
+      "html": 15872,
+      "css": 24832,
+      "js": 5632,
+      "images": 0
+    },
+    {
+      "match": "/blog/tag/**",
+      "html": 5120,
+      "css": 24832,
+      "js": 11264,
+      "images": 0
+    },
+    {
+      "match": "/blog/page/*/",
+      "html": 12032,
+      "css": 24832,
+      "js": 11264,
+      "images": 0
+    },
+    {
+      "match": "/blog/*/*/",
+      "html": 14080,
+      "css": 24832,
+      "js": 11264,
+      "images": 266496
+    },
+    {
+      "match": "/**",
+      "html": 12288,
+      "css": 24832,
+      "js": 12544,
+      "images": 50944
+    }
+  ]
+}

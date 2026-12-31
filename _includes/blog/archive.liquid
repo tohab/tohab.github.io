@@ -4,7 +4,8 @@
     <div class="home-label">{{ include.label }}</div>
     <h1>{{ include.title }}</h1>
     <p>
-      {{ include.posts.size }} {% if include.posts.size == 1 %}post{% else %}posts{% endif %}
+      {{ include.posts.size }}
+      {% if include.posts.size == 1 %}post{% else %}posts{% endif %}
       <a class="home-quiet" href="{{ '/blog/' | relative_url }}">back to the blog</a>
     </p>
   </header>

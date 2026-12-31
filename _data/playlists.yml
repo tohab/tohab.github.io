@@ -8,19 +8,19 @@ buxiband:
   count: 13 tracks
   runtime: 57 min
   tracks:
-    - { video: wevUja0L6m8, title: 'On the Sunny Side of the Street', time: "3:38" }
-    - { video: SKyxZuiSPQE, title: 'Sandu', time: "6:55" }
-    - { video: _BJ_8zHzLH8, title: 'My Little Suede Shoes', time: "3:38" }
-    - { video: hCqc4Xfdumk, title: 'Line for Lyons', time: "3:19" }
-    - { video: CxmnQ8zM5_8, title: 'Just Friends', time: "2:58" }
-    - { video: zQ8KNJeJJXk, title: 'On Green Dolphin Street (take 2)', time: "5:50" }
-    - { video: fy5JhHSwq6k, title: 'On Green Dolphin Street (take 1)', time: "5:52" }
-    - { video: ewjcgysgDVU, title: 'Four on Six', time: "4:23" }
-    - { video: b06YTQoiTm0, title: 'Footprints', time: "7:44" }
-    - { video: QWtcDU4cucg, title: 'Days of Wine and Roses', time: "3:39" }
-    - { video: Uc-VpiCsRac, title: 'Bye Bye Blackbird', time: "2:19" }
-    - { video: HoEdZhSrowU, title: 'All the Things You Are', time: "3:44" }
-    - { video: 867XwOwBi0Q, title: 'All of Me', time: "2:37" }
+    - { video: wevUja0L6m8, title: "On the Sunny Side of the Street", time: "3:38" }
+    - { video: SKyxZuiSPQE, title: "Sandu", time: "6:55" }
+    - { video: _BJ_8zHzLH8, title: "My Little Suede Shoes", time: "3:38" }
+    - { video: hCqc4Xfdumk, title: "Line for Lyons", time: "3:19" }
+    - { video: CxmnQ8zM5_8, title: "Just Friends", time: "2:58" }
+    - { video: zQ8KNJeJJXk, title: "On Green Dolphin Street (take 2)", time: "5:50" }
+    - { video: fy5JhHSwq6k, title: "On Green Dolphin Street (take 1)", time: "5:52" }
+    - { video: ewjcgysgDVU, title: "Four on Six", time: "4:23" }
+    - { video: b06YTQoiTm0, title: "Footprints", time: "7:44" }
+    - { video: QWtcDU4cucg, title: "Days of Wine and Roses", time: "3:39" }
+    - { video: Uc-VpiCsRac, title: "Bye Bye Blackbird", time: "2:19" }
+    - { video: HoEdZhSrowU, title: "All the Things You Are", time: "3:44" }
+    - { video: 867XwOwBi0Q, title: "All of Me", time: "2:37" }
 
 cuppa:
   list: PLLmNtQG2epzExIOQxio-b9aVVA8W7i3Ht
@@ -29,12 +29,12 @@ cuppa:
   count: 9 episodes
   runtime: 28 min
   tracks:
-    - { video: SnNYqhjF0eU, title: 'It''s your birthday!!', time: "1:24" }
-    - { video: tO3VxsswMfY, title: 'Who Wants to be a Millionaire?', time: "4:23" }
+    - { video: SnNYqhjF0eU, title: "It's your birthday!!", time: "1:24" }
+    - { video: tO3VxsswMfY, title: "Who Wants to be a Millionaire?", time: "4:23" }
     - { video: ejE-DNMltE4, title: 'The "X-Factor"', time: "4:07" }
-    - { video: gNzEg8SIe3g, title: 'The Property Status of Pokemon', time: "3:34" }
-    - { video: rSyTOjC1wVM, title: 'The Importance of Fresh Air', time: "2:09" }
-    - { video: PWmzUFZ8WBo, title: 'Consumption vs Creation', time: "3:25" }
-    - { video: wVgcKY8YsV0, title: 'The Case for a World No-Electronics Day', time: "3:01" }
-    - { video: NUPS5kumRuw, title: 'Why handwash clothes?', time: "2:39" }
-    - { video: xiltrVStnd0, title: 'Why the video essay?', time: "3:23" }
+    - { video: gNzEg8SIe3g, title: "The Property Status of Pokemon", time: "3:34" }
+    - { video: rSyTOjC1wVM, title: "The Importance of Fresh Air", time: "2:09" }
+    - { video: PWmzUFZ8WBo, title: "Consumption vs Creation", time: "3:25" }
+    - { video: wVgcKY8YsV0, title: "The Case for a World No-Electronics Day", time: "3:01" }
+    - { video: NUPS5kumRuw, title: "Why handwash clothes?", time: "2:39" }
+    - { video: xiltrVStnd0, title: "Why the video essay?", time: "3:23" }

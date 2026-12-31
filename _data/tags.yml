@@ -1,0 +1,58 @@
+# Blog tags. scripts/check_tags.rb fails if a published post uses a tag that
+# isn't in `allowed`, or if an allowed tag has no published posts.
+#
+# Prefer an existing tag. Add one only when several posts need it.
+#
+# `substack` marks posts that are also on Substack; `update` adds a post to the
+# "rohan's times" list on the blog page.
+allowed:
+  - ai
+  - animal-rights
+  - assorted
+  - belonging
+  - china
+  - community
+  - creativity
+  - economics
+  - ethics
+  - family
+  - food
+  - founding
+  - grief
+  - health
+  - india
+  - languages
+  - music
+  - nature
+  - philosophy
+  - ping pong
+  - poetry
+  - politics
+  - relationships
+  - review
+  - social change
+  - strategy
+  - substack
+  - taiwan
+  - teaching
+  - technology
+  - travel
+  - update
+  - work
+  - writing
+
+# Tags that were merged into another one, or dropped (null). Each old
+# /blog/tag/<name>/ page redirects to the new tag, or to /blog/ if there is none.
+retired:
+  activism: social change
+  balance: philosophy
+  belief: philosophy
+  education: teaching
+  identity: belonging
+  justice: ethics
+  meta: writing
+  personal: null
+  reflection: null
+  retrospective: writing
+  running: health
+  tech: technology

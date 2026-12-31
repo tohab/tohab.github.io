@@ -6,7 +6,7 @@ published: true
 slug: 2026-07-25-history-is-made-up-of-fictions
 tags:
 - founding
-- belief
+- philosophy
 - politics
 title: History Is Made Up Of Fictions
 ---

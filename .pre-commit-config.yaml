@@ -8,3 +8,11 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-added-large-files
+  - repo: local
+    hooks:
+      # The fast half of the pull request checks: formatting, lint, tags and tests.
+      - id: site-lint
+        name: bin/check lint
+        entry: bin/check lint
+        language: system
+        pass_filenames: false

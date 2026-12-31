@@ -1,9 +1,9 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
 // Toggle between explicit light and dark theme settings.
-let toggleThemeSetting = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "dark") {
+const toggleThemeSetting = () => {
+  const themeSetting = determineThemeSetting();
+  if (themeSetting === "dark") {
     setThemeSetting("light");
   } else {
     setThemeSetting("dark");
@@ -11,7 +11,7 @@ let toggleThemeSetting = () => {
 };
 
 // Change the theme setting and apply the theme.
-let setThemeSetting = (themeSetting, persist = true) => {
+const setThemeSetting = (themeSetting, persist = true) => {
   if (persist) {
     localStorage.setItem("theme", themeSetting);
   }
@@ -22,9 +22,9 @@ let setThemeSetting = (themeSetting, persist = true) => {
 };
 
 // Apply the computed dark or light theme to the website.
-let applyTheme = (themeSetting) => {
+const applyTheme = (themeSetting) => {
   let theme = themeSetting;
-  if (theme != "dark" && theme != "light") {
+  if (theme !== "dark" && theme !== "light") {
     theme = determineThemeSetting();
   }
 
@@ -56,9 +56,9 @@ let applyTheme = (themeSetting) => {
   document.documentElement.setAttribute("data-theme", theme);
 
   // Add class to tables.
-  let tables = document.getElementsByTagName("table");
+  const tables = document.getElementsByTagName("table");
   for (let i = 0; i < tables.length; i++) {
-    if (theme == "dark") {
+    if (theme === "dark") {
       tables[i].classList.add("table-dark");
     } else {
       tables[i].classList.remove("table-dark");
@@ -66,10 +66,10 @@ let applyTheme = (themeSetting) => {
   }
 
   // Set jupyter notebooks themes.
-  let jupyterNotebooks = document.getElementsByClassName("jupyter-notebook-iframe-container");
+  const jupyterNotebooks = document.getElementsByClassName("jupyter-notebook-iframe-container");
   for (let i = 0; i < jupyterNotebooks.length; i++) {
-    let bodyElement = jupyterNotebooks[i].getElementsByTagName("iframe")[0].contentWindow.document.body;
-    if (theme == "dark") {
+    const bodyElement = jupyterNotebooks[i].getElementsByTagName("iframe")[0].contentWindow.document.body;
+    if (theme === "dark") {
       bodyElement.setAttribute("data-jp-theme-light", "false");
       bodyElement.setAttribute("data-jp-theme-name", "JupyterLab Dark");
     } else {
@@ -86,8 +86,8 @@ let applyTheme = (themeSetting) => {
   }
 };
 
-let setHighlight = (theme) => {
-  if (theme == "dark") {
+const setHighlight = (theme) => {
+  if (theme === "dark") {
     document.getElementById("highlight_theme_light").media = "none";
     document.getElementById("highlight_theme_dark").media = "";
   } else {
@@ -96,7 +96,7 @@ let setHighlight = (theme) => {
   }
 };
 
-let setGiscusTheme = (theme) => {
+const setGiscusTheme = (theme) => {
   function sendMessage(message) {
     const iframe = document.querySelector("iframe.giscus-frame");
     if (!iframe) return;
@@ -110,13 +110,13 @@ let setGiscusTheme = (theme) => {
   });
 };
 
-let addMermaidZoom = (records, observer) => {
-  var svgs = d3.selectAll(".mermaid svg");
+const addMermaidZoom = (records, observer) => {
+  const svgs = d3.selectAll(".mermaid svg");
   svgs.each(function () {
-    var svg = d3.select(this);
+    const svg = d3.select(this);
     svg.html("<g>" + svg.html() + "</g>");
-    var inner = svg.select("g");
-    var zoom = d3.zoom().on("zoom", function (event) {
+    const inner = svg.select("g");
+    const zoom = d3.zoom().on("zoom", function (event) {
       inner.attr("transform", event.transform);
     });
     svg.call(zoom);
@@ -124,8 +124,8 @@ let addMermaidZoom = (records, observer) => {
   observer.disconnect();
 };
 
-let setMermaidTheme = (theme) => {
-  if (theme == "light") {
+const setMermaidTheme = (theme) => {
+  if (theme === "light") {
     // light theme name in mermaid is 'default'
     // https://mermaid.js.org/config/theming.html#available-themes
     theme = "default";
@@ -134,7 +134,7 @@ let setMermaidTheme = (theme) => {
   /* Re-render the SVG, based on https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/_includes/mermaid.html */
   document.querySelectorAll(".mermaid").forEach((elem) => {
     // Get the code block content from previous element, since it is the mermaid code itself as defined in Markdown, but it is hidden
-    let svgCode = elem.previousSibling.childNodes[0].innerHTML;
+    const svgCode = elem.previousSibling.childNodes[0].innerHTML;
     elem.removeAttribute("data-processed");
     elem.innerHTML = svgCode;
   });
@@ -144,16 +144,16 @@ let setMermaidTheme = (theme) => {
 
   const observable = document.querySelector(".mermaid svg");
   if (observable !== null) {
-    var observer = new MutationObserver(addMermaidZoom);
+    const observer = new MutationObserver(addMermaidZoom);
     const observerOptions = { childList: true };
     observer.observe(observable, observerOptions);
   }
 };
 
-let setDiff2htmlTheme = (theme) => {
+const setDiff2htmlTheme = (theme) => {
   document.querySelectorAll(".diff2html").forEach((elem) => {
     // Get the code block content from previous element, since it is the diff code itself as defined in Markdown, but it is hidden
-    let textData = elem.previousSibling.childNodes[0].innerHTML;
+    const textData = elem.previousSibling.childNodes[0].innerHTML;
     elem.innerHTML = "";
     const configuration = { colorScheme: theme, drawFileList: true, highlight: true, matching: "lines" };
     const diff2htmlUi = new Diff2HtmlUI(elem, textData, configuration);
@@ -161,26 +161,22 @@ let setDiff2htmlTheme = (theme) => {
   });
 };
 
-let setEchartsTheme = (theme) => {
+const setEchartsTheme = (theme) => {
   document.querySelectorAll(".echarts").forEach((elem) => {
     // Get the code block content from previous element, since it is the echarts code itself as defined in Markdown, but it is hidden
-    let jsonData = elem.previousSibling.childNodes[0].innerHTML;
+    const jsonData = elem.previousSibling.childNodes[0].innerHTML;
     echarts.dispose(elem);
 
-    if (theme === "dark") {
-      var chart = echarts.init(elem, "dark-fresh-cut");
-    } else {
-      var chart = echarts.init(elem);
-    }
+    const chart = theme === "dark" ? echarts.init(elem, "dark-fresh-cut") : echarts.init(elem);
 
     chart.setOption(JSON.parse(jsonData));
   });
 };
 
-let setVegaLiteTheme = (theme) => {
+const setVegaLiteTheme = (theme) => {
   document.querySelectorAll(".vega-lite").forEach((elem) => {
     // Get the code block content from previous element, since it is the vega lite code itself as defined in Markdown, but it is hidden
-    let jsonData = elem.previousSibling.childNodes[0].innerHTML;
+    const jsonData = elem.previousSibling.childNodes[0].innerHTML;
     elem.innerHTML = "";
     if (theme === "dark") {
       vegaEmbed(elem, JSON.parse(jsonData), { theme: "dark" });
@@ -190,7 +186,7 @@ let setVegaLiteTheme = (theme) => {
   });
 };
 
-let setSearchTheme = (theme) => {
+const setSearchTheme = (theme) => {
   const ninjaKeys = document.querySelector("ninja-keys");
   if (!ninjaKeys) return;
 
@@ -201,7 +197,7 @@ let setSearchTheme = (theme) => {
   }
 };
 
-let transTheme = () => {
+const transTheme = () => {
   document.documentElement.classList.add("transition");
   window.setTimeout(() => {
     document.documentElement.classList.remove("transition");
@@ -209,14 +205,14 @@ let transTheme = () => {
 };
 
 // Determine the expected state of the theme toggle, which can be "dark" or "light".
-let determineThemeSetting = () => {
+const determineThemeSetting = () => {
   let themeSetting = document.documentElement.getAttribute("data-theme-setting");
-  if (themeSetting == "dark" || themeSetting == "light") {
+  if (themeSetting === "dark" || themeSetting === "light") {
     return themeSetting;
   }
 
   themeSetting = localStorage.getItem("theme");
-  if (themeSetting == "dark" || themeSetting == "light") {
+  if (themeSetting === "dark" || themeSetting === "light") {
     return themeSetting;
   }
 
@@ -224,19 +220,19 @@ let determineThemeSetting = () => {
 };
 
 // Determine the computed theme, which can be "dark" or "light".
-let determineComputedTheme = () => {
+const determineComputedTheme = () => {
   return determineThemeSetting();
 };
 
-let initTheme = () => {
-  let storedTheme = localStorage.getItem("theme");
-  let hasStoredTheme = storedTheme == "dark" || storedTheme == "light";
+const initTheme = () => {
+  const storedTheme = localStorage.getItem("theme");
+  const hasStoredTheme = storedTheme === "dark" || storedTheme === "light";
 
   if (!hasStoredTheme && storedTheme !== null) {
     localStorage.removeItem("theme");
   }
 
-  let themeSetting = hasStoredTheme ? storedTheme : determineThemeSetting();
+  const themeSetting = hasStoredTheme ? storedTheme : determineThemeSetting();
 
   setThemeSetting(themeSetting, hasStoredTheme);
 
@@ -252,5 +248,4 @@ let initTheme = () => {
       toggleThemeSetting();
     });
   });
-
 };

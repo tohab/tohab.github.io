@@ -1,8 +1,45 @@
-<!-- jQuery -->
-{% assign jquery = site.third_party_libraries.jquery %}
-{% assign jquery_url = jquery.url.js | replace: '{{version}}', jquery.version %}
-<script
-  src="{{ jquery_url }}"
-  integrity="{{ jquery.integrity.js }}"
-  crossorigin="anonymous"
-></script>
+{% comment %}
+  jQuery and Bootstrap's JavaScript, only for pages with a widget that needs them:
+  a sidebar table of contents, sortable tables, a bibliography, Jupyter notebooks,
+  or any Bootstrap data-toggle in the content. A page can also ask with
+  `jquery: true` in its front matter. Everything else on the site is plain JavaScript.
+{% endcomment %}
+{% assign needs_jquery = false %}
+{% if page.jquery or page.pretty_table %}
+  {% assign needs_jquery = true %}
+{% elsif page.toc and page.toc.sidebar %}
+  {% assign needs_jquery = true %}
+{% elsif content contains 'data-toggle=' or content contains 'class="bibliography"' or content contains 'jupyter-notebook-iframe-container' %}
+  {% assign needs_jquery = true %}
+{% endif %}
+{% if needs_jquery %}
+  {% assign jquery = site.third_party_libraries.jquery %}
+  {% assign jquery_url = jquery.url.js | replace: '{{version}}', jquery.version %}
+  <script
+    src="{{ jquery_url }}"
+    integrity="{{ jquery.integrity.js }}"
+    crossorigin="anonymous"
+  ></script>
+  <script defer src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
+  {% if page.toc and page.toc.sidebar %}
+    <script defer src="{{ '/assets/js/bootstrap-toc.min.js' | relative_url | bust_file_cache }}"></script>
+  {% endif %}
+  {% if page.pretty_table %}
+    <!-- Bootstrap Table doesn't go well with diff2html -->
+    {% assign bootstrap_table = site.third_party_libraries['bootstrap-table'] %}
+    {% assign bootstrap_table_js_url = bootstrap_table.url.js | replace: '{{version}}', bootstrap_table.version %}
+    <script
+      defer
+      src="{{ bootstrap_table_js_url }}"
+      integrity="{{ bootstrap_table.integrity.js }}"
+      crossorigin="anonymous"
+    ></script>
+  {% endif %}
+  <script
+    defer
+    src="{{ '/assets/js/jquery-widgets.js' | relative_url | bust_file_cache }}"
+    {% if site.enable_tooltips %}
+      data-tooltips
+    {% endif %}
+  ></script>
+{% endif %}

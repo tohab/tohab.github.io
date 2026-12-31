@@ -469,11 +469,7 @@ encrypted: true
             <form class="ft-form" id="ft-unlock-form">
               <label for="ft-password">Password</label>
               <div class="ft-unlock-row">
-                <input id="ft-password" type="password" autocomplete="off" required /><button
-                  class="ft-primary"
-                  id="ft-unlock"
-                  type="submit"
-                >
+                <input id="ft-password" type="password" autocomplete="off" required /><button class="ft-primary" id="ft-unlock" type="submit">
                   Enter &rarr;
                 </button>
               </div>
@@ -508,10 +504,9 @@ encrypted: true
           <div class="ft-toolbar">
             <span class="ft-count" id="ft-count"></span>
             <div class="ft-tools">
-              <button id="ft-zoom-out" type="button" aria-label="Zoom out">&minus;</button
-              ><button id="ft-fit" type="button">Fit tree</button><button id="ft-zoom-in" type="button" aria-label="Zoom in">+</button
-              ><button id="ft-export" type="button">Export</button><button id="ft-import" type="button">Import</button
-              ><input id="ft-import-file" type="file" accept=".json,application/json" hidden />
+              <button id="ft-zoom-out" type="button" aria-label="Zoom out">&minus;</button><button id="ft-fit" type="button">Fit tree</button
+              ><button id="ft-zoom-in" type="button" aria-label="Zoom in">+</button><button id="ft-export" type="button">Export</button
+              ><button id="ft-import" type="button">Import</button><input id="ft-import-file" type="file" accept=".json,application/json" hidden />
             </div>
           </div>
           <div
@@ -528,8 +523,8 @@ encrypted: true
           </div>
           <p id="ft-status" role="status" class="ft-storage-note"></p>
           <p class="ft-storage-note">
-            Your changes save encrypted in this browser only. Export a backup to keep them or move to another device; import it here with
-            the same password. Changes do not update the shared website.
+            Your changes save encrypted in this browser only. Export a backup to keep them or move to another device; import it here with the same
+            password. Changes do not update the shared website.
           </p>
         </section>
         <dialog id="ft-person-dialog" aria-labelledby="ft-person-title">
@@ -574,8 +569,7 @@ encrypted: true
             <p id="ft-relation-hint" class="ft-storage-note"></p>
             <p id="ft-edit-error" class="ft-error" role="alert" hidden></p>
             <div class="ft-dialog-actions">
-              <button type="button" data-close="ft-editor">Cancel</button
-              ><button type="submit" class="ft-primary" id="ft-save">Save</button>
+              <button type="button" data-close="ft-editor">Cancel</button><button type="submit" class="ft-primary" id="ft-save">Save</button>
             </div>
           </form>
         </dialog>
@@ -591,8 +585,9 @@ encrypted: true
         </script>
       </div>
     </main>
-    {% include footer.liquid %} {% include scripts/jquery.liquid %} {% include scripts/bootstrap.liquid %} {% include scripts/search.liquid
-    %}
+    {% include footer.liquid %}
+    <script defer src="{{ '/assets/js/nav.js' | relative_url | bust_file_cache }}"></script>
+    {% include scripts/search.liquid %}
     <script>
       (() => {
         "use strict";
@@ -692,7 +687,7 @@ encrypted: true
             material,
             { name: "AES-GCM", length: 256 },
             false,
-            ["encrypt", "decrypt"],
+            ["encrypt", "decrypt"]
           );
         }
         async function decrypt(envelope, decryptKey) {
@@ -780,8 +775,7 @@ encrypted: true
               ordered = [],
               seen = new Set();
             // Parents' centers guide descendant order; preserve input order for ties.
-            const center = (p) =>
-              p.parents.length ? p.parents.reduce((sum, id) => sum + (positions.get(id)?.x || 0), 0) / p.parents.length : 0;
+            const center = (p) => (p.parents.length ? p.parents.reduce((sum, id) => sum + (positions.get(id)?.x || 0), 0) / p.parents.length : 0);
             row.sort((a, b) => center(a) - center(b));
             function append(p) {
               if (seen.has(p.id)) return;
@@ -793,9 +787,7 @@ encrypted: true
               });
             }
             row.forEach(append);
-            ordered.forEach((p, i) =>
-              positions.set(p.id, { x: (width - ordered.length * step + gap) / 2 + i * step, y: 65 + rowIndex * 225 }),
-            );
+            ordered.forEach((p, i) => positions.set(p.id, { x: (width - ordered.length * step + gap) / 2 + i * step, y: 65 + rowIndex * 225 }));
           });
           dimensions = { width, height: Math.max(430, rowNumbers.length * 225 + 60) };
         }
@@ -886,15 +878,12 @@ encrypted: true
           world.style.height = Math.max(viewport.clientHeight, height) + "px";
           canvas.style.transform = `translate(${Math.max(0, (viewport.clientWidth - width) / 2)}px, ${Math.max(
             0,
-            (viewport.clientHeight - height) / 2,
+            (viewport.clientHeight - height) / 2
           )}px) scale(${scale})`;
           $("ft-fit").textContent = `Fit tree · ${Math.round(scale * 100)}%`;
         }
         function fitTree() {
-          scale = Math.max(
-            0.15,
-            Math.min(1, (viewport.clientWidth - 24) / dimensions.width, (viewport.clientHeight - 24) / dimensions.height),
-          );
+          scale = Math.max(0.15, Math.min(1, (viewport.clientWidth - 24) / dimensions.width, (viewport.clientHeight - 24) / dimensions.height));
           applyScale();
           viewport.scrollLeft = 0;
           viewport.scrollTop = 0;
@@ -927,7 +916,7 @@ encrypted: true
           add("Partners", p.partners);
           add(
             "Children",
-            data.people.filter((q) => q.parents.includes(id)).map((q) => q.id),
+            data.people.filter((q) => q.parents.includes(id)).map((q) => q.id)
           );
           $("ft-person-dialog").showModal();
         }
@@ -1163,8 +1152,7 @@ encrypted: true
             snapshot = clone(data);
           try {
             const envelope = validateEnvelope(JSON.parse(await file.text()));
-            if (envelope.salt !== config.salt)
-              throw new Error("This backup belongs to a different tree. Use a backup exported from this page.");
+            if (envelope.salt !== config.salt) throw new Error("This backup belongs to a different tree. Use a backup exported from this page.");
             const imported = await decrypt(envelope, key);
             if (session !== generation) return;
             data = imported;
@@ -1175,20 +1163,15 @@ encrypted: true
               data = snapshot;
               render();
               status(
-                "Import failed. Your tree is unchanged. " +
-                  (error.name === "OperationError" ? "The backup could not be decrypted." : error.message),
+                "Import failed. Your tree is unchanged. " + (error.name === "OperationError" ? "The backup could not be decrypted." : error.message)
               );
             }
           } finally {
             busy = false;
           }
         });
-        document
-          .querySelectorAll("[data-close]")
-          .forEach((button) => button.addEventListener("click", () => $(button.dataset.close).close()));
-        document
-          .querySelectorAll("[data-relation]")
-          .forEach((button) => button.addEventListener("click", () => openEditor(button.dataset.relation)));
+        document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => $(button.dataset.close).close()));
+        document.querySelectorAll("[data-relation]").forEach((button) => button.addEventListener("click", () => openEditor(button.dataset.relation)));
         $("ft-edit-person").addEventListener("click", () => openEditor());
         $("ft-lock").addEventListener("click", lock);
         $("ft-fit").addEventListener("click", fitTree);
@@ -1219,7 +1202,11 @@ encrypted: true
       })();
     </script>
     <!-- Cloudflare Web Analytics -->
-    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a286f0e0e98a463aacf4e251da02c72b"}'></script>
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "a286f0e0e98a463aacf4e251da02c72b"}'
+    ></script>
     <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

@@ -7,7 +7,7 @@ slug: 2020-12-cyborgs-at-harkness-table
 tags:
 - technology
 - philosophy
-- education
+- teaching
 title: Cyborgs at the Harkness Table
 ---
 Here's a thought: Are English majors Cyborgs when they sit around a discussion table?

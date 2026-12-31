@@ -8,7 +8,7 @@ tags:
 - technology
 - ethics
 - politics
-- activism
+- social change
 title: An ICE-y View of the Future
 ---
 *This essay was written for a class called* Human Contexts and Ethics of Data*. Hope you enjoy.*

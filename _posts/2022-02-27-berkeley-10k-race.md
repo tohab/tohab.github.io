@@ -5,7 +5,6 @@ layout: post
 published: true
 slug: 2022-02-berkeley-10k-race
 tags:
-- running
 - health
 - community
 title: Berkeley 10k Race

@@ -1,23 +1,14 @@
 <!-- Metadata, OpenGraph and Schema.org -->
 {% include metadata.liquid %}
 
-<!-- Bootstrap & MDB -->
-{% assign mdb = site.third_party_libraries.mdb %}
-{% assign mdb_css_url = mdb.url.css | replace: '{{version}}', mdb.version %}
+<!-- Bootstrap -->
 <link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url | bust_file_cache }}">
-<link
-  rel="stylesheet"
-  href="{{ mdb_css_url }}"
-  integrity="{{ mdb.integrity.css }}"
-  crossorigin="anonymous"
->
 
 <!-- Bootstrap Table -->
 {% if page.pretty_table %}
   {% assign bootstrap_table = site.third_party_libraries['bootstrap-table'] %}
   {% assign bootstrap_table_css_url = bootstrap_table.url.css | replace: '{{version}}', bootstrap_table.version %}
   <link
-    defer
     rel="stylesheet"
     href="{{ bootstrap_table_css_url }}"
     integrity="{{ bootstrap_table.integrity.css }}"
@@ -25,17 +16,13 @@
   >
 {% endif %}
 
-<!-- Fonts & Icons -->
-<link
-  defer
-  rel="stylesheet"
-  type="text/css"
-  href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
->
+<!-- Fonts (icons are in _sass/_icons.scss) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ site.third_party_libraries.google_fonts.url.fonts }}">
 
 <!-- Code Syntax Highlighting -->
 <link
-  defer
   rel="stylesheet"
   href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url | bust_file_cache }}"
   media=""
@@ -44,7 +31,7 @@
 
 {% if page.toc and page.toc.sidebar %}
   <!-- Sidebar Table of Contents -->
-  <link defer href="{{ '/assets/css/bootstrap-toc.min.css' | relative_url | bust_file_cache }}" rel="stylesheet">
+  <link href="{{ '/assets/css/bootstrap-toc.min.css' | relative_url | bust_file_cache }}" rel="stylesheet">
 {% endif %}
 
 <!-- Styles -->
@@ -54,7 +41,6 @@
   {% assign pseudocode = site.third_party_libraries.pseudocode %}
   {% assign pseudocode_css_url = pseudocode.url.css | replace: '{{version}}', pseudocode.version %}
   <link
-    defer
     rel="stylesheet"
     href="{{ pseudocode_css_url }}"
     integrity="{{ pseudocode.integrity.css }}"
@@ -77,7 +63,6 @@
 <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
 {% if site.enable_darkmode %}
   <link
-    defer
     rel="stylesheet"
     href="{{ '/assets/css/jekyll-pygments-themes-native.css' | relative_url | bust_file_cache }}"
     media="none"
@@ -93,7 +78,6 @@
   {% assign leaflet = site.third_party_libraries.leaflet %}
   {% assign leaflet_css_url = leaflet.url.css | replace: '{{version}}', leaflet.version %}
   <link
-    defer
     rel="stylesheet"
     href="{{ leaflet_css_url }}"
     integrity="{{ leaflet.integrity.css }}"
@@ -109,7 +93,6 @@
   {% assign diff2html = site.third_party_libraries.diff2html %}
   {% assign diff2html_css_url = diff2html.url.css | replace: '{{version}}', diff2html.version %}
   <link
-    defer
     rel="stylesheet"
     href="{{ highlight_light_css_url }}"
     integrity="{{ highlightjs.integrity.css.light }}"
@@ -117,7 +100,6 @@
     media="screen and (prefers-color-scheme: light)"
   >
   <link
-    defer
     rel="stylesheet"
     href="{{ highlight_dark_css_url }}"
     integrity="{{ highlightjs.integrity.css.dark }}"
@@ -125,7 +107,6 @@
     media="screen and (prefers-color-scheme: dark)"
   >
   <link
-    defer
     rel="stylesheet"
     href="{{ diff2html_css_url }}"
     integrity="{{ diff2html.integrity.css }}"
@@ -139,7 +120,6 @@
     {% assign img_comparison = site.third_party_libraries['img-comparison-slider'] %}
     {% assign img_comparison_css_url = img_comparison.url.css | replace: '{{version}}', img_comparison.version %}
     <link
-      defer
       rel="stylesheet"
       href="{{ img_comparison_css_url }}"
       integrity="{{ img_comparison.integrity.css }}"
@@ -151,7 +131,6 @@
     {% assign swiper = site.third_party_libraries.swiper %}
     {% assign swiper_css_url = swiper.url.css | replace: '{{version}}', swiper.version %}
     <link
-      defer
       rel="stylesheet"
       href="{{ swiper_css_url }}"
       integrity="{{ swiper.integrity.css }}"
@@ -161,5 +140,5 @@
 {% endif %}
 
 {% if page.tikzjax %}
-  <link defer rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+  <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
 {% endif %}

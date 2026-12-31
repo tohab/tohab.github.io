@@ -5,8 +5,13 @@
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-bold" href="{{ site.baseurl }}/">
           <!-- Name seal, as on the home page -->
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&display=swap&text={{ site.data.home.hero.zh | url_encode }}">
-          <span class="home-seal" aria-hidden="true"><span lang="zh-Hant">{{ site.data.home.hero.zh }}</span></span>
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&display=swap&text={{ site.data.home.hero.zh | url_encode }}"
+          >
+          <span class="home-seal" aria-hidden="true"
+            ><span lang="zh-Hant">{{ site.data.home.hero.zh }}</span></span
+          >
           {% if site.title == 'blank' %}
             {% if site.first_name %}
               <span class="font-weight-italics">
@@ -28,16 +33,15 @@
         <div class="navbar-brand social">{% include social.liquid %}</div>
       {% else %}
         <!-- Name seal (home page only) -->
-        <a class="navbar-brand home-seal" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+        <a class="navbar-brand home-seal" href="{{ '/' | relative_url }}">
           <span lang="zh-Hant" aria-hidden="true">{{ site.data.home.hero.zh }}</span>
+          <span class="sr-only">{{ site.title }}, home</span>
         </a>
       {% endif %}
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed ml-auto"
         type="button"
-        data-toggle="collapse"
-        data-target="#navbarNav"
         aria-controls="navbarNav"
         aria-expanded="false"
         aria-label="Toggle navigation"
@@ -138,10 +142,6 @@
   </nav>
   {% if site.enable_progressbar %}
     <!-- Scrolling Progress Bar -->
-    <progress id="progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
-      </div>
-    </progress>
+    <progress id="progress" value="0" max="1" aria-hidden="true"></progress>
   {% endif %}
 </header>

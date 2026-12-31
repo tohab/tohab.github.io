@@ -5,7 +5,6 @@ layout: post
 published: true
 slug: 2026-05-26-life-skills-you-ought-to-learn
 tags:
-- education
 - philosophy
 - strategy
 - assorted

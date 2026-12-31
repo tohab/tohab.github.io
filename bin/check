@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Every check a pull request has to pass. CI runs these same steps.
+#
+#   bin/check            lint, tests, build, page weights and browser checks
+#   bin/check lint       formatting, JavaScript, CSS, tags and unit tests (no build)
+#   bin/check site       checks on an already built _site, without a browser
+#   bin/check browser    accessibility and Lighthouse on an already built _site
+#
+# Steps that don't depend on each other run at the same time. Output from a step
+# is printed only if it fails.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+# Use mise-managed Ruby (pinned in .ruby-version) if the shell hasn't activated it.
+if [ -d "$HOME/.local/share/mise/shims" ]; then
+  export PATH="$HOME/.local/share/mise/shims:$PATH"
+fi
+
+if [ ! -x node_modules/.bin/prettier ]; then
+  echo "Check tools are not installed. Run: npm ci" >&2
+  exit 1
+fi
+
+logs="$(mktemp -d)"
+trap 'rm -rf "$logs"' EXIT
+failed=0
+names=()
+pids=()
+
+start() {
+  names+=("$1")
+  local log="$logs/${#names[@]}"
+  shift
+  "$@" >"$log" 2>&1 &
+  pids+=("$!")
+}
+
+finish() {
+  local i
+  for i in "${!pids[@]}"; do
+    if wait "${pids[$i]}"; then
+      echo "ok    ${names[$i]}"
+    else
+      echo "FAIL  ${names[$i]}"
+      sed 's/^/      /' "$logs/$((i + 1))"
+      failed=1
+    fi
+  done
+  names=()
+  pids=()
+}
+
+lint() {
+  start "formatting (fix: npm run format)" npm run --silent format:check
+  start "JavaScript lint" npm run --silent lint:js
+  start "CSS lint" npm run --silent lint:css
+  start "blog tags" bundle exec ruby scripts/check_tags.rb
+  local test
+  for test in tests/*_test.rb; do
+    start "$test" bundle exec ruby "$test"
+  done
+  start "tests/*.mjs" npm test --silent
+  finish
+}
+
+site() {
+  start "links, pages and assets" bundle exec ruby scripts/check_site.rb
+  start "page weights" node scripts/check_budgets.mjs
+  finish
+}
+
+# Not alongside anything else: Lighthouse timings need a quiet machine.
+browser() {
+  if ! node scripts/check_pages.mjs; then
+    failed=1
+  fi
+}
+
+case "${1:-all}" in
+  lint) lint ;;
+  site) site ;;
+  browser) browser ;;
+  all)
+    lint
+    start "build" bash bin/build
+    finish
+    # Nothing below means anything on a stale or missing build.
+    [ "$failed" -eq 0 ] || exit 1
+    site
+    browser
+    ;;
+  *)
+    sed -n '2,8s/^# \{0,1\}//p' "$0" >&2
+    exit 2
+    ;;
+esac
+
+exit "$failed"

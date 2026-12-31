@@ -27,7 +27,7 @@ const moreMenu = document.getElementById("more-menu");
 let state = loadOrSeed(storageAdapter);
 let route = parseRoute();
 let review = { deckId: null, cardId: null, revealed: false };
-let browse = { q: "", deckId: "all", tag: "all", state: "all" };
+const browse = { q: "", deckId: "all", tag: "all", state: "all" };
 let addDraft = emptyDraft();
 
 function emptyDraft(deckId) {

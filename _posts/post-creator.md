@@ -5,46 +5,7 @@ Create a new blog post in `_posts/` using the text the user provides.
 A plain text Markdown file with blog post contents.
 
 ### User discussion
-1) Suggest 2-5 tags you think apply for the post from this list:
-activism
-ai
-animal-rights
-assorted
-balance
-belief
-china
-community
-creativity
-economics
-education
-ethics
-family
-food
-founding
-grief
-health
-identity
-india
-justice
-languages
-music
-nature
-philosophy
-ping pong
-poetry
-politics
-relationships
-review
-running
-social change
-strategy
-taiwan
-teaching
-technology
-travel
-update
-work
-writing
+1) Suggest 2-5 tags you think apply for the post, from the `allowed` list in `_data/tags.yml`. Don't use tags that aren't on it.
 
 2) List any explicit grammar/spelling mistakes you spot and ask if they should be changed.
 

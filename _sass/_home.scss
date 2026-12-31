@@ -421,7 +421,9 @@ html[data-theme="dark"] .home-hero::before {
 .home .home-shelf__arrow {
   font-size: var(--t-small);
   color: var(--h-soft);
-  transition: color 0.2s ease, transform 0.3s var(--h-ease);
+  transition:
+    color 0.2s ease,
+    transform 0.3s var(--h-ease);
 }
 
 /* --------------------------------------------------------------- About */
@@ -528,8 +530,7 @@ html[data-theme="dark"] .home-hero::before {
   position: absolute;
   inset: 3%;
   border-radius: 50%;
-  background:
-    radial-gradient(circle, #b80000 0 15%, #111 15.5% 17%, transparent 17.5%),
+  background: radial-gradient(circle, #b80000 0 15%, #111 15.5% 17%, transparent 17.5%),
     repeating-radial-gradient(circle, #1b1b1b 0 2px, #2a2a2a 2px 3px);
   transform: translateX(36%);
   transition: transform 0.9s var(--h-ease);
@@ -678,7 +679,9 @@ html[data-theme="dark"] .home-hero::before {
   .home-r {
     opacity: 0;
     transform: translateY(12px);
-    transition: opacity 0.7s ease var(--d, 0s), transform 0.7s var(--h-ease) var(--d, 0s);
+    transition:
+      opacity 0.7s ease var(--d, 0s),
+      transform 0.7s var(--h-ease) var(--d, 0s);
   }
 
   .is-in .home-r,

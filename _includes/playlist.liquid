@@ -15,15 +15,27 @@
             <img src="{{ '/assets/img/' | append: list.cover | relative_url }}" alt="" width="640" height="640">
           </span>
         {% else %}
-          <img class="playlist__still" src="https://i.ytimg.com/vi/{{ first.video }}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+          <img
+            class="playlist__still"
+            src="https://i.ytimg.com/vi/{{ first.video }}/maxresdefault.jpg"
+            alt=""
+            width="1280"
+            height="720"
+            loading="lazy"
+          >
         {% endif %}
-        <span class="home-btn">{{ list.play }} <span aria-hidden="true">▶</span></span>
+        <span class="home-btn">
+          {{- list.play }}
+          <span aria-hidden="true">▶</span></span
+        >
       </a>
     </div>
     {{ include.body }}
   </div>
   <div class="playlist__side">
-    <p class="playlist__count"><span>{{ list.count }}</span><span>{{ list.runtime }}</span></p>
+    <p class="playlist__count">
+      <span>{{ list.count }}</span><span>{{ list.runtime }}</span>
+    </p>
     <ol class="playlist__tracks">
       {% for t in list.tracks %}
         <li>

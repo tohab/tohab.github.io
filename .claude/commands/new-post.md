@@ -4,8 +4,7 @@ Create a new blog post from the content the user has provided (or ask them to pr
 
 1. **Title:** If the user hasn't provided one, ask for it.
 
-2. **Tags:** Suggest 2–5 tags from this list and confirm with the user:
-   activism, ai, animal-rights, assorted, balance, belief, china, community, creativity, economics, education, ethics, family, food, founding, grief, health, identity, india, justice, language-learning, music, nature, philosophy, ping pong, poetry, politics, relationships, review, running, social change, strategy, taiwan, teaching, technology, travel, update, work, writing
+2. **Tags:** Suggest 2–5 tags from the `allowed` list in `_data/tags.yml` and confirm with the user. Don't invent new ones: `ruby scripts/check_tags.rb` rejects tags that aren't on the list.
 
 3. **Substack:** Always ask whether this post has been (or will be) published on Substack (https://sapiensfirst.substack.com). If yes, add the `substack` tag. Never assume either way.
 
@@ -33,7 +32,7 @@ published: true
 slug: 2025-01-05-my-post-title
 tags:
 - travel
-- identity
+- belonging
 title: My Post Title
 ---
 ```

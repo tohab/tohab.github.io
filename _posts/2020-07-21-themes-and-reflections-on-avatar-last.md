@@ -8,7 +8,6 @@ tags:
 - review
 - philosophy
 - ethics
-- justice
 - family
 title: Themes and reflections on Avatar -- The Last Airbender
 ---

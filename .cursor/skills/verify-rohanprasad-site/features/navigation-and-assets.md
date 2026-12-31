@@ -8,7 +8,7 @@ Core routes share one navbar, resolve internal assets, carry the Cloudflare beac
 - `links-internal` resolves built `href`/`src`/`srcset` and CSS `url()` targets.
 - `beacon-public` requires the Cloudflare snippet on public non-redirect HTML.
 - `assets-unused` flags unreferenced `assets/img/` files except the explicit allowlist.
-- `css-sanity` keeps a single Tabler `@font-face` and the key responsive markers.
+- `css-sanity` keeps the key responsive markers. `icons` requires a style in `_sass/_icons.scss` for every icon class used.
 
 ## How to get to it (user POV)
 

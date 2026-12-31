@@ -6,7 +6,7 @@ published: true
 slug: 2023-11-wayne-hsiung-coda-lin-yun-ju-and-other
 tags:
 - assorted
-- activism
+- social change
 - review
 - ping pong
 - health

@@ -6,8 +6,6 @@ published: true
 slug: 2025-10-rain-rain-come-again
 tags:
 - nature
-- reflection
-- personal
 title: rain, rain come again
 ---
 
