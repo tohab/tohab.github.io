@@ -39,10 +39,8 @@ layout: default
     </div>
   </div>
 </section>
+{% comment %} The formatter would read the Liquid tag as JavaScript and break it. {% endcomment %}
+<!-- prettier-ignore -->
 <script>
-  {
-    {
-      content | strip;
-    }
-  }
+{{ content | strip }}
 </script>
