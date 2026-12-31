@@ -7,7 +7,7 @@ slug: 2025-12-29-assorted-thoughts-from-this-year
 tags:
 - assorted
 - travel
-- identity
+- belonging
 title: Assorted thoughts from this year
 ---
 

@@ -5,7 +5,7 @@ layout: post
 published: false
 slug: 2025-09-29-so-you-want-to-make-a-website
 tags:
-- tech
+- technology
 title: so you want to make a website
 ---
 

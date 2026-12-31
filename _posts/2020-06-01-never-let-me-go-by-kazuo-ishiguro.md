@@ -8,8 +8,7 @@ tags:
 - review
 - philosophy
 - ethics
-- justice
-- identity
+- belonging
 title: Never Let Me Go by Kazuo Ishiguro
 ---
 *Never Let Me Go* is a sad story.   

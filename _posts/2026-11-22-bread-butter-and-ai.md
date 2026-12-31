@@ -5,7 +5,6 @@ layout: post
 published: true
 slug: 2026-11-22-bread-butter-and-ai
 tags:
-- activism
 - ai
 - politics
 - social change

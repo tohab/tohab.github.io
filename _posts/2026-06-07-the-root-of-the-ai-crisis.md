@@ -7,7 +7,6 @@ slug: 2026-06-07-the-root-of-the-ai-crisis
 tags:
 - ai
 - politics
-- justice
 - social change
 - substack
 title: The Root of the AI Crisis

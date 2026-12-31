@@ -5,7 +5,7 @@ layout: post
 published: true
 slug: 2020-05-coulter-cancel-culture-and-compassion
 tags:
-- activism
+- social change
 - ethics
 - politics
 title: Coulter, Cancel Culture, and Compassion

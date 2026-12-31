@@ -131,7 +131,7 @@ layout: post
 title: rain, rain come again
 date: 2025-10-13
 slug: 2025-10-rain-rain-come-again   # used for asset folders
-tags: [nature, reflection]
+tags: [nature]
 preview_image: /assets/img/posts/2025-10-rain-rain-come-again/img01.png
 ---
 ```

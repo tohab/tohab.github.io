@@ -6,7 +6,7 @@ published: true
 slug: 2023-07-wealth-based-affirmative-action
 tags:
 - politics
-- justice
+- ethics
 - economics
 title: Wealth-based affirmative action?
 ---

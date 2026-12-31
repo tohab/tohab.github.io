@@ -9,7 +9,6 @@ tags:
 - taiwan
 - community
 - social change
-- activism
 title: Taiwan Rainbow Gathering 2024
 ---
 A Rainbow Gathering is essentially a camping festival. They're always in the woods in an arbitrary country. They last one lunar month starting from a new moon. In the Rainbow Gathering, there are no leaders, no rules, no monetary exchanges. But there are "consensuses": all food is vegan, there's no alcohol or hard drugs allowed, and no violence. Basically everything else is up to the people at the gathering's judgement.

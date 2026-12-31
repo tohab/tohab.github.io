@@ -7,7 +7,6 @@ slug: 2026-05-22-a-political-movement-will-save-us
 tags:
 - ai
 - politics
-- activism
 - social change
 - strategy
 - substack

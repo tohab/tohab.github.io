@@ -6,10 +6,9 @@ published: true
 slug: 2020-05-shrek-and-human-supremacy
 tags:
 - review
-- justice
 - ethics
 - philosophy
-- activism
+- social change
 - nature
 - animal-rights
 title: Shrek and Human Supremacy

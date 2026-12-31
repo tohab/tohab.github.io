@@ -6,7 +6,6 @@ published: true
 slug: 2026-07-18-go-slow-to-go-fast
 tags:
 - philosophy
-- balance
 - work
 title: Go Slow To Go Fast
 ---

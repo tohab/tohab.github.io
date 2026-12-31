@@ -10,6 +10,7 @@ ROOT = File.expand_path('..', __dir__)
 POSTS_DIR = File.join(ROOT, '_posts')
 TAG_DIR = File.join(ROOT, '_generated', 'tag')
 YEAR_DIR = File.join(ROOT, '_generated', 'year')
+TAGS_PATH = File.join(ROOT, '_data', 'tags.yml')
 FRONT_MATTER_PATTERN = /\A---\s*\n(.*?)\n---\s*\n/m.freeze
 
 [TAG_DIR, YEAR_DIR].each { |path| FileUtils.mkdir_p(path) }
@@ -43,7 +44,7 @@ Dir.glob(File.join(POSTS_DIR, '**', '*.{md,markdown}')).each do |path|
 end
 
 # Remove any previously generated files so obsolete tags disappear
-Dir.glob(File.join(TAG_DIR, '*.md')).each { |path| File.delete(path) }
+Dir.glob(File.join(TAG_DIR, '*.{md,html}')).each { |path| File.delete(path) }
 Dir.glob(File.join(YEAR_DIR, '*.md')).each { |path| File.delete(path) }
 
 unique_tags.to_a.sort.each do |tag|
@@ -56,6 +57,36 @@ unique_tags.to_a.sort.each do |tag|
     tag: #{tag}
     permalink: /blog/tag/#{slug}/
     ---
+  CONTENT
+end
+
+# Retired tags redirect to the tag that replaced them, so old links still work.
+retired_tags = File.file?(TAGS_PATH) ? (YAML.safe_load(File.read(TAGS_PATH)) || {}).fetch('retired', nil) || {} : {}
+retired_tags.each do |tag, replacement|
+  slug = slugify(tag)
+  # A post still using the tag keeps its archive page; scripts/check_tags.rb reports it.
+  next if unique_tags.any? { |used| slugify(used) == slug }
+
+  target = replacement ? "/blog/tag/#{slugify(replacement)}/" : '/blog/'
+  File.write(File.join(TAG_DIR, "#{slug}.html"), <<~CONTENT)
+    ---
+    layout: null
+    title: "Redirecting to #{replacement ? "##{replacement}" : 'the blog'}"
+    permalink: /blog/tag/#{slug}/
+    sitemap: false
+    ---
+    <!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <title>{{ page.title }}</title>
+      <link rel="canonical" href="{{ '#{target}' | absolute_url }}">
+      <meta http-equiv="refresh" content="0; url={{ '#{target}' | relative_url }}">
+    </head>
+    <body>
+      <p>This tag moved to <a href="{{ '#{target}' | relative_url }}">#{replacement ? "##{replacement}" : 'the blog'}</a>.</p>
+    </body>
+    </html>
   CONTENT
 end
 

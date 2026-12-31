@@ -6,7 +6,7 @@ published: true
 slug: 2026-11-17-better-days-ahead
 tags:
 - ai
-- activism
+- social change
 - technology
 - founding
 - substack

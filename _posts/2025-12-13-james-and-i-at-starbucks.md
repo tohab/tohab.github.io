@@ -5,7 +5,7 @@ date: 2025-12-13
 published: true
 slug: james-and-i-at-starbucks
 tags:
-- identity
+- belonging
 - taiwan
 - languages
 ---

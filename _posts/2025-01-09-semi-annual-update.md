@@ -7,7 +7,7 @@ slug: 2025-01-semi-annual-update
 tags:
 - update
 - travel
-- identity
+- belonging
 - work
 title: rohan's times, winter 2025
 ---

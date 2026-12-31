@@ -8,7 +8,7 @@ tags:
 - philosophy
 - relationships
 - strategy
-- activism
+- social change
 - substack
 title: On Emotional Design
 ---

@@ -327,7 +327,6 @@ jekyll-archives:
     year: "/blog/:year/"
     category: "/blog/category/:name/"
 
-display_tags: ["poetry", "ping pong", "personal", "teaching", "capitalism", "health", "review", "india", "technology", "taiwan", "family", "china", "social change", "politics", "assorted", "legacy-blogger", "travel"] # these tags will be displayed on the front page of your blog
 display_categories: ["misc"] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------

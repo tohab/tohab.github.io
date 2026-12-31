@@ -7,8 +7,8 @@ slug: 2021-05-a-promised-land-by-barack-obama
 tags:
 - review
 - politics
-- identity
-- justice
+- belonging
+- ethics
 title: A Promised Land by Barack Obama
 ---
 When I was in third grade, I remember writing to President Barack Obama as a writing assignment. The letter lies in my portfolio -- evidently it never reached the White House. I told him that, "I'm black just like you and that I'm proud that you are President."

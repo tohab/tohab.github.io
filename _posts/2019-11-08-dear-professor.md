@@ -7,7 +7,6 @@ slug: 2020-05-dear-professor
 tags:
 - economics
 - ethics
-- justice
 - social change
 title: Dear Professor
 ---

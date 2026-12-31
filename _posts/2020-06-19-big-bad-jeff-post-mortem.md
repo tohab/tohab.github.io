@@ -8,7 +8,6 @@ tags:
 - technology
 - economics
 - ethics
-- justice
 title: Big Bad Jeff Post-mortem
 ---
 Exactly four weeks ago I released my animation *How to Change the World* about Rosa Parks... and today I finished rendering this baby shark parody, *Big Bad Jeff*.  
