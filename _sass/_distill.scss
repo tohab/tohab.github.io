@@ -85,7 +85,6 @@ d-article {
     border-right: 1px solid var(--global-divider-color);
     width: calc(max(70%, 300px));
     margin-right: 0px;
-    margin-top: 0em;
     display: grid;
     grid-template-columns:
       minmax(8px, 1fr) [toc] auto
