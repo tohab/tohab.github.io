@@ -47,7 +47,7 @@ This fork of the **al-folio** theme powers [rohanprasad.org](https://www.rohanpr
 | Tool | Why | Notes |
 | ---- | --- | ----- |
 | Ruby 3.4.12 + Bundler 2.6.9 | Run Jekyll locally | Match the deployment workflow's Ruby version. Install via `rbenv`, `asdf`, or system package manager. |
-| Node.js 22+ & npm | JavaScript syntax checks + Prettier | Run `npm ci` once to install dependencies in `package.json`. |
+| Node.js 22+ & npm | Unused-CSS removal in the build, lint, and browser checks | Run `npm ci` once to install dependencies in `package.json`. `bash bin/build` needs it. |
 | Python 3.10+ | Repo scripts (`scripts/*.py`) | Install packages with `python3 -m pip install -r requirements.txt` and `pip install pillow pyyaml` (needed for the image and stats scripts). |
 | ImageMagick (`convert`) | Downscale & optimize artwork | Homebrew: `brew install imagemagick`; Debian/Ubuntu: `sudo apt install imagemagick`. |
 | Optional: Docker | Run `docker compose up` for a self-contained dev server | Uses the provided `Dockerfile` and `docker-compose.yml`. |
@@ -82,14 +82,12 @@ It puts mise's Ruby on PATH if your shell hasn't loaded it, rebuilds the tag/yea
 ### Build and release checks
 
 ```bash
-bundle exec ruby tests/check_site_test.rb
-bash bin/build
-bundle exec ruby scripts/check_site.rb
+bin/check
 ```
 
 Every pull request runs these checks. PRs never deploy; a successful main-branch run publishes through Pages. The external-link audit remains a separate manual workflow because third-party sites can block CI requests.
 
-The root npm dependencies remain formatting tools. RCG's browser code, encryption, and assets are owned by its separate workstream; this build migration does not add, update, or bundle its JavaScript dependencies. See [build validation](docs/build-validation.md) for scope and known limitations.
+The root npm dependencies are build and check tools; none of them ship to the browser. RCG's browser code, encryption, and assets are owned by its separate workstream; this build migration does not add, update, or bundle its JavaScript dependencies. See [build validation](docs/build-validation.md) for scope and known limitations.
 
 ## Repository Layout (What You Actually Need)
 
@@ -336,10 +334,18 @@ The raw directory stays out of Git (see `.gitignore`) so commits only include op
 
 ## Formatting, Checks, and Tooling
 
-- **Build check:** `bash bin/build && bundle exec ruby scripts/check_site.rb` (or use `bin/cibuild` for the build).
-- **Prettier:** Liquid and Markdown formatting is standardized via Prettier 3 with the Shopify Liquid plugin. Run `npx prettier --write _layouts/ _includes/ _pages/ _posts/ _sass/`.
-- **Pre-commit:** `.pre-commit-config.yaml` provides whitespace/yaml/large-file hooks. Opt in with `pre-commit install` and run `pre-commit run --all-files` before pushing.
-- **CSS/media optimization:** Existing responsive image variants are used where available. Automatic image generation and HTML/JavaScript minification are deliberately excluded from this first build migration; they require a separate compatibility/performance pass.
+Run `bin/check` before pushing. It runs everything a pull request has to pass, and prints a `fix:` hint for most failures.
+
+| Command | What it checks | Rules live in |
+| ------- | -------------- | ------------- |
+| `bin/check lint` | Prettier formatting, ESLint, Stylelint, blog tags, unit tests | `.prettierignore`, `eslint.config.mjs`, `stylelint.config.mjs`, `_data/tags.yml` |
+| `bin/check site` | Links, assets, navigation, icons and page weights in a built `_site` | `scripts/check_site.rb`, `scripts/page_budgets.json` |
+| `bin/check browser` | Accessibility (axe, both themes, phone and desktop), script errors, sideways scrolling, Lighthouse floors | `scripts/check_pages.mjs` |
+
+- **Formatting:** `npm run format` fixes it. Posts and other Markdown are left alone.
+- **Page weights:** `scripts/page_budgets.json` sets ceilings in bytes for each kind of page: gzipped HTML, CSS and JavaScript, plus the images loaded up front. Pages can shrink freely, but growing past a ceiling fails. Raise a ceiling only on purpose, in the same commit. After making pages lighter, run `node scripts/check_budgets.mjs --tighten` to lock in the gain. Any new third-party script or stylesheet has to be listed there too.
+- **Browser checks** need Chrome. Set `CHROME_PATH` if it isn't found.
+- **Pre-commit (optional):** `pre-commit install` runs `bin/check lint` and whitespace, YAML and large-file checks on every commit.
 - **Python tooling:** `requirements.txt` currently lists `nbconvert` (used for notebook-to-Markdown conversions). Install Pillow + PyYAML as mentioned earlier for the scripts.
 
 ## Deployment

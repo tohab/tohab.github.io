@@ -1,4 +1,13 @@
 {
+  "private": true,
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"_sass/_*.scss\" \"assets/css/*.css\" \"tutor_src/**/*.css\" \"etc/tutor/flashcards/*.css\"",
+    "test": "node --test \"tests/*.mjs\" \"etc/tutor/flashcards/tests/*.mjs\"",
+    "check": "bin/check"
+  },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@shopify/prettier-plugin-liquid": "1.4.0",

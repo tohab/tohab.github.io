@@ -15,6 +15,27 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+        with:
+          bundler-cache: true
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install build and check tools
+        run: npm ci
+      - name: Formatting, lint and unit tests
+        run: bin/check lint
+
   build:
     permissions:
       contents: read
@@ -29,8 +50,13 @@ jobs:
         uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
         with:
           bundler-cache: true
-      - name: Test build checks
-        run: bundle exec ruby tests/check_site_test.rb
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install build and check tools
+        run: npm ci
       - name: Setup Pages
         if: github.event_name != 'pull_request'
         id: pages
@@ -39,8 +65,10 @@ jobs:
         run: bash bin/build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
-      - name: Verify generated site
-        run: bundle exec ruby scripts/check_site.rb
+      - name: Check links, pages and page weights
+        run: bin/check site
+      - name: Check accessibility and Lighthouse scores
+        run: bin/check browser
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
@@ -54,7 +82,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
-    needs: build
+    needs: [lint, build]
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
