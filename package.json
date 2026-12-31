@@ -15,7 +15,7 @@
     "eslint": "^9.39.5",
     "globals": "^17.15.1",
     "lighthouse": "^13.9.1",
-    "prettier": "3.1.1",
+    "prettier": "3.10.3",
     "puppeteer-core": "^26.3.0",
     "purgecss": "^7.0.2",
     "stylelint": "^16.26.1",
