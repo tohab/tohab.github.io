@@ -1,0 +1,377 @@
+/*******************************************************************************
+ * Blog list (_pages/blog.md) and tag/year archives (_includes/blog/).
+ *
+ * Builds on the home page styles (_home.scss). The painted banner sets the
+ * mood: hashtags and an RSS button. The sidebar stays quiet, so the posts lead.
+ ******************************************************************************/
+
+.blog {
+  padding-bottom: 2rem;
+
+  // Beats the generic .post-list rules in _base.scss.
+  .home-shelf {
+    margin: 0;
+
+    > li {
+      padding: 0;
+      border-bottom: 1px solid var(--h-line);
+    }
+
+    > li > a:not(.home-card) {
+      grid-template-columns: 7.6rem 1fr auto;
+    }
+  }
+}
+
+/* -------------------------------------------------------------- Banner
+ * Two versions, chosen by `banner:` in _pages/blog.md: `illustrated` (line art
+ * in the style of the home page cards) or `painted` (the original).
+ */
+.blog-banner {
+  position: relative;
+  overflow: hidden;
+  margin-top: 1rem;
+  background: var(--h-paper);
+  border: 1px solid var(--h-line);
+
+  img,
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 10rem;
+  }
+
+  img {
+    object-fit: cover;
+    object-position: right center;
+  }
+}
+
+.home .blog-banner h1 {
+  position: absolute;
+  left: clamp(1.2rem, 4vw, 3rem);
+  // Stand the letters on the grass.
+  bottom: calc(25% - 0.24em);
+  margin: 0;
+  font-size: var(--t-name);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.home .blog-banner--painted h1 {
+  bottom: clamp(0.6rem, 1.8vw, 1.6rem);
+  // The painting is the same in both themes, so its lettering is too.
+  color: #000;
+}
+
+.home-art__paper {
+  fill: var(--h-paper);
+}
+
+.home-art__leaf {
+  fill: var(--h-paper);
+  stroke: var(--h-ink);
+  stroke-width: 1.4;
+}
+
+.home-art__trunk {
+  fill: var(--h-ink);
+}
+
+.home-art__cap {
+  stroke-linecap: round;
+}
+
+.home-art__reader path {
+  fill: none;
+  stroke: var(--h-ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-art__book {
+  stroke: var(--h-red);
+  stroke-width: 4;
+}
+
+.home .blog-tagline {
+  margin: 1rem 0 0;
+  font-size: var(--t-large);
+  line-height: 1.4;
+}
+
+/* -------------------------------------------------------------- Layout */
+.blog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17.5rem;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: clamp(1.8rem, 3.5vw, 2.8rem);
+}
+
+.blog-main .home-shelf {
+  border-top: 0;
+}
+
+.blog .home-shelf > .blog-latest {
+  // No card here: the bigger title is enough to set it apart.
+  .home-card {
+    display: flex;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .home-card__body {
+    padding: 0 0 1.8rem;
+  }
+
+  .home-card__t {
+    font-size: var(--t-large);
+    line-height: 1.15;
+  }
+
+  .home-card__q {
+    font-size: var(--t-body);
+    line-height: 1.7;
+  }
+
+  .blog-latest__new {
+    color: var(--h-red);
+  }
+}
+
+/* ---------------------------------------------------------- Pagination */
+.blog .pagination {
+  justify-content: flex-start !important;
+  gap: 0.5rem;
+  margin: 2rem 0 0;
+
+  .page-item .page-link {
+    min-width: 2.7rem;
+    margin: 0;
+    padding: 0.6rem 0.5rem;
+    font-size: var(--t-body);
+    line-height: 1.3;
+    text-align: center;
+    color: var(--h-ink);
+    background: transparent;
+    border: 1px solid var(--h-line);
+    border-radius: 0;
+    box-shadow: none;
+
+    &:hover {
+      color: var(--h-red);
+      background: var(--h-paper);
+      border-color: var(--h-red);
+    }
+  }
+
+  .page-item.active .page-link {
+    color: #fff;
+    background: #b80000;
+    border-color: #b80000;
+  }
+
+  .page-item.disabled {
+    opacity: 0.35;
+  }
+}
+
+/* ------------------------------------------------------------- Sidebar */
+.blog-side {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.blog-tags,
+.blog-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+}
+
+.blog-tags,
+.blog-times,
+.blog-years {
+  li,
+  a {
+    font-size: var(--t-small);
+    line-height: 1.4;
+  }
+
+  a:hover {
+    color: var(--h-red);
+    text-decoration: underline 1px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.blog-tags {
+  align-items: baseline;
+
+  a {
+    font-size: calc(0.86rem + var(--n) * 0.033rem);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
+
+.blog-years {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 0.45rem 1.4rem;
+}
+
+.blog-times {
+  display: grid;
+  gap: 0.45rem;
+}
+
+// Holds the rest of a sidebar list.
+.blog-more {
+  margin-top: 0.7rem;
+
+  summary {
+    width: fit-content;
+    font-size: var(--t-small);
+    line-height: 1.4;
+    color: var(--h-soft);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "+ ";
+    }
+
+    &:hover {
+      color: var(--h-red);
+    }
+  }
+
+  &[open] summary {
+    margin-bottom: 0.7rem;
+
+    &::before {
+      content: "− ";
+    }
+  }
+}
+
+.home .blog-rss {
+  display: inline-flex;
+  justify-self: start;
+  border: 1px solid var(--h-ink);
+
+  b,
+  span {
+    padding: 0.35rem 0.6rem;
+    font-size: var(--t-small);
+    line-height: 1.3;
+  }
+
+  b {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: #b80000;
+  }
+
+  span {
+    background: var(--h-paper);
+  }
+
+  &:hover span {
+    color: var(--h-red);
+  }
+}
+
+/* ------------------------------------------------------------ Archives */
+.blog-archive {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.home .blog-archive__head {
+  margin-bottom: 2.2rem;
+
+  h1 {
+    margin: 0;
+    font-size: var(--t-head);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem 2rem;
+    margin: 1.2rem 0 0;
+    font-size: var(--t-body);
+  }
+}
+
+// Music, films, games and etc. are main pages, titled like blog and work.
+.home.listen,
+.home.games-gallery,
+.home.art-overview {
+  .blog-archive__head h1 {
+    font-size: var(--t-name);
+    letter-spacing: -0.04em;
+  }
+}
+
+/* --------------------------------------------------------------- Small */
+@media (max-width: 860px) {
+  .blog-layout,
+  .blog-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blog-layout {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  // The title gets its own line here, above the drawing (blog and work).
+  .home .blog-banner:not(.blog-banner--painted) {
+    display: flex;
+    flex-direction: column-reverse;
+
+    h1 {
+      position: static;
+      padding: 1.1rem 1.2rem 0;
+      font-size: var(--t-name);
+    }
+  }
+
+  // Shrink to fit one row.
+  .blog .pagination {
+    gap: 0.35rem;
+
+    .page-item {
+      flex: 0 1 2.7rem;
+
+      .page-link {
+        min-width: 0;
+      }
+    }
+  }
+
+  // Date above the title, so long titles get the full width.
+  .blog .home-shelf > li > a:not(.home-card) {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}

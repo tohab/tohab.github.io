@@ -1,19 +1,15 @@
 ---
 layout: default
+paper: true
 ---
 {% comment %}
-  Work portfolio. Content lives in _data/work.yml (résumé in
-  _includes/resume_content.md). Styles and motion: _sass/_work.scss,
-  assets/js/work.js. Everything is visible without JS or with reduced motion.
-
-  The story: home is my handwritten notebook; this is the typeset, ruled
-  version of me. The same red ink becomes a measured spine (a ruler under the
-  title, a ticked line down the cases): structure where there was none. Navigation layers sit on top of the full content:
-  a chapter bar with a skim switch (bold lead-ins only), highlight cards and
-  a timeline that jump to each case, and links between cases.
+  Work page. Content lives in _data/work.yml. Shares the home page styles
+  (_sass/_home.scss); its own are in _sass/_work.scss. Cases are <details>, so
+  they open without JavaScript; assets/js/work.js opens the one named in the URL.
 {% endcomment %}
 {% assign work = site.data.work %}
 {% assign intro = work.intro %}
+{% assign now = work.now %}
 
 {% comment %} Timeline span: earliest start year to the latest end year. {% endcomment %}
 {% assign t_min = 9999 %}
@@ -27,266 +23,114 @@ layout: default
 {% endfor %}
 {% assign t_span = t_max | plus: 1 | minus: t_min %}
 
-<div class="work" data-work>
-  <div class="work-progress" aria-hidden="true"></div>
-
-  <!-- Intro: who, then the numbers, each one a door into its case -->
-  <header class="work-hero work-sect">
-    <div class="work-hero__text">
-      <div class="work-eyebrow work-r">{{ intro.eyebrow }}</div>
-      <h1 class="work-title">
-        {% assign words = intro.title | split: ' ' %}
-        {% for w in words %}<span class="work-w" style="--d: {{ forloop.index0 | times: 0.18 | plus: 0.15 }}s">{% if forloop.last %}<em>{{ w }}</em>{% else %}{{ w }}{% endif %}</span> {% endfor %}
-      </h1>
-      <div class="work-ruler" aria-hidden="true"></div>
-      <div class="work-summary work-r" style="--d: 0.7s">{{ intro.summary | markdownify }}</div>
-      <div class="work-actions work-r" style="--d: 0.95s">
-        <a
-          class="work-btn work-resume-toggle"
-          href="{{ '/resume/' | relative_url }}"
-          aria-controls="work-resume"
-          aria-expanded="false"
-          data-resume-toggle
-        >
-          <span class="work-resume-toggle__label">résumé</span>
-          <span class="work-resume-toggle__icon" aria-hidden="true">+</span>
-        </a>
-        <a class="work-btn work-btn--quiet" href="{{ intro.linkedin }}">
-          <i class="fa-brands fa-linkedin" aria-hidden="true"></i> linkedin
-        </a>
-      </div>
-    </div>
-
-    <ol class="work-glance" aria-label="One number from each case">
-      {% for c in work.cases %}
-        {% assign st = c.stats.first %}
-        <li class="work-r" style="--d: {{ forloop.index0 | times: 0.1 | plus: 0.6 }}s">
-          <a href="#case-{{ forloop.index }}">
-            <span class="work-glance__n" data-count>{{ st.n }}</span>
-            <span class="work-glance__l">{{ st.label }}</span>
-            <span class="work-glance__org">{{ forloop.index | prepend: '0' | slice: -2, 2 }} · {{ c.short }} →</span>
-          </a>
-        </li>
-      {% endfor %}
-    </ol>
+<div class="home work" data-home data-work>
+  <header class="blog-banner work-banner">
+    {% include work/banner.svg %}
+    <h1>{{ intro.title }}</h1>
   </header>
-
-  <!-- Résumé, unfolded in place from the toggle above (content shared with /resume/) -->
-  <section class="work-resume" id="work-resume" aria-label="Résumé" hidden>
-    <div class="work-resume__inner">
-      <div class="work-resume__sheet">
-        {% capture resume %}{% include resume_content.md %}{% endcapture %}
-        {{ resume | markdownify }}
-        <a class="work-resume__full" href="{{ '/resume/' | relative_url }}">open the full page →</a>
-      </div>
+  <!-- Now -->
+  <section class="work-now home-r" aria-labelledby="work-now">
+    <div class="work-now__mark">
+      <img src="{{ '/assets/img/' | append: now.mark | relative_url }}" alt="" width="192" height="192">
+    </div>
+    <div class="work-now__body">
+      <div class="home-label">{{ now.label }}</div>
+      <h2 id="work-now">{{ now.title }}</h2>
+      <p class="work-now__role">{{ now.role }} · {{ now.years }}</p>
+      <p class="work-now__goal">{{ now.goal }}</p>
+      <p>{{ now.body }}</p>
+      <a class="home-btn" href="{{ now.url }}">{{ now.go }} <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <!-- Chapter bar: where you are, where you can go, and how much to read -->
-  <nav class="work-bar" aria-label="On this page" data-bar>
-    <div class="work-bar__inner">
-      <a href="#chapter-highlights" data-bar-link="chapter-highlights"><span>I</span> highlights</a>
-      <a href="#chapter-cases" data-bar-link="chapter-cases"><span>II</span> timeline</a>
-      <span class="work-bar__cases">
-        {% for c in work.cases %}
-          <a href="#case-{{ forloop.index }}" data-bar-link="case-{{ forloop.index }}" title="{{ c.title | escape }}">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</a>
-        {% endfor %}
-      </span>
-      <a href="#chapter-side" data-bar-link="chapter-side"><span>III</span> side projects</a>
-      <button class="work-skim" type="button" aria-pressed="false" data-skim hidden>
-        <span class="work-skim__track" aria-hidden="true"><span></span></span>
-        skim
-      </button>
-    </div>
-  </nav>
-
-  <!-- I. Highlights -->
-  <section class="work-chapter work-sect" id="chapter-highlights" aria-labelledby="work-highlights">
-    <div class="work-chapter__side work-r">
-      <span class="work-chapter__num">I</span>at a glance
-    </div>
-    <div class="work-chapter__main">
-      <div class="work-rule"></div>
-      <h2 class="work-r" id="work-highlights">career highlights.</h2>
-      <ol class="work-highlights">
-        {% for h in work.highlights %}
-          {% assign parts = h.text | split: '**' %}
-          {% assign rest = parts | slice: 2, 99 | join: '**' | markdownify | remove: '<p>' | remove: '</p>' | strip %}
-          <li class="work-u">
-            <span class="work-highlights__n" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-            <p class="work-prose">{% assign lead_end = rest | slice: 0 %}<strong>{{ parts[1] }}</strong>{% if lead_end != ',' %}&#32;{% endif %}<span class="work-more">{{ rest }}</span></p>
-            {% if h.case %}
-              {% assign hi = h.case | minus: 1 %}{% assign hc = work.cases[hi] %}
-              <a class="work-highlights__go" href="#case-{{ h.case }}">case {{ h.case | prepend: '0' | slice: -2, 2 }} · {{ hc.short }} →</a>
-            {% endif %}
-          </li>
-        {% endfor %}
-      </ol>
-    </div>
-  </section>
-
-  <!-- II. Timeline: every case on one screen, set against the years -->
-  <section class="work-chapter work-sect work-chapter-head" id="chapter-cases" aria-labelledby="work-cases">
-    <div class="work-chapter__side work-r">
-      <span class="work-chapter__num">II</span>{{ work.cases.size }} cases
-    </div>
-    <div class="work-chapter__main">
-      <div class="work-rule"></div>
-      <h2 class="work-r" id="work-cases">case studies.</h2>
-      <div class="work-years work-r" aria-hidden="true">
-        <span class="work-years__axis">
-          {% for y in (t_min..t_max) %}
-            <span style="--x: {{ y | minus: t_min | times: 100.0 | divided_by: t_span }}%">{{ y }}</span>
-          {% endfor %}
-        </span>
-      </div>
-      <ol class="work-index" style="--span: {{ t_span }}">
-        {% for c in work.cases %}
-          {% assign yrs = c.years | split: '–' %}
-          {% assign y0 = yrs[0] | strip | plus: 0 %}
-          {% assign y1 = yrs[1] | default: yrs[0] | strip | plus: 0 %}
-          <li class="work-u">
-            <a href="#case-{{ forloop.index }}">
-              <span class="work-index__n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-              <span class="work-index__title">{{ c.title }}</span>
-              <span class="work-index__track" aria-hidden="true">
-                <span class="work-index__bar" style="--x: {{ y0 | minus: t_min | times: 100.0 | divided_by: t_span }}%; --w: {{ y1 | plus: 1 | minus: y0 | times: 100.0 | divided_by: t_span }}%">
-                  <span>{{ c.short }}</span>
-                </span>
-              </span>
-              <span class="work-index__years">{{ c.years }}</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ol>
-    </div>
-  </section>
-
-  <!-- Cases, along the margin spine -->
-  <div class="work-tl" data-timeline>
-    <div class="work-tl__rail" aria-hidden="true">
-      <div class="work-tl__spine"></div>
-      <div class="work-tl__fill"></div>
-      <div class="work-tl__sticky">
-        <div class="work-tl__years work-rail__n">case 01</div>
-        <div class="work-tl__place work-rail__org">{{ work.cases.first.short }}</div>
-        <div class="work-tl__years work-rail__years">{{ work.cases.first.years }}</div>
-      </div>
-    </div>
-
-    <div class="work-cases">
-      {% for c in work.cases %}
-        {% capture n %}{{ forloop.index | prepend: '0' | slice: -2, 2 }}{% endcapture %}
-        <article
-          class="work-case"
-          id="case-{{ forloop.index }}"
-          data-case
-          data-n="case {{ n }}"
-          data-org="{{ c.short | escape }}"
-          data-years="{{ c.years | escape }}"
-        >
-          <span class="work-dot" aria-hidden="true"></span>
-          <header class="work-u">
-            <div class="work-case__meta"><span class="work-case__num">case {{ n }}</span> · {{ c.org }} · {{ c.years }}</div>
-            <h3>{{ c.title }}</h3>
-          </header>
-
-          {% if c.stats %}
-            <dl class="work-stats">
-              {% for st in c.stats %}
-                <div class="work-stat work-u">
-                  <dt>{{ st.label }}</dt>
-                  <dd data-count>{{ st.n }}</dd>
-                </div>
-              {% endfor %}
-            </dl>
-          {% endif %}
-
-          <!-- Before and after, side by side -->
-          <div class="work-pair">
-            <div class="work-block work-challenge">
-              <div class="work-label work-u">the challenge</div>
-              <div class="work-prose work-u">{{ c.problem | markdownify }}</div>
-            </div>
-
-            <div class="work-block work-impact">
-              <div class="work-label work-u">what changed</div>
-              <ul class="work-impact__list">
-                {% for i in c.impact %}
-                  {% assign parts = i | split: '**' %}
-                  {% assign rest = parts | slice: 2, 99 | join: '**' | markdownify | remove: '<p>' | remove: '</p>' | strip %}
-                  <li class="work-u"><p><strong>{{ parts[1] }}</strong> <span class="work-more">{{ rest }}</span></p></li>
-                {% endfor %}
-              </ul>
-            </div>
-          </div>
-
-          <div class="work-block work-how">
-            <div class="work-label work-u">what I did <span class="work-label__count">{{ c.approach.size }} moves</span></div>
-            <ol class="work-steps">
-              {% for a in c.approach %}
-                {% assign parts = a | split: '**' %}
-                {% assign rest = parts | slice: 2, 99 | join: '**' | markdownify | remove: '<p>' | remove: '</p>' | strip %}
-                <li class="work-u">
-                  <span class="work-steps__n" aria-hidden="true">{{ forloop.index }}</span>
-                  <p><strong>{{ parts[1] }}</strong> <span class="work-more">{{ rest }}</span></p>
-                </li>
-              {% endfor %}
-            </ol>
-          </div>
-
-          <nav class="work-case__nav" aria-label="Between cases">
-            {% if forloop.first %}
-              <a href="#chapter-cases">↑ all cases</a>
-            {% else %}
-              <a href="#case-{{ forloop.index | minus: 1 }}">← case {{ forloop.index | minus: 1 | prepend: '0' | slice: -2, 2 }}</a>
-            {% endif %}
-            {% if forloop.last %}
-              <a href="#chapter-side">side projects →</a>
-            {% else %}
-              {% assign nx = work.cases[forloop.index] %}
-              <a href="#case-{{ forloop.index | plus: 1 }}">next: {{ nx.short }} →</a>
-            {% endif %}
-          </nav>
-        </article>
-      {% endfor %}
-    </div>
+  <div class="work-intro">
+    <div class="work-intro__line">{{ intro.summary | markdownify }}</div>
+    <p class="work-intro__links">
+      <a class="home-quiet" href="{{ '/resume/' | relative_url }}">Résumé</a>
+      <a class="home-quiet" href="{{ intro.linkedin }}">LinkedIn</a>
+    </p>
   </div>
 
-  <!-- III. Side projects -->
-  <section class="work-chapter work-sect" id="chapter-side" aria-labelledby="work-side">
-    <div class="work-chapter__side work-r">
-      <span class="work-chapter__num">III</span>music · writing · research
+  <!-- Cases -->
+  <section class="home-sect" id="cases" aria-labelledby="work-cases">
+    <div class="home-head home-r">
+      <div>
+        <div class="home-label">Before that</div>
+        <h2 id="work-cases">Case studies</h2>
+      </div>
+      <button class="home-quiet work-all" type="button" data-open-all hidden>Open all</button>
     </div>
-    <div class="work-chapter__main">
-      <div class="work-rule"></div>
-      <h2 class="work-r" id="work-side">side projects.</h2>
-      <ul class="work-side">
-        {% for s in work.side %}
-          <li class="work-u">
-            <div class="work-side__years">{{ s.years }}</div>
-            <div>
-              <h3>{{ s.title }}</h3>
-              <div class="work-prose">{{ s.body | markdownify }}</div>
-            </div>
-          </li>
-        {% endfor %}
-      </ul>
+
+    <div class="work-axis" aria-hidden="true">
+      {% for y in (t_min..t_max) %}<span>{{ y }}</span>{% endfor %}
     </div>
+    {% for c in work.cases %}
+      {% assign yrs = c.years | split: '–' %}
+      {% assign y0 = yrs[0] | strip | plus: 0 %}
+      {% assign y1 = yrs[1] | default: yrs[0] | strip | plus: 0 %}
+      {% assign highlight = work.highlights | where: 'case', forloop.index | first %}
+      <details
+        class="work-case"
+        id="case-{{ forloop.index }}"
+        style="--x: {{ y0 | minus: t_min | times: 100.0 | divided_by: t_span }}%; --w: {{ y1 | plus: 1 | minus: y0 | times: 100.0 | divided_by: t_span }}%"
+      >
+        <summary>
+          <span class="work-case__head">
+            <span class="home-card__meta"><span>{{ c.org }}</span><span>{{ c.years }}</span></span>
+            <h3>{{ c.title | smartify }}</h3>
+            <span class="work-case__line">{{ highlight.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+          </span>
+          <span class="work-stats">
+            {% for st in c.stats %}
+              <span class="work-stat"><b>{{ st.n }}</b> <span>{{ st.label }}</span></span>
+            {% endfor %}
+          </span>
+          <span class="work-case__toggle" aria-hidden="true"></span>
+        </summary>
+
+        <div class="work-case__body">
+          <div>
+            <h4 class="home-label">the challenge</h4>
+            {{ c.problem | markdownify }}
+          </div>
+          <div>
+            <h4 class="home-label">what changed</h4>
+            <ul class="work-list">
+              {% for i in c.impact %}<li>{{ i | markdownify }}</li>{% endfor %}
+            </ul>
+          </div>
+          <div class="work-case__how">
+            <h4 class="home-label">what I did</h4>
+            <ol class="work-list work-list--steps">
+              {% for a in c.approach %}<li>{{ a | markdownify }}</li>{% endfor %}
+            </ol>
+          </div>
+        </div>
+      </details>
+    {% endfor %}
   </section>
 
-  <!-- Coda: the ruled line loosens into a hand-drawn curl, and points home -->
-  <section class="work-coda work-sect" aria-label="Next steps">
-    <svg class="work-coda__curl" viewBox="0 0 240 80" aria-hidden="true">
-      <path d="M2,40 H96 C130,40 136,8 116,8 C94,8 98,62 134,62 C170,62 176,30 206,40 L238,40"></path>
-    </svg>
-    <p class="work-coda__line work-r">want it on one page?</p>
-    <div class="work-actions work-r" style="--d: 0.15s">
-      <a class="work-btn work-btn--solid" href="{{ '/resume/' | relative_url }}">résumé →</a>
-      <a class="work-btn work-btn--quiet" href="{{ intro.linkedin }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> linkedin</a>
+  <!-- Side projects -->
+  <section class="work-side home-band home-sect" id="side" aria-labelledby="work-side">
+    <div class="home-head home-r">
+      <div>
+        <div class="home-label">Music, writing, research</div>
+        <h2 id="work-side">Side projects</h2>
+      </div>
     </div>
-    <a class="work-coda__home work-r" style="--d: 0.3s" href="{{ '/' | relative_url }}">or back to the notebook: the rest of me →</a>
+    <ul class="home-cards">
+      {% for s in work.side %}
+        <li class="home-r" style="--d: {{ forloop.index | times: 0.1 }}s">
+          <div class="work-side__card">
+            <p class="work-side__years">{{ s.years }}</p>
+            <h3>{{ s.title }}</h3>
+            {{ s.body | markdownify }}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
   </section>
 </div>
 
+<script defer src="{{ '/assets/js/home.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/work.js' | relative_url | bust_file_cache }}"></script>

@@ -2,6 +2,10 @@
   {% include social.liquid %}
 {% endcapture %}
 {% assign footer_socials = footer_socials | strip %}
+{% if page.layout == 'home' %}
+  {% comment %} The home page lists these links in its Connect section. {% endcomment %}
+  {% assign footer_socials = '' %}
+{% endif %}
 {% if site.footer_fixed %}
   <footer class="fixed-bottom" role="contentinfo">
     <div class="container mt-0">

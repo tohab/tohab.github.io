@@ -1,0 +1,39 @@
+{%- comment -%}
+  A YouTube playlist that looks like one: a player beside its track list.
+  Params: list (an entry in _data/playlists.yml), body (HTML under the player).
+  Every track is a link to YouTube; assets/js/playlist.js plays it here instead.
+{%- endcomment -%}
+{% assign list = include.list %}
+{% assign first = list.tracks.first %}
+<div class="playlist" data-playlist="{{ list.list }}" data-title="{{ list.title | escape }}">
+  <div class="playlist__main">
+    <div class="playlist__player">
+      <a class="playlist__poster" href="https://www.youtube.com/watch?v={{ first.video }}&list={{ list.list }}" data-play-first>
+        {% if list.cover %}
+          <span class="home-sleeve">
+            <span class="home-sleeve__disc"></span>
+            <img src="{{ '/assets/img/' | append: list.cover | relative_url }}" alt="" width="640" height="640">
+          </span>
+        {% else %}
+          <img class="playlist__still" src="https://i.ytimg.com/vi/{{ first.video }}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+        {% endif %}
+        <span class="home-btn">{{ list.play }} <span aria-hidden="true">▶</span></span>
+      </a>
+    </div>
+    {{ include.body }}
+  </div>
+  <div class="playlist__side">
+    <p class="playlist__count"><span>{{ list.count }}</span><span>{{ list.runtime }}</span></p>
+    <ol class="playlist__tracks">
+      {% for t in list.tracks %}
+        <li>
+          <a href="https://www.youtube.com/watch?v={{ t.video }}&list={{ list.list }}&index={{ forloop.index }}" data-track="{{ t.video }}">
+            <span class="playlist__n" aria-hidden="true">{{ forloop.index }}</span>
+            <span class="playlist__t">{{ t.title }}</span>
+            <span class="playlist__time">{{ t.time }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>

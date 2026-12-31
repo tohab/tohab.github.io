@@ -1,0 +1,90 @@
+/*******************************************************************************
+ * Search (the ninja-keys component, _includes/scripts/search.liquid).
+ *
+ * A sheet of paper with ruled rows, like the post lists. Most of the component is
+ * out of reach of this file (shadow DOM): what isn't exposed as a variable or a
+ * ::part() is styled in assets/js/search-ui.js.
+ ******************************************************************************/
+
+ninja-keys {
+  --ninja-width: min(640px, calc(100vw - 2rem));
+  --ninja-font-size: var(--t-body);
+  --ninja-font-family: var(--global-font-family);
+  --ninja-z-index: 1031; // above the navbar
+  --ninja-top: 14vh;
+  --ninja-actions-height: min(24rem, 55vh);
+  --ninja-icon-size: 0px;
+  --ninja-accent-color: var(--h-red);
+  --ninja-text-color: var(--h-ink);
+  --ninja-placeholder-color: var(--h-soft);
+  --ninja-selected-text-color: var(--h-ink);
+  --ninja-selected-background: var(--h-band);
+  --ninja-separate-border: 1px solid var(--h-line);
+  --ninja-overflow-background: color-mix(in srgb, var(--h-bg) 72%, transparent);
+  --ninja-backdrop-filter: blur(6px);
+  --ninja-modal-shadow: 0 30px 60px -30px rgba(74, 34, 8, 0.55);
+}
+
+html[data-theme="dark"] ninja-keys {
+  --ninja-modal-shadow: none;
+}
+
+ninja-keys::part(ninja-input-wrapper) {
+  padding: 0.35rem 0.4rem;
+  background: none;
+}
+
+ninja-keys::part(ninja-input) {
+  font-size: var(--t-body);
+  color: var(--h-ink);
+}
+
+ninja-keys::part(actions-list) {
+  padding: 0 0 0.6rem;
+  overscroll-behavior: contain;
+}
+
+ninja-keys::part(ninja-action) {
+  padding: 0.7rem 1.4rem;
+  border-left: 0;
+  transition: background 0.15s ease;
+}
+
+ninja-keys::part(ninja-selected) {
+  box-shadow: inset 3px 0 0 var(--h-red);
+}
+
+.search-hints {
+  display: flex;
+  gap: 1.6rem;
+  padding: 0.7rem 1.4rem;
+  border-top: 1px solid var(--h-line);
+
+  span {
+    font-size: var(--t-small);
+    color: var(--h-soft);
+  }
+
+  kbd {
+    margin-right: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    font-family: inherit;
+    font-size: var(--t-small);
+    color: var(--h-ink);
+    background: none;
+    border: 1px solid var(--h-line);
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  ninja-keys {
+    --ninja-top: 1rem;
+  }
+}
+
+@media (hover: none) {
+  .search-hints {
+    display: none;
+  }
+}

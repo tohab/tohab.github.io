@@ -1,6 +1,6 @@
 # Blog
 
-The blog index lists posts at `/blog/` with eight posts per page and a second page at `/blog/page/2/`.
+The blog index lists posts at `/blog/` with ten posts per page and a second page at `/blog/page/2/`.
 
 ## Sub-features
 

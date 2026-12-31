@@ -11,7 +11,7 @@ element_class: embed-responsive-item
 element_role: img
 element_aria_label: Auto-generated side scrolling platformer
 aspect_ratio: embed-responsive-4by3
-order: 6
+order: 4
 ---
 
 (() => {

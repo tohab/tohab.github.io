@@ -1,34 +1,23 @@
 ---
 layout: default
+paper: true
 ---
-<section class="art-overview py-5">
-  <header class="section-header mb-4">
-    <h1 class="section-heading">{{ page.title | default: 'art' }}</h1>
-    {% if page.lede %}
-      <p class="mb-0">{{ page.lede }}</p>
-    {% endif %}
+<div class="home art-overview">
+  <header class="blog-archive__head">
+    <h1>{{ page.title }}</h1>
+    {% if page.lede %}<p>{{ page.lede }}</p>{% endif %}
   </header>
-  <div class="row justify-content-center">
-    <div class="col-lg-8">
-      {{ content }}
-    </div>
-  </div>
-  {% if page.subsections %}
-    <div class="row mt-4">
-      {% for item in page.subsections %}
-        <div class="col-md-4 mb-4">
-          <article class="card h-100 shadow-sm">
-            <div class="card-body">
-              <h2 class="h4">
-                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
-              </h2>
-              {% if item.description %}
-                <p class="mb-0">{{ item.description }}</p>
-              {% endif %}
-            </div>
-          </article>
-        </div>
-      {% endfor %}
-    </div>
-  {% endif %}
-</section>
+  <div class="art-overview__intro">{{ content }}</div>
+  <ul class="home-cards">
+    {% for item in page.subsections %}
+      <li>
+        <a class="home-card" href="{{ item.url | relative_url }}">
+          <span class="home-card__body">
+            <span class="home-card__t">{{ item.title }}</span>
+            <span class="home-card__q">{{ item.description }}</span>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

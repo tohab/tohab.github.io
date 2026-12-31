@@ -1,6 +1,14 @@
 {% if site.search_enabled %}
   <script type="module" src="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}"></script>
-  <ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="type to search"></ninja-keys>
+  <ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="search posts, games and pages">
+    <!-- Keyboard hints. Hidden on touch screens (_sass/_search.scss). -->
+    <div slot="footer" class="search-hints">
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+      <span><kbd>esc</kbd> close</span>
+    </div>
+  </ninja-keys>
+  <script defer src="{{ '/assets/js/search-ui.js' | relative_url | bust_file_cache }}"></script>
   <script>
     const getNinjaKeys = () => document.querySelector('ninja-keys');
 
@@ -62,7 +70,8 @@
 
       searchToggle.addEventListener('click', (event) => {
         event.preventDefault();
-        openNinjaKeys();
+        // Closes the phone menu first, so search doesn't open on top of it.
+        window.openSearchModal();
       });
     };
 
@@ -85,7 +94,7 @@
       {
         id: "nav-{{ about_title | slugify }}",
         title: "{{ about_title | truncatewords: 13 }}",
-        section: "Navigation",
+        section: "Pages",
         handler: () => {
           window.location.href = "{{ '/' | relative_url }}";
         },
@@ -98,11 +107,11 @@
               {%- unless child.title == 'divider' -%}
                 {
                   {%- assign title = child.title | escape | strip -%}
-                  {%- if child.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = child.url -%}{%- endif -%}
+                  {%- if child.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = child.permalink -%}{%- endif -%}
                   id: "dropdown-{{ title | slugify }}",
                   title: "{{ title | truncatewords: 13 }}",
                   description: "{{ child.description | strip_html | strip_newlines | escape | strip }}",
-                  section: "Dropdown",
+                  section: "Pages",
                   handler: () => {
                     window.location.href = "{{ url | relative_url }}";
                   },
@@ -117,7 +126,7 @@
               id: "nav-{{ title | slugify }}",
               title: "{{ title | truncatewords: 13 }}",
               description: "{{ p.description | strip_html | strip_newlines | escape | strip }}",
-              section: "Navigation",
+              section: "Pages",
               handler: () => {
                 window.location.href = "{{ url | relative_url }}";
               },

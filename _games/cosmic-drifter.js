@@ -10,7 +10,7 @@ element_class: embed-responsive-item
 element_role: img
 element_aria_label: 3d starfield exploration game
 aspect_ratio: embed-responsive-21by9
-order: 6
+order: 8
 ---
 
 (() => {

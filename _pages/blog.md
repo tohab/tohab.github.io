@@ -2,13 +2,15 @@
 layout: default
 permalink: /blog/
 title: blog
+banner: illustrated # or `painted`, for the original banner (assets/img/blog-banner.png)
+paper: true # wide container and name seal, like the home page
 nav: true
 nav_order: 1
 pagination:
   enabled: true
   collection: posts
   permalink: /page/:num/
-  per_page: 8
+  per_page: 10
   sort_field: date
   sort_reverse: true
   trail:
@@ -16,340 +18,111 @@ pagination:
     after: 2
 ---
 
-<style>
-  h3.post-title {
-    font-size: 1.44rem;
-  }
-  .post-title a {
-    font-weight: 400;
-  }
-  .post-tags,
-  .sidebar .post-tags a {
-    font-size: 0.9rem;
-  }
+{% assign postlist = paginator.posts | default: site.posts %}
+{% assign first_page = true %}
+{% if paginator.page and paginator.page > 1 %}{% assign first_page = false %}{% endif %}
+{% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
 
-  hr {
-    margin: 0.05rem 0; /* Adjust to taste */
-  }
-
-  .post-list li p {
-     margin: 0.0rem 0rem; /* Tighten paragraph spacing within list items */
-  }
-
-  .post-tags a {
-    white-space: nowrap;
-  }
-
-  .archive-years {
-    font-size: 1.08rem;
-  }
-
-  .archive-years a {
-    color: var(--global-theme-color);
-  }
-
-  .archive-years a:hover {
-    color: var(--global-hover-color);
-  }
-
-  .blog-layout {
-    display: grid;
-    grid-template-columns: minmax(18rem, 2fr) minmax(12rem, 1fr);
-    gap: 2rem;
-    align-items: start;
-  }
-
-  @media (max-width: 820px) {
-    .blog-layout {
-      grid-template-columns: minmax(16rem, 3fr) minmax(11rem, 2fr);
-      gap: 1.5rem;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .blog-layout {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-  }
-
-  .rss-feed {
-    margin-top: 1.25rem;
-  }
-
-  .rss-feed p {
-    margin: 0.35rem 0 0;
-    font-size: 0.9rem;
-    color: rgba(0, 0, 0, 0.82);
-  }
-
-  .rohans-times-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-size: 0.9rem;
-  }
-
-  .rohans-times-list li {
-    margin-bottom: 0.35rem;
-  }
-</style>
-
-<div class="post">
-  <div class="banner-container" style="position: relative; text-align: left;">
-    <img src="{{ '/assets/img/blog-banner.png' | relative_url }}" alt="Blog Banner" style="width: 100%; height: auto; opacity: 0.75;">
-    <h2 style="
-      position: absolute;
-      top: 75%;
-      left: 20%;
-      transform: translate(-20%, -75%);
-      color: black;
-      opacity: 1.00;
-      font-size: 2.5rem;
-      font-weight: bold;
-      margin: 0;">
-      {{ site.blog_name }}
-    </h2>
-  </div>
-
-  {% assign blog_name_size = site.blog_name | size %}
-  {% assign blog_description_size = site.blog_description | size %}
-
-  {% if blog_name_size > 0 or blog_description_size > 0 %}
-    <!--
-    <div class="header-bar"> 
-      <h2>{{ site.blog_name }}</h2>
-      <h3>{{ site.blog_description }}</h3>
-    </div>
-    -->
-  {% endif %}
+<div class="home blog">
+  <header class="blog-banner blog-banner--{{ page.banner }}">
+    {% if page.banner == 'painted' %}
+      <img src="{{ '/assets/img/blog-banner.png' | relative_url }}" alt="A painted scene of green hills, apple trees and clouds, with someone sitting under the largest tree" width="940" height="200">
+    {% else %}
+      {% include blog/banner.svg %}
+    {% endif %}
+    <h1>{{ site.blog_name }}</h1>
+  </header>
+  <p class="blog-tagline">{{ site.blog_description }}</p>
 
   <div class="blog-layout">
     <div class="blog-main">
-      {% if paginator and paginator.posts %}
-        {% assign postlist = paginator.posts %}
-      {% elsif page.pagination and page.pagination.enabled %}
-        {%- comment -%}
-          Pagination is enabled in front matter but the paginator object is unavailable
-          (e.g., when the plugin is disabled). Fall back to all posts to keep content visible.
-        {%- endcomment -%}
-        {% assign postlist = site.posts | sort: 'date' | reverse %}
-      {% else %}
-        {% assign postlist = site.posts | sort: 'date' | reverse %}
-      {% endif %}
-
-      {% assign featured_posts = site.posts | where: "featured", "true" | sort: 'date' | reverse %}
-      {% if featured_posts.size > 0 %}
-      <br>
-      <div class="container featured-posts">
-        {% assign is_even = featured_posts.size | modulo: 2 %}
-        <div class="row row-cols-{% if featured_posts.size <= 2 or is_even == 0 %}2{% else %}3{% endif %}">
-          {% for post in featured_posts %}
-            <div class="col mb-4">
-              <a href="{{ post.url | relative_url }}">
-                <div class="card hoverable">
-                  <div class="row g-0">
-                    <div class="col-md-12">
-                      <div class="card-body">
-                        <div class="float-right">
-                          <i class="fa-solid fa-thumbtack fa-xs"></i>
-                        </div>
-                        <h4 class="card-title text-lowercase">{{ post.title }}</h4>
-                        {% if post.external_source == blank %}
-                          {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-                        {% else %}
-                          {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-                        {% endif %}
-                        {% assign year = post.date | date: "%Y" %}
-                        <p class="post-meta">
-                          {{ read_time }} min read &nbsp; &middot; &nbsp;
-                          <!-- <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}">
-                            <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
-                          </a> -->
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </a>
-            </div>
-          {% endfor %}
-        </div>
-      </div>
-      <hr style="margin: 0.3rem 0;">
-      {% endif %}
-
-      <ul class="post-list">
+      <ul class="post-list home-shelf">
         {% for post in postlist %}
-          {% if post.external_source == blank %}
-            {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+          {% if first_page and forloop.first %}
+            <li class="blog-latest">
+              <a class="home-card" href="{{ post.redirect | default: post.url | relative_url }}">
+                <span class="home-card__body">
+                  <span class="home-card__meta"><span class="blog-latest__new">latest</span><span>{{ post.date | date: '%B %-d, %Y' }}</span></span>
+                  <span class="home-card__t">{{ post.title }}</span>
+                  <span class="home-card__q">{{ post.content | strip_html | normalize_whitespace | truncatewords: 42 }}</span>
+                </span>
+              </a>
+            </li>
           {% else %}
-            {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+            {% include blog/row.liquid post=post date='%b %-d, %Y' %}
           {% endif %}
-          <!-- {% assign year = post.date | date: "%Y" %} -->
-          <!-- {% assign tags = post.tags | join: "" %} -->
-          {% assign categories = post.categories | join: "" %}
-
-          <li>
-            {% if post.thumbnail %}
-            <div class="row">
-              <div class="col-sm-9">
-            {% endif %}
-                <h3 class="post-title">
-                  {% if post.redirect == blank %}
-                    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                  {% elsif post.redirect contains '://' %}
-                    <a href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
-                    <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  {% else %}
-                    <a href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
-                  {% endif %}
-                </h3>
-
-                <p class="post-meta">
-                  {{ read_time }} min read &nbsp; &middot; &nbsp;
-                  {{ post.date | date: '%B %d, %Y' }}
-                  {% if post.external_source %}
-                  &nbsp; &middot; &nbsp; {{ post.external_source }}
-                  {% endif %}
-                </p>
-
-                <p class="post-tags">
-                  <!-- <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}"> -->
-                    <!-- <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} -->
-                  <!-- </a> -->
-
-                  <!-- {% if tags != "" %}
-                    &nbsp; &middot; &nbsp;
-                    {% for tag in post.tags %}
-                      <a href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl}}">
-                        <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
-                      </a>
-                      {% unless forloop.last %}
-                        &nbsp; &middot; &nbsp;
-                      {% endunless %}
-                    {% endfor %}
-                  {% endif %}  -->
-
-                  {% if categories != "" %}
-                    &nbsp; &middot; &nbsp;
-                    {% for category in post.categories %}
-                      <a href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl}}">
-                        <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
-                      </a>
-                      {% unless forloop.last %}
-                        &nbsp; &middot; &nbsp;
-                      {% endunless %}
-                    {% endfor %}
-                  {% endif %} 
-                </p>
-            {% if post.thumbnail %}
-              </div>
-              <div class="col-sm-3">
-                <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%;" alt="image">
-              </div>
-            </div>
-            {% endif %}
-
-          </li>
         {% endfor %}
       </ul>
-
-      {% if paginator and page.pagination and page.pagination.enabled %}
-        {% include pagination.liquid %}
-      {% endif %}
+      {% include pagination.liquid %}
     </div>
 
-    <aside class="blog-sidebar">
-      <div class="sidebar">
-
-        <h6 style="margin-top: 1rem; margin-bottom: 0.5rem;">archives</h6>
-        {% assign all_dates = site.posts | map: 'date' %}
-        {% assign all_years = "" | split: "" %}
-        {% for d in all_dates %}
-          {% assign y = d | date: "%Y" %}
-          {% unless all_years contains y %}
-            {% assign all_years = all_years | push: y %}
-          {% endunless %}
+    <aside class="blog-side" aria-label="Browse the blog">
+      <section>
+        <h2 class="home-label">tags</h2>
+        <!-- The 20 most used tags, A to Z; the rest sit behind the toggle. The more posts a tag has, the bigger it is. -->
+        {% assign ranked = '' | split: '' %}
+        {% for tag in site.tags %}
+          {% assign key = tag[1].size | plus: 10000 | append: '|' | append: tag[0] %}
+          {% assign ranked = ranked | push: key %}
         {% endfor %}
-        {% assign sorted_years = all_years | sort | reverse %}
-        <div class="archive-years">
-          {% for y in sorted_years %}
-            <a href="{{ '/blog/' | append: y | relative_url }}">
-              {{ y }}
-            </a>
-            {% unless forloop.last %}
-              &nbsp; &middot; &nbsp;
-            {% endunless %}
-          {% endfor %}
-        </div>
-        <p></p>
-        
-        <hr>
-
-        <h6 style="margin-top: 1rem; margin-bottom: 0.5rem;">tags</h6>
-        {% assign all_tags = "" | split: "" %}
-        {% for post in site.posts %}
-          {% for tag in post.tags %}
-            {% assign cleaned_tag = tag | strip %}
-            {% if cleaned_tag != "" %}
-              {% unless all_tags contains cleaned_tag %}
-                {% assign all_tags = all_tags | push: cleaned_tag %}
-              {% endunless %}
-            {% endif %}
-          {% endfor %}
-        {% endfor %}
-        {% assign sorted_tags = all_tags | sort_natural %}
-        <div class="post-tags">
-          {% for tag in sorted_tags %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">
-              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
-            </a>
-            {% unless forloop.last %}
-              &nbsp; &middot; &nbsp;
-            {% endunless %}
-          {% endfor %}
-        </div>
-
-        <hr>
-
-        <h6 style="margin-top: 1rem; margin-bottom: 0.5rem;">rohan's times</h6>
-        {% assign rohans_times_label = "rohan's times" | downcase %}
-        {% assign rohans_times_posts = site.posts | sort: 'date' | reverse %}
-        {% assign rohans_times_count = 0 %}
-        <ul class="rohans-times-list">
-          {% for post in rohans_times_posts %}
-            {% assign normalized_title = post.title | downcase %}
-            {% assign is_update = false %}
-            {% for tag in post.tags %}
-              {% if tag == "update" %}
-                {% assign is_update = true %}
-              {% endif %}
-            {% endfor %}
-            {% if normalized_title contains rohans_times_label or is_update %}
-              {% assign rohans_times_count = rohans_times_count | plus: 1 %}
-              <li>
-                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-              </li>
-            {% endif %}
-          {% endfor %}
-          {% if rohans_times_count == 0 %}
-            <li>No rohan's times posts yet.</li>
+        {% assign ranked = ranked | sort | reverse %}
+        {% assign top_tags = '' | split: '' %}
+        {% assign more_tags = '' | split: '' %}
+        {% for key in ranked %}
+          {% assign tag = key | split: '|' | last %}
+          {% if forloop.index <= 20 %}
+            {% assign top_tags = top_tags | push: tag %}
+          {% else %}
+            {% assign more_tags = more_tags | push: tag %}
           {% endif %}
+        {% endfor %}
+        {% assign top_tags = top_tags | sort_natural %}
+        {% assign more_tags = more_tags | sort_natural %}
+        <ul class="blog-tags">
+          {% for tag in top_tags %}
+            {% assign count = site.tags[tag].size | at_most: 25 %}
+            <li><a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}" style="--n: {{ count }}">#{{ tag }}</a></li>
+          {% endfor %}
         </ul>
+        {% if more_tags.size > 0 %}
+          <details class="blog-more">
+            <summary>{{ more_tags.size }} more tags</summary>
+            <ul class="blog-tags">
+              {% for tag in more_tags %}
+                {% assign count = site.tags[tag].size | at_most: 25 %}
+                <li><a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}" style="--n: {{ count }}">#{{ tag }}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      </section>
 
-        <hr>
+      <section>
+        <h2 class="home-label">rohan's times</h2>
+        {% assign times = '' | split: '' %}
+        {% for post in site.posts %}
+          {% assign lower = post.title | downcase %}
+          {% if lower contains "rohan's times" or post.tags contains 'update' %}
+            {% assign times = times | push: post %}
+          {% endif %}
+        {% endfor %}
+        <ul class="blog-times">
+          {% for post in times %}
+            <li><a href="{{ post.url | relative_url }}">{{ post.title | remove_first: "rohan's times, " }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
 
-        <div class="rss-feed">
-          <h6 style="margin-top: 1rem; margin-bottom: 0.5rem;">rss</h6>
-          <p>
-            <a href="{{ '/feed.xml' | relative_url }}" target="_blank" rel="noopener">subscribe via rss</a>
-            to get notified of new posts.
-          </p>
-        </div>
-      </div>
+      <section>
+        <h2 class="home-label">archives</h2>
+        <ul class="blog-years">
+          {% for y in years %}
+            <li><a href="{{ '/blog/' | append: y.name | append: '/' | relative_url }}">{{ y.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <a class="blog-rss" href="{{ '/feed.xml' | relative_url }}" target="_blank" rel="noopener"><b>RSS</b><span>get new posts</span></a>
     </aside>
   </div>
 </div>

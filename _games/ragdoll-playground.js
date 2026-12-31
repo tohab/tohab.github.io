@@ -10,7 +10,7 @@ element_class: embed-responsive-item
 element_role: img
 element_aria_label: Interactive ragdoll simulation
 aspect_ratio: embed-responsive-4by3
-order: 1
+order: 3
 ---
 
 (() => {

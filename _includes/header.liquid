@@ -4,6 +4,9 @@
     <div class="container">
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-bold" href="{{ site.baseurl }}/">
+          <!-- Name seal, as on the home page -->
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&display=swap&text={{ site.data.home.hero.zh | url_encode }}">
+          <span class="home-seal" aria-hidden="true"><span lang="zh-Hant">{{ site.data.home.hero.zh }}</span></span>
           {% if site.title == 'blank' %}
             {% if site.first_name %}
               <span class="font-weight-italics">
@@ -23,6 +26,11 @@
       {% elsif site.enable_navbar_social %}
         <!-- Social Icons -->
         <div class="navbar-brand social">{% include social.liquid %}</div>
+      {% else %}
+        <!-- Name seal (home page only) -->
+        <a class="navbar-brand home-seal" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+          <span lang="zh-Hant" aria-hidden="true">{{ site.data.home.hero.zh }}</span>
+        </a>
       {% endif %}
       <!-- Navbar Toggle -->
       <button
@@ -49,7 +57,7 @@
               {% if p.dropdown %}
                 {% assign has_active_child = false %}
                 {% for child in p.children %}
-                  {% if page.title == child.title %}
+                  {% if page.title == child.title or page.url contains child.permalink %}
                     {% assign has_active_child = true %}
                   {% endif %}
                 {% endfor %}
@@ -62,8 +70,6 @@
                     class="nav-link dropdown-toggle"
                     href="{% if dropdown_href contains '://' %}{{ dropdown_href }}{% else %}{{ dropdown_href | relative_url }}{% endif %}"
                     id="navbarDropdown-{{ forloop.index }}"
-                    role="button"
-                    data-toggle="dropdown"
                     aria-haspopup="true"
                     aria-expanded="false"
                   >
