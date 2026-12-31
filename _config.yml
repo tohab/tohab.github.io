@@ -48,7 +48,7 @@ navbar_fixed: true
 footer_fixed: false
 search_enabled: true
 socials_in_search: true
-bib_search: true
+bib_search: false # the filter box above the publications list; its script (assets/js/bibsearch.js) was removed
 
 # Dimensions
 max_width: 720px
