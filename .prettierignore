@@ -36,6 +36,9 @@ _includes/rcg_recruitment.html
 assets/rcg/
 scripts/rcg-export-public-model.mjs
 scripts/tutor_word_ratchets.json
+
+# Written by scripts/check_budgets.mjs --tighten
+scripts/page_budgets.json
 secret/
 
 # Encrypted content

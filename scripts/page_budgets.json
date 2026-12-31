@@ -10,21 +10,28 @@
     {
       "match": "/",
       "html": 7936,
-      "css": 22784,
+      "css": 24832,
       "js": 12032,
       "images": 51456
     },
     {
+      "match": "/etc/games/blog-view*/",
+      "html": 34304,
+      "css": 24832,
+      "js": 11264,
+      "images": 0
+    },
+    {
       "match": "/etc/games/*/",
-      "html": 4352,
-      "css": 22784,
+      "html": 13312,
+      "css": 24832,
       "js": 11264,
       "images": 0
     },
     {
       "match": "/etc/tutor/**",
       "html": 12288,
-      "css": 28928,
+      "css": 30976,
       "js": 25600,
       "images": 0,
       "external": [
@@ -41,35 +48,35 @@
     {
       "match": "/tree/",
       "html": 15872,
-      "css": 22784,
+      "css": 24832,
       "js": 5632,
       "images": 0
     },
     {
       "match": "/blog/tag/**",
       "html": 5120,
-      "css": 22784,
+      "css": 24832,
       "js": 11264,
       "images": 0
     },
     {
       "match": "/blog/page/*/",
       "html": 12032,
-      "css": 22784,
+      "css": 24832,
       "js": 11264,
       "images": 0
     },
     {
       "match": "/blog/*/*/",
       "html": 14080,
-      "css": 22784,
+      "css": 24832,
       "js": 11264,
       "images": 266496
     },
     {
       "match": "/**",
       "html": 12288,
-      "css": 22784,
+      "css": 24832,
       "js": 12544,
       "images": 50944
     }
