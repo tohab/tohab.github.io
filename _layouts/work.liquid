@@ -38,7 +38,10 @@ paper: true
       <h2 id="work-now">{{ now.title }}</h2>
       <p class="work-now__role">{{ now.role }} · {{ now.years }}</p>
       <p class="work-now__goal">{{ now.goal }}</p>
-      <a class="home-btn" href="{{ now.url }}">{{ now.go }} <span aria-hidden="true">→</span></a>
+      <a class="home-btn" href="{{ now.url }}">
+        {{- now.go }}
+        <span aria-hidden="true">→</span></a
+      >
     </div>
   </section>
 
@@ -61,7 +64,9 @@ paper: true
     </div>
 
     <div class="work-axis" aria-hidden="true">
-      {% for y in (t_min..t_max) %}<span>{{ y }}</span>{% endfor %}
+      {% for y in (t_min..t_max) -%}
+        <span>{{ y }}</span>
+      {%- endfor %}
     </div>
     {% for c in work.cases %}
       {% assign yrs = c.years | split: '–' %}
@@ -75,13 +80,17 @@ paper: true
       >
         <summary>
           <span class="work-case__head">
-            <span class="home-card__meta"><span>{{ c.org }}</span><span>{{ c.years }}</span></span>
+            <span class="home-card__meta"
+              ><span>{{ c.org }}</span><span>{{ c.years }}</span></span
+            >
             <h3>{{ c.title | smartify }}</h3>
             <span class="work-case__line">{{ highlight.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
           </span>
           <span class="work-stats">
             {% for st in c.stats %}
-              <span class="work-stat"><b>{{ st.n }}</b> <span>{{ st.label }}</span></span>
+              <span class="work-stat"
+                ><b>{{ st.n }}</b> <span>{{ st.label }}</span></span
+              >
             {% endfor %}
           </span>
           <span class="work-case__toggle" aria-hidden="true"></span>
@@ -95,13 +104,17 @@ paper: true
           <div>
             <h4 class="home-label">what changed</h4>
             <ul class="work-list">
-              {% for i in c.impact %}<li>{{ i | markdownify }}</li>{% endfor %}
+              {% for i in c.impact %}
+                <li>{{ i | markdownify }}</li>
+              {% endfor %}
             </ul>
           </div>
           <div class="work-case__how">
             <h4 class="home-label">what I did</h4>
             <ol class="work-list work-list--steps">
-              {% for a in c.approach %}<li>{{ a | markdownify }}</li>{% endfor %}
+              {% for a in c.approach %}
+                <li>{{ a | markdownify }}</li>
+              {% endfor %}
             </ol>
           </div>
         </div>

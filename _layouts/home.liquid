@@ -3,7 +3,10 @@ layout: default
 ---
 {% assign home = site.data.home %}
 {% assign hero = home.hero %}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap&text={{ hero.zh | append: '補習BAND' | url_encode }}">
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap&text={{ hero.zh | append: '補習BAND' | url_encode }}"
+>
 
 <div class="home" data-home>
   <!-- 1. Hero -->
@@ -54,7 +57,9 @@ layout: default
             <a class="home-card" href="{{ p.url | relative_url }}">
               <span class="home-art home-art--{{ e.art }}">{% include home/{{ e.art }}.svg %}</span>
               <span class="home-card__body">
-                <span class="home-card__meta"><span>{{ e.topic }}</span><span>{{ p.date | date: '%Y' }}</span></span>
+                <span class="home-card__meta"
+                  ><span>{{ e.topic }}</span><span>{{ p.date | date: '%Y' }}</span></span
+                >
                 <span class="home-card__t">{{ p.title }}</span>
                 <span class="home-card__q">“{{ e.quote }}”</span>
               </span>
@@ -98,7 +103,9 @@ layout: default
               <img src="{{ '/assets/img/' | append: part.mark | relative_url }}" alt="" width="192" height="192" loading="lazy">
             {% endif %}
             {% for link in part.links %}
-              <span><a href="{{ link.url | relative_url }}">{{ link.title }}</a> <span aria-hidden="true">→</span></span>
+              <span
+                ><a href="{{ link.url | relative_url }}">{{ link.title }}</a> <span aria-hidden="true">→</span></span
+              >
             {% endfor %}
           </p>
         </div>
@@ -134,8 +141,17 @@ layout: default
               {% endcase %}
             </span>
             <span class="home-card__body">
-              <span class="home-card__meta"><span>{{ t.kind }}</span></span>
-              <span class="home-card__t{% if t.art == 'album' %} home-zh{% endif %}"{% if t.art == 'album' %} lang="zh-Hant"{% endif %}>{{ t.title }}</span>
+              <span class="home-card__meta"
+                ><span>{{ t.kind }}</span></span
+              >
+              <span
+                class="home-card__t{% if t.art == 'album' %} home-zh{% endif %}"
+                {% if t.art == 'album' %}
+                  lang="zh-Hant"
+                {% endif %}
+              >
+                {{- t.title -}}
+              </span>
             </span>
           </a>
         </li>
@@ -153,7 +169,14 @@ layout: default
         <li class="home-r" style="--d: {{ forloop.index | times: 0.1 }}s">
           <a class="home-card" href="{{ game.url | replace: '.js', '/' | relative_url }}">
             <span class="home-shot">
-              <img src="{{ game.preview_image | default: default_preview | relative_url }}" alt="" width="660" height="495" loading="lazy" decoding="async">
+              <img
+                src="{{ game.preview_image | default: default_preview | relative_url }}"
+                alt=""
+                width="660"
+                height="495"
+                loading="lazy"
+                decoding="async"
+              >
             </span>
             <span class="home-card__body">
               <span class="home-card__t">{{ game.title | capitalize }}</span>
@@ -168,7 +191,14 @@ layout: default
   {% assign connect = home.connect %}
   <section class="home-connect home-sect" id="connect" aria-labelledby="home-connect">
     <figure class="home-print home-r">
-      <img src="{{ '/assets/img/' | append: connect.photo | relative_url }}" alt="{{ connect.alt }}" width="720" height="900" loading="lazy" decoding="async">
+      <img
+        src="{{ '/assets/img/' | append: connect.photo | relative_url }}"
+        alt="{{ connect.alt }}"
+        width="720"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      >
       <figcaption>{{ connect.caption }}</figcaption>
     </figure>
     <div class="home-r" style="--d: 0.15s">

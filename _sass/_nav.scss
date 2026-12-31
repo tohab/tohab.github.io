@@ -45,7 +45,7 @@ progress {
   margin: 0;
   padding: 0;
 
-  span {
+  span:not(.sr-only) {
     display: block;
     padding: 0.32rem 0.2rem;
     font-family: "Noto Serif TC", "Songti TC", serif;
@@ -141,7 +141,9 @@ progress {
     font-weight: 400;
     color: var(--h-ink);
     background: none;
-    transition: color 0.2s ease, padding 0.3s var(--h-ease);
+    transition:
+      color 0.2s ease,
+      padding 0.3s var(--h-ease);
 
     &:hover,
     &:focus-visible,
@@ -158,7 +160,10 @@ progress {
     visibility: hidden;
     opacity: 0;
     transform: translateY(-6px);
-    transition: opacity 0.2s ease, transform 0.3s var(--h-ease), visibility 0s 0.2s;
+    transition:
+      opacity 0.2s ease,
+      transform 0.3s var(--h-ease),
+      visibility 0s 0.2s;
 
     &.show {
       visibility: visible;
@@ -179,7 +184,9 @@ progress {
   border: 0;
 
   .icon-bar {
-    transition: transform 0.3s var(--h-ease), opacity 0.2s ease;
+    transition:
+      transform 0.3s var(--h-ease),
+      opacity 0.2s ease;
   }
 }
 

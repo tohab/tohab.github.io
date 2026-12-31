@@ -14,9 +14,7 @@
 
   // A section reveals the .home-r items inside it. An item outside any section
   // (such as "Now" on /work/) reveals itself.
-  const sections = Array.from(root.querySelectorAll(".home-sect, .home-r")).filter(
-    (el) => el.matches(".home-sect") || !el.closest(".home-sect")
-  );
+  const sections = Array.from(root.querySelectorAll(".home-sect, .home-r")).filter((el) => el.matches(".home-sect") || !el.closest(".home-sect"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (reduceMotion || !("IntersectionObserver" in window)) {

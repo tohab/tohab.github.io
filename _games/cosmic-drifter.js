@@ -355,7 +355,7 @@ order: 8
     ctx.restore();
   }
 
-  function drawHud(dt) {
+  function drawHud() {
     const padding = 18;
     ctx.fillStyle = 'rgba(8,12,28,0.65)';
     ctx.fillRect(padding, padding, 230, 100);
@@ -396,7 +396,7 @@ order: 8
     drawBackground();
     drawObjects();
     drawShip();
-    drawHud(dt);
+    drawHud();
 
     frameHandle = requestAnimationFrame(loop);
   }

@@ -12,7 +12,6 @@ layout: default
   </style>
 {% endif %}
 
-
 {% assign url_beginning = page.url | slice: 0, 6 %}
 
 <div class="post">
@@ -78,7 +77,6 @@ layout: default
     {% include citation.liquid %}
   {% endif %}
 
-
   {% if site.disqus_shortname and page.disqus_comments %}
     {% include disqus.liquid %}
   {% endif %}
@@ -98,5 +96,4 @@ layout: default
       {% include related_posts.liquid %}
     {% endif %}
   {% endif %}
-
 </div>
