@@ -1,48 +1,23 @@
-{% if site.enable_tooltips %}
-  <!-- Enable Tooltips -->
-  <script type="text/javascript">
-    $(function () {
-      $('[data-toggle="tooltip"]').tooltip();
-    });
-  </script>
-{% endif %}
 {% if site.enable_medium_zoom %}
-  <!-- Medium Zoom JS -->
+  <!-- Medium Zoom JS: zoom.js loads the library if the page has images to zoom -->
   {% assign medium_zoom = site.third_party_libraries.medium_zoom %}
   {% assign medium_zoom_js_url = medium_zoom.url.js | replace: '{{version}}', medium_zoom.version %}
   <script
     defer
-    src="{{ medium_zoom_js_url }}"
-    integrity="{{ medium_zoom.integrity.js }}"
-    crossorigin="anonymous"
-  ></script>
-  <script defer src="{{ '/assets/js/zoom.js' | relative_url | bust_file_cache }}"></script>
-{% endif %}
-{% if page.toc and page.toc.sidebar %}
-  <!-- Sidebar Table of Contents -->
-  <script defer src="{{ '/assets/js/bootstrap-toc.min.js' | relative_url | bust_file_cache }}"></script>
-{% endif %}
-
-<!-- Bootstrap Table -->
-{% if page.pretty_table %}
-  <!-- Bootstrap Table doesn't go well with diff2html -->
-  {% assign bootstrap_table = site.third_party_libraries['bootstrap-table'] %}
-  {% assign bootstrap_table_js_url = bootstrap_table.url.js | replace: '{{version}}', bootstrap_table.version %}
-  <script
-    defer
-    src="{{ bootstrap_table_js_url }}"
-    integrity="{{ bootstrap_table.integrity.js }}"
-    crossorigin="anonymous"
+    src="{{ '/assets/js/zoom.js' | relative_url | bust_file_cache }}"
+    data-library="{{ medium_zoom_js_url }}"
+    data-integrity="{{ medium_zoom.integrity.js }}"
   ></script>
 {% endif %}
 
 <!-- Load Common JS -->
-<script src="{{ '/assets/js/no_defer.js' | relative_url | bust_file_cache }}"></script>
+{% if site.back_to_top %}
+  <script defer src="{{ '/assets/js/vanilla-back-to-top.min.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
 <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/nav.js' | relative_url | bust_file_cache }}"></script>
-<script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
-<script defer src="{{ '/assets/js/footnotes.js' | relative_url | bust_file_cache }}"></script>
-
-{% if page.collapsible_panels %}
-  <script defer src="{{ '/assets/js/collapsible-panels.js' | relative_url | bust_file_cache }}"></script>
+{% if site.enable_progressbar %}
+  <script defer src="{{ '/assets/js/progress.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
+<script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/footnotes.js' | relative_url | bust_file_cache }}"></script>

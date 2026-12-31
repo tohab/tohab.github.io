@@ -1,4 +1,4 @@
-// Navbar: the "etc." dropdown and closing the phone menu. Styles: _sass/_nav.scss.
+// Navbar: the "etc." dropdown and the phone menu. Styles: _sass/_nav.scss.
 //
 // "etc." is a plain link to /etc/. With a mouse its menu opens on hover, and with
 // the keyboard on focus. On a touch screen wide enough to have a dropdown, the
@@ -43,14 +43,49 @@
     document.addEventListener("keydown", (e) => e.key === "Escape" && isOpen() && set(false));
   });
 
-  // Phone menu: close it with Escape or a tap on the page.
+  // Phone menu: slides open and shut, using Bootstrap's classes (.collapse, .collapsing,
+  // .show). Escape or a tap on the page closes it.
   const button = nav.querySelector(".navbar-toggler");
   const sheet = document.getElementById("navbarNav");
-  const close = () => sheet.classList.contains("show") && button.click();
-  document.addEventListener("pointerdown", (e) => !nav.contains(e.target) && close());
+  if (!button || !sheet) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let open = false;
+  let settling;
+
+  // At rest: either fully open or fully closed.
+  const settle = () => {
+    clearTimeout(settling);
+    sheet.classList.remove("collapsing");
+    sheet.classList.add("collapse");
+    sheet.classList.toggle("show", open);
+    sheet.style.height = "";
+  };
+
+  const setMenu = (next, animate = true) => {
+    if (next === open) return;
+    // Starts from the current height, so a second tap mid-slide turns it around.
+    const from = sheet.getBoundingClientRect().height;
+    open = next;
+    button.classList.toggle("collapsed", !open);
+    button.setAttribute("aria-expanded", String(open));
+    if (!animate || still.matches) return settle();
+
+    clearTimeout(settling);
+    sheet.style.height = `${from}px`;
+    sheet.classList.remove("collapse", "show");
+    sheet.classList.add("collapsing");
+    void sheet.offsetHeight; // apply the starting height before changing it
+    sheet.style.height = open ? `${sheet.scrollHeight}px` : "0px";
+    settling = setTimeout(settle, 500); // in case transitionend never comes
+  };
+
+  sheet.addEventListener("transitionend", (e) => e.target === sheet && e.propertyName === "height" && settle());
+  button.addEventListener("click", () => setMenu(!open));
+  document.addEventListener("pointerdown", (e) => !nav.contains(e.target) && setMenu(false));
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || !sheet.classList.contains("show")) return;
-    close();
+    if (e.key !== "Escape" || !open) return;
+    setMenu(false);
     button.focus();
   });
+  wide.addEventListener("change", () => setMenu(false, false));
 })();

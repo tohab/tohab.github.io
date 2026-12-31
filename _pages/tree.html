@@ -591,8 +591,9 @@ encrypted: true
         </script>
       </div>
     </main>
-    {% include footer.liquid %} {% include scripts/jquery.liquid %} {% include scripts/bootstrap.liquid %} {% include scripts/search.liquid
-    %}
+    {% include footer.liquid %}
+    <script defer src="{{ '/assets/js/nav.js' | relative_url | bust_file_cache }}"></script>
+    {% include scripts/search.liquid %}
     <script>
       (() => {
         "use strict";
