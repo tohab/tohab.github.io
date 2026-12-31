@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@shopify/prettier-plugin-liquid": "1.4.0",
+    "@shopify/prettier-plugin-liquid": "1.11.9",
     "axe-core": "^4.14.1",
     "eslint": "^9.39.5",
     "globals": "^17.15.1",
