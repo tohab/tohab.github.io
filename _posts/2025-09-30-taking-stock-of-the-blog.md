@@ -35,7 +35,7 @@ Most posts cluster between 400 and 1,000 words (median ~ 650). The histogram tai
 
 ## Vocabulary tendencies
 
-![Word cloud of the most common non-stop words used in the blog, sized by frequency.](/assets/img/blog-stats/word-cloud.png)
+![Word cloud of the most common non-stop words used in the blog, sized by frequency.](/assets/img/blog-stats/word-cloud.webp)
 
 After stripping out the usual stop words ("the," "a," etc.) plus link detritus and other boilerplate, the standouts tilt toward diary staples: *time, job, taiwan, chinese, friends*. The cloud still shows plenty of first-person voice--*I'm, I've, don't*--which tracks with the personal entries that pop up every few months.
 

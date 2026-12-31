@@ -397,8 +397,8 @@ def render_word_cloud(frequencies: Counter) -> Path:
     for bbox, word, font, color in placements:
         draw.text((bbox[0], bbox[1]), word, font=font, fill=color)
 
-    output_path = OUTPUT_DIR / 'word-cloud.png'
-    img.save(output_path, format='PNG')
+    output_path = OUTPUT_DIR / 'word-cloud.webp'
+    img.save(output_path, format='WEBP', lossless=True, method=6)
     return output_path
 
 

@@ -27,7 +27,7 @@ We often see politics as being divisive, but there are actually numerous issues 
 - Jobs / the economy
 - Healthcare policy
 
-![Top Issues Facing The Country: inflation 50%, jobs and the economy 42%, healthcare 36%, ... AI policy 28% ... gun policy 9%, LGBTQ rights 5%](/assets/img/posts/2026-11-bread-butter-and-ai/top-issues.png)
+![Top Issues Facing The Country: inflation 50%, jobs and the economy 42%, healthcare 36%, ... AI policy 28% ... gun policy 9%, LGBTQ rights 5%](/assets/img/posts/2026-11-bread-butter-and-ai/top-issues.webp)
 *Top issues for 5,000 registered voters, September 2026. Note AI policy tied with the budget and deficit, at 28%. Source: [YouGov for American University's Center for Latin American and Latino Studies](https://www.american.edu/centers/latin-american-latino-studies/upload/poll-what-do-voters-think-about-the-gov_10-30-2026-3.pdf).*
 
 People vote about day-to-day issues. While our politicians seem to be busy discussing things like trans rights or gun control, what *really* matters in politics is *bread and butter issues*.
@@ -62,7 +62,7 @@ Central to this theory is having a radically inclusive movement. One can shout f
 
 Sociologist [Charles Tilly](https://en.wikipedia.org/wiki/Charles_Tilly) says that successful movements display WUNC: they are Worthy, Unified, Numerous, and Committed. Something about those attributes is moving and inspiring. The canonical example is [the photo](https://en.wikipedia.org/wiki/Birmingham_campaign) from the 1963 Birmingham campaign of Walter Gadsden, a Black teenager, being bitten by a police dog. The image itself is a narrative -- it draws the viewer in, and highlights the injustice of the issue. It challenges you to decide: which side am I on?
 
-![Spectrum of allies: active allies, passive allies, neutral, passive opposition, active opposition, with arrows moving each group one step toward active allies](/assets/img/posts/2026-11-bread-butter-and-ai/spectrum-of-allies.png)
+![Spectrum of allies: active allies, passive allies, neutral, passive opposition, active opposition, with arrows moving each group one step toward active allies](/assets/img/posts/2026-11-bread-butter-and-ai/spectrum-of-allies.webp)
 *The [spectrum of allies](https://commonslibrary.org/spectrum-of-allies/). The goal is to move each group one wedge closer. Image: The Commons Social Change Library.*
 
 The goal of action like a sit-in or march is two-fold:
