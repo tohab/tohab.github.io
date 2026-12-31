@@ -107,7 +107,19 @@ pagination:
         {% endfor %}
         <ul class="blog-times">
           {% for post in times %}
-            <li><a href="{{ post.url | relative_url }}">{{ post.title | remove_first: "rohan's times, " }}</a></li>
+            {% assign label = post.title | remove_first: "rohan's times, " %}
+            {% if label == post.title %}
+              {% comment %} An update with a title of its own is listed by season, like the rest. {% endcomment %}
+              {% assign month = post.date | date: '%-m' | plus: 0 %}
+              {% case month %}
+                {% when 3, 4, 5 %}{% assign season = 'spring' %}
+                {% when 6, 7, 8 %}{% assign season = 'summer' %}
+                {% when 9, 10, 11 %}{% assign season = 'fall' %}
+                {% else %}{% assign season = 'winter' %}
+              {% endcase %}
+              {% assign label = post.date | date: '%Y' | prepend: ' ' | prepend: season %}
+            {% endif %}
+            <li><a href="{{ post.url | relative_url }}">{{ label }}</a></li>
           {% endfor %}
         </ul>
       </section>
