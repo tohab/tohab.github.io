@@ -100,8 +100,7 @@ pagination:
         <h2 class="home-label">rohan's times</h2>
         {% assign times = '' | split: '' %}
         {% for post in site.posts %}
-          {% assign lower = post.title | downcase %}
-          {% if lower contains "rohan's times" or post.tags contains 'update' %}
+          {% if post.tags contains 'update' %}
             {% assign times = times | push: post %}
           {% endif %}
         {% endfor %}
