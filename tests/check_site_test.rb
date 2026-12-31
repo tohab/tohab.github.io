@@ -60,7 +60,7 @@ NAV = <<~HTML.freeze
   </nav>
 HTML
 MAIN_CSS = <<~CSS.freeze
-  @font-face{font-family:tabler-icons;src:url('../fonts/tabler-icons.woff2')}
+  .fa-solid::before{content:""}.fa-tag::before{width:1em}
   @media (max-width:767.98px){.navbar-nav{display:block}}
   @media (max-width:860px){.home-hero{grid-template-columns:1fr}}
   @media (max-width:640px){.home{padding:0}}
@@ -89,10 +89,8 @@ Dir.mktmpdir('site-check') do |root|
   File.write(File.join(output, 'meet/index.html'), '<html><meta http-equiv="refresh" content="0; url=https://cal.com/example"></html>')
   File.write(File.join(output, 'tutor/index.html'), '<html><meta http-equiv="refresh" content="0; url=/etc/tutor/"></html>')
   FileUtils.mkdir_p(File.join(output, 'assets/css'))
-  FileUtils.mkdir_p(File.join(output, 'assets/fonts'))
   FileUtils.mkdir_p(File.join(output, 'assets/img/home'))
   File.write(File.join(output, 'assets/css/main.css'), MAIN_CSS)
-  File.write(File.join(output, 'assets/fonts/tabler-icons.woff2'), 'font')
   File.write(File.join(output, 'assets/img/home/sapiens-first-mark.png'), 'png')
   File.write(File.join(output, 'assets/img/home/banner.png'), 'png')
   check = -> { SiteCheck.new(output, source: source) }
@@ -200,10 +198,24 @@ Dir.mktmpdir('site-check') do |root|
   assert(!result.run && result.errors.any? { |error| error.include?('Legacy deleted asset referenced') }, 'Legacy deleted PNG reference must fail')
   File.write(File.join(output, 'index.html'), page_html)
 
-  File.write(File.join(output, 'assets/css/main.css'), MAIN_CSS + "@font-face{font-family:tabler-icons;src:url('../fonts/tabler-icons.woff2')}\n")
+  File.write(File.join(output, 'index.html'), page_html('<i class="fa-solid fa-tag"></i>'))
+  assert(check.call.run, 'An icon with a style must pass')
+  File.write(File.join(output, 'index.html'), page_html('<i class="fa-solid fa-tags"></i>'))
   result = check.call
-  assert(!result.run && result.errors.any? { |error| error.include?('Duplicate Tabler icon font declarations') }, 'Duplicate Tabler font declarations must fail')
-  File.write(File.join(output, 'assets/css/main.css'), MAIN_CSS)
+  assert(!result.run && result.errors.any? { |error| error.include?('Icon has no style: fa-tags (from /)') && error.include?('fix:') }, 'An icon without a style must fail')
+  File.write(File.join(output, 'index.html'), page_html)
+
+  FileUtils.mkdir_p(File.join(output, 'assets/js'))
+  File.write(File.join(output, 'assets/js/icons.js'), %q(document.body.innerHTML = '<i class="ti ti-search"></i>';))
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Icon has no style: ti-search (from /assets/js/icons.js)') }, 'An icon added by a script must have a style')
+  FileUtils.rm_r(File.join(output, 'assets/js'))
+
+  FileUtils.mkdir_p(File.join(output, 'assets/webfonts'))
+  File.write(File.join(output, 'assets/webfonts/fa-solid-900.woff2'), 'font')
+  result = check.call
+  assert(!result.run && result.errors.any? { |error| error.include?('Icon font in output: assets/webfonts/fa-solid-900.woff2') }, 'Icon fonts must not ship')
+  FileUtils.rm_r(File.join(output, 'assets/webfonts'))
 
   FileUtils.mkdir_p(File.join(output, 'tutor/assets'))
   File.write(File.join(output, 'tutor/assets/tutor.css'), 'body{}')
@@ -250,10 +262,8 @@ Dir.mktmpdir('tutor-word-ratchet') do |root|
   File.write(File.join(output, 'meet/index.html'), '<html><meta http-equiv="refresh" content="0; url=https://cal.com/example"></html>')
   File.write(File.join(output, 'tutor/index.html'), '<html><meta http-equiv="refresh" content="0; url=/etc/tutor/"></html>')
   FileUtils.mkdir_p(File.join(output, 'assets/css'))
-  FileUtils.mkdir_p(File.join(output, 'assets/fonts'))
   FileUtils.mkdir_p(File.join(output, 'assets/img/home'))
   File.write(File.join(output, 'assets/css/main.css'), MAIN_CSS)
-  File.write(File.join(output, 'assets/fonts/tabler-icons.woff2'), 'font')
   File.write(File.join(output, 'assets/img/home/sapiens-first-mark.png'), 'png')
   File.write(File.join(output, 'assets/img/home/banner.png'), 'png')
 
@@ -291,4 +301,4 @@ Dir.mktmpdir('tutor-word-ratchet') do |root|
   assert(missing.include?('fix:'), 'Untracked Tutor chapter errors must include a fix: self-correction')
 end
 
-puts 'Build tests passed (duplicate outputs, authored/generated summaries, valid output, links/assets, JavaScript, unpublished RCG output, RCG sitemap exclusion, private files, pagination, Cloudflare beacon, published tests, Tutor sitemap, core routes/nav, unused images, CSS sanity, Tutor chapter word-count ratchets, and broken-variant coverage).'
+puts 'Build tests passed (duplicate outputs, authored/generated summaries, valid output, links/assets, JavaScript, unpublished RCG output, RCG sitemap exclusion, private files, pagination, Cloudflare beacon, published tests, Tutor sitemap, core routes/nav, unused images, CSS sanity, icons, Tutor chapter word-count ratchets, and broken-variant coverage).'

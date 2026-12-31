@@ -56,6 +56,10 @@ class SiteCheck
     /assets/css/jupyter-monokai.css
   ].freeze
 
+  # Tabler and Font Awesome class names, drawn by _sass/_icons.scss.
+  ICON_CLASS = /\A(?:ti|fa)-[a-z0-9-]+\z/
+  ICON_FONT_GLOB = '**/{tabler-icons,fa-brands,fa-regular,fa-solid}*.{woff,woff2,ttf,otf,eot}'
+
   RESPONSIVE_CSS_MARKERS = [
     'max-width:767.98px',
     'max-width:860px',
@@ -78,6 +82,7 @@ class SiteCheck
     @errors = []
     @broken_links = Hash.new { |hash, key| hash[key] = Set.new }
     @scripts = {}
+    @icons = {}
     config_path = @source.join('_config.yml')
     config = config_path.file? ? YAML.safe_load(config_path.read) : {}
     host = URI(config.fetch('url', 'https://site.invalid')).host.delete_prefix('www.')
@@ -128,6 +133,7 @@ class SiteCheck
           check_link(candidate.strip.split(/\s+/, 2).first, route)
         end
       end
+      document.css('[class]').each { |element| collect_icons(element['class'], route) }
       check_legacy_references(html, path.relative_path_from(@destination).to_s)
       document.css('script:not([src])').each do |script|
         next unless ['', 'text/javascript', 'application/javascript', 'module'].include?(script['type'].to_s)
@@ -151,6 +157,7 @@ class SiteCheck
     check_legacy_tutor_output
     check_unused_images
     check_css_sanity
+    check_icons
     check_tutor_word_ratchets
     errors.empty?
   end
@@ -367,13 +374,32 @@ class SiteCheck
     end
 
     css = css_path.read
-    tabler_faces = css.scan(/@font-face\{[^}]*tabler-icons[^}]*\}/i)
-    tabler_faces = css.scan(/@font-face\s*\{[^}]*tabler-icons[^}]*\}/i) if tabler_faces.empty?
-    add_error("Duplicate Tabler icon font declarations: #{tabler_faces.length}", 'keep a single tabler-icons @font-face in the built CSS') unless tabler_faces.length == 1
-
     RESPONSIVE_CSS_MARKERS.each do |marker|
       compact = css.gsub(/\s+/, '')
       add_error("Missing responsive CSS rule: #{marker}", "restore the #{marker} responsive rule in the site CSS") unless compact.include?(marker.delete(' '))
+    end
+  end
+
+  def collect_icons(classes, route)
+    classes.split.grep(ICON_CLASS).each { |icon| @icons[icon] ||= route }
+  end
+
+  def check_icons
+    # Scripts add icons too, such as the copy button on code blocks.
+    @destination.glob('assets/js/*.js').each do |path|
+      path.read.scan(/class=\\?["']([^"']+)/).each { |(classes)| collect_icons(classes, "/assets/js/#{path.basename}") }
+    end
+
+    css_path = @destination.join('assets/css/main.css')
+    css = css_path.file? ? css_path.read : ''
+    @icons.each do |icon, route|
+      next if css.match?(/\.#{Regexp.escape(icon)}(?![\w-])/)
+
+      add_error("Icon has no style: #{icon} (from #{route})", "add #{icon} to _sass/_icons.scss, or use one of the icons already there")
+    end
+
+    @destination.glob(ICON_FONT_GLOB).each do |path|
+      add_error("Icon font in output: #{path.relative_path_from(@destination)}", 'exclude the font in _config.yml; icons are inline SVGs in _sass/_icons.scss')
     end
   end
 
@@ -467,7 +493,7 @@ end
 if $PROGRAM_NAME == __FILE__
   check = SiteCheck.new(ARGV.fetch(0, '_site'))
   if check.run
-    puts 'Site checks passed (including pagination, internal links, JavaScript syntax, unpublished RCG output, Cloudflare beacon, published tests, Tutor sitemap, core routes/nav, unused images, CSS sanity, and Tutor chapter word-count ratchets).'
+    puts 'Site checks passed (including pagination, internal links, JavaScript syntax, unpublished RCG output, Cloudflare beacon, published tests, Tutor sitemap, core routes/nav, unused images, CSS sanity, icons, and Tutor chapter word-count ratchets).'
   else
     warn check.errors.join("\n")
     exit 1
