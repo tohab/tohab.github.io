@@ -1,0 +1,310 @@
+---
+layout: default
+paper: true
+---
+{% comment %}
+  Brand page. Content lives in _data/brand.yml. Shares the home page styles
+  (_sass/_home.scss); its own are in assets/css/brand.css, which only this page
+  loads. assets/js/brand.js makes the swatches copy their color code.
+{% endcomment %}
+{% assign brand = site.data.brand %}
+{% assign zh = site.data.home.hero.zh %}
+<link rel="stylesheet" href="{{ '/assets/css/brand.css' | relative_url | bust_file_cache }}">
+
+<div class="home brand" data-home data-brand>
+  <header class="blog-banner work-banner">
+    {% include brand/banner.svg %}
+    <h1>{{ brand.intro.title }}</h1>
+  </header>
+
+  <div class="brand-intro">
+    <p class="brand-intro__line">{{ brand.intro.summary }}</p>
+    <nav aria-label="On this page">
+      <ol class="brand-contents">
+        {% for s in brand.sections %}
+          <li>
+            <a href="#{{ s.id }}">{{ s.title }}</a>
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+  </div>
+
+  <!-- At a glance -->
+  {% assign glance = brand.glance %}
+  <section class="home-sect" id="glance" aria-labelledby="brand-glance">
+    <h2 class="brand-title home-r" id="brand-glance">At a glance</h2>
+    <div class="brand-board home-r">
+      <div class="brand-board__name">
+        <p class="brand-name">
+          {{ site.first_name }}
+          <em>{{ site.last_name }}</em>
+        </p>
+        <p class="brand-board__line">{{ glance.line }}</p>
+        <span class="home-btn">
+          {{- glance.button }}
+          <span aria-hidden="true">→</span></span
+        >
+      </div>
+      <div class="brand-board__seal">
+        <span class="brand-seal" lang="zh-Hant">{{ zh }}</span>
+      </div>
+      <div class="brand-board__shout">
+        <p>{{ glance.shout }}</p>
+      </div>
+      <div class="brand-board__photo">
+        {% assign photo = brand.marks.photos | last %}
+        <img
+          src="{{ '/assets/img/' | append: photo.image | relative_url }}"
+          alt="{{ photo.alt }}"
+          width="{{ photo.width }}"
+          height="{{ photo.height }}"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+      <div class="brand-board__art">{% include home/passage.svg %}</div>
+      <div class="brand-board__quote">
+        <p>“{{ glance.quote }}”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo -->
+  {% assign logo = brand.logo %}
+  <section class="home-sect brand-sect" id="logo" aria-labelledby="brand-logo">
+    <div class="brand-head home-r">
+      <h2 id="brand-logo">Logo</h2>
+      <p>{{ logo.text }}</p>
+    </div>
+    <div class="brand-logos home-r">
+      <figure>
+        <div class="brand-stage">
+          <span class="brand-seal" lang="zh-Hant">{{ zh }}</span>
+        </div>
+        <figcaption>Seal</figcaption>
+      </figure>
+      <figure>
+        <div class="brand-stage">
+          <span class="brand-name">
+            {{- site.first_name }}
+            <em>{{ site.last_name }}</em></span
+          >
+        </div>
+        <figcaption>Name</figcaption>
+      </figure>
+      <figure>
+        <div class="brand-stage">
+          <span class="brand-lockup">
+            <span class="brand-seal" lang="zh-Hant">{{ zh }}</span>
+            <span class="brand-lockup__name">{{ site.title }}</span>
+          </span>
+        </div>
+        <figcaption>Together</figcaption>
+      </figure>
+    </div>
+    <div class="brand-pair home-r">
+      <figure>
+        <div class="brand-stage brand-stage--band">
+          <span class="brand-seal" lang="zh-Hant">{{ zh }}</span>
+        </div>
+        <figcaption><b>Yes</b> {{ logo.right }}</figcaption>
+      </figure>
+      <figure>
+        <div class="brand-stage brand-stage--band">
+          <span class="brand-seal brand-seal--wrong" lang="zh-Hant">{{ zh }}</span>
+        </div>
+        <figcaption><b>No</b> {{ logo.wrong }}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Color -->
+  <section class="home-sect brand-sect" id="color" aria-labelledby="brand-color">
+    <div class="brand-head home-r">
+      <h2 id="brand-color">Color</h2>
+      <p>{{ brand.color.text }}</p>
+    </div>
+    {% for theme in brand.color.themes %}
+      <div class="brand-palette home-r">
+        <h3>{{ theme.name }}</h3>
+        <ul>
+          {% for s in theme.swatches %}
+            <li style="--size: {{ s.size }}">
+              <button type="button" data-copy="{{ s.hex }}" style="--swatch: {{ s.hex }}; --on: {{ s.text }}">
+                <span>{{ s.name }}</span>
+                <span data-code>{{ s.hex }}</span>
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+    <p class="sr-only" role="status" data-copied></p>
+  </section>
+
+  <!-- Type -->
+  <section class="home-sect brand-sect" id="type" aria-labelledby="brand-type">
+    <div class="brand-head home-r">
+      <h2 id="brand-type">Type</h2>
+      <p>{{ brand.type.text }}</p>
+    </div>
+    <div class="brand-fonts home-r">
+      <figure>
+        <div class="brand-glyphs" aria-hidden="true">Aa <em>Aa</em></div>
+        <figcaption>Libre Baskerville, regular and italic</figcaption>
+      </figure>
+      <figure>
+        <div class="brand-glyphs home-zh" aria-hidden="true" lang="zh-Hant">{{ zh }}</div>
+        <figcaption>Noto Serif TC, for Chinese</figcaption>
+      </figure>
+    </div>
+    <dl class="brand-sizes home-r">
+      {% for t in brand.type.sizes %}
+        <div>
+          <dt>{{ t.name }}</dt>
+          <dd style="font-size: var(--t-{{ t.token }})">{{ t.sample }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  <!-- Marks and pictures -->
+  {% assign marks = brand.marks %}
+  <section class="home-sect brand-sect" id="marks" aria-labelledby="brand-marks">
+    <div class="brand-head home-r">
+      <h2 id="brand-marks">Marks and pictures</h2>
+      <p>{{ marks.text }}</p>
+    </div>
+    <div class="brand-marks home-r">
+      {% for m in marks.art %}
+        <figure>
+          <div class="brand-art brand-art--{{ m.art }}">{% include home/{{ m.art }}.svg %}</div>
+          <figcaption>{{ m.name }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+    <div class="brand-pair home-r">
+      {% for p in marks.photos %}
+        <figure>
+          <img
+            src="{{ '/assets/img/' | append: p.image | relative_url }}"
+            alt="{{ p.alt }}"
+            width="{{ p.width }}"
+            height="{{ p.height }}"
+            loading="lazy"
+            decoding="async"
+          >
+          <figcaption>{{ p.name }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Moods -->
+  <section class="home-band home-sect" id="moods" aria-labelledby="brand-moods">
+    <div class="brand-head home-r">
+      <h2 id="brand-moods">Moods</h2>
+      <p>{{ brand.moods.text }}</p>
+    </div>
+    <div class="brand-posters">
+      {% for p in brand.moods.posters %}
+        <figure class="home-r" style="--d: {{ forloop.index0 | times: 0.1 }}s">
+          <div class="brand-poster brand-poster--{{ p.style }}">
+            {% if p.art %}
+              <div class="brand-poster__art">{% include home/{{ p.art }}.svg %}</div>
+            {% endif %}
+            <p class="brand-poster__title">{{ p.title }}</p>
+            <p class="brand-poster__line">{{ p.line }}</p>
+          </div>
+          <figcaption>{{ p.name }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Voice -->
+  {% assign voice = brand.voice %}
+  <section class="home-sect" id="voice" aria-labelledby="brand-voice">
+    <div class="brand-head home-r">
+      <h2 id="brand-voice">Voice</h2>
+      <p>{{ voice.text }}</p>
+    </div>
+    <ul class="brand-lines home-r">
+      {% for line in voice.lines %}
+        <li>{{ line }}</li>
+      {% endfor %}
+    </ul>
+    <table class="brand-edits home-r">
+      <thead>
+        <tr>
+          <th scope="col">Before</th>
+          <th scope="col">After</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in voice.edits %}
+          <tr>
+            <td>
+              <s>{{ e.before }}</s>
+            </td>
+            <td>{{ e.after }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- In use -->
+  {% assign use = brand.use %}
+  <section class="home-sect brand-sect" id="use" aria-labelledby="brand-use">
+    <div class="brand-head home-r">
+      <h2 id="brand-use">In use</h2>
+      <p>{{ use.text }}</p>
+    </div>
+    <div class="brand-use home-r">
+      <figure class="brand-use__slide">
+        <div class="brand-slide">
+          <p>{{ use.slide.title }}</p>
+          <span class="brand-seal" lang="zh-Hant">{{ zh }}</span>
+          <span class="brand-slide__page">{{ use.slide.page }}</span>
+        </div>
+        <figcaption>Slide</figcaption>
+      </figure>
+      <figure class="brand-use__post">
+        <div class="brand-post">
+          <p>{{ use.post.title }}</p>
+          <span>{{ use.post.handle }}</span>
+        </div>
+        <figcaption>Social post</figcaption>
+      </figure>
+      <figure class="brand-use__card">
+        <div class="brand-stage brand-stage--band">
+          <div class="brand-calling">
+            <span class="brand-seal" lang="zh-Hant">{{ zh }}</span>
+            <p class="brand-calling__name">{{ site.title }}</p>
+            <p>{{ use.card.role }}</p>
+            <p>{{ use.card.url }}</p>
+          </div>
+        </div>
+        <figcaption>Calling card</figcaption>
+      </figure>
+      <figure class="brand-use__essay">
+        <div class="brand-essay">
+          <div class="home-art">{% include home/{{ use.essay.art }}.svg %}</div>
+          <div class="home-card__body">
+            <p class="home-card__meta">
+              <span>{{ use.essay.topic }}</span><span>{{ use.essay.year }}</span>
+            </p>
+            <p class="home-card__t">{{ use.essay.title }}</p>
+            <p class="home-card__q">“{{ use.essay.quote }}”</p>
+          </div>
+        </div>
+        <figcaption>Essay card</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<script defer src="{{ '/assets/js/home.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/brand.js' | relative_url | bust_file_cache }}"></script>

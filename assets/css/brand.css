@@ -1,0 +1,707 @@
+/*
+ * Brand page (_layouts/brand.liquid, content in _data/brand.yml).
+ *
+ * Builds on the home page styles (_sass/_home.scss) and uses the same tokens.
+ * It is a file of its own, so no other page has to load it.
+ *
+ * _base.scss sets a font size, color and line height on every div, span, p and
+ * em, so elements here set their own instead of relying on inheritance.
+ */
+
+.brand {
+  --seal: #b80000;
+}
+
+.home.brand p,
+.home.brand figure,
+.home.brand dl,
+.home.brand dd {
+  margin: 0;
+}
+
+.brand em,
+.brand b {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.brand figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--t-small);
+  line-height: 1.5;
+  color: var(--h-soft);
+}
+
+.brand figcaption b {
+  margin-right: 0.4rem;
+  font-weight: 400;
+  color: var(--h-ink);
+}
+
+.home.brand .home-sect {
+  scroll-margin-top: 4rem;
+}
+
+/* Sections on the plain canvas are divided by a rule; the band divides itself. */
+.brand-sect {
+  border-top: 1px solid var(--h-ink);
+}
+
+/* -------------------------------------------------------------- Banner */
+.brand-banner__seal {
+  fill: var(--seal);
+}
+
+.brand-banner__zh {
+  font-family: "Noto Serif TC", "Songti TC", serif;
+  font-size: 31px;
+  font-weight: 600;
+  fill: #fff;
+}
+
+.brand-banner__letter {
+  font-family: var(--global-font-family);
+  font-size: 68px;
+  font-style: italic;
+  fill: var(--h-ink);
+}
+
+/* --------------------------------------------------------------- Intro */
+.brand-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.home.brand .brand-intro__line {
+  font-size: var(--t-large);
+  line-height: 1.5;
+}
+
+.brand-contents {
+  columns: 2;
+  column-gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brand-contents li {
+  break-inside: avoid;
+  border-bottom: 1px solid var(--h-line);
+}
+
+.brand-contents a {
+  display: block;
+  padding: 0.6rem 0;
+  font-size: var(--t-body);
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+
+.home .brand-contents a:hover {
+  color: var(--h-red);
+}
+
+/* ------------------------------------------------------------ Headings */
+.home .brand-title {
+  margin-bottom: 2rem;
+}
+
+.brand-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.brand-head p {
+  font-size: var(--t-body);
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------- Seal & name */
+.brand-seal {
+  display: inline-block;
+  padding: 0.32em 0.2em;
+  font-family: "Noto Serif TC", "Songti TC", serif;
+  font-size: var(--seal-size, 2.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  writing-mode: vertical-rl;
+  color: #fff;
+  background: var(--seal);
+}
+
+/* The "no" example: turned on its side, stretched and recolored. */
+.brand-seal--wrong {
+  color: var(--h-red);
+  background: none;
+  border: 2px dashed var(--h-red);
+  transform: rotate(-14deg) scaleX(1.5);
+}
+
+.home .brand-name {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--h-ink);
+}
+
+.brand-name em {
+  display: block;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+
+  --seal-size: 1.3rem;
+}
+
+.brand-lockup__name {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.1;
+  color: var(--h-ink);
+}
+
+/* --------------------------------------------------------- At a glance */
+.brand-board {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(13rem, auto);
+  gap: 1px;
+  background: var(--h-line);
+  border: 1px solid var(--h-line);
+}
+
+.brand-board > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--h-paper);
+}
+
+.brand-board .brand-board__name {
+  grid-column: span 5;
+  grid-row: span 2;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.brand-board__name .brand-name {
+  font-size: clamp(3rem, 6.4vw, 5rem);
+}
+
+.brand-board__name .brand-board__line {
+  font-size: var(--t-large);
+  line-height: 1.45;
+}
+
+.brand-board .brand-board__seal {
+  grid-column: span 3;
+  align-items: center;
+  justify-content: center;
+  background: var(--h-band);
+}
+
+.brand-board .brand-board__photo {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+.brand-board .brand-board__shout {
+  grid-column: 6 / span 3;
+  grid-row: 2;
+  justify-content: flex-end;
+  padding: 1.35rem;
+  background: var(--seal);
+}
+
+.brand-board__shout p {
+  font-size: var(--t-large);
+  line-height: 1.25;
+  color: #fff;
+}
+
+.brand-board__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-board .brand-board__art {
+  grid-column: span 7;
+}
+
+.brand-board__art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-board .brand-board__quote {
+  grid-column: span 5;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--h-ink);
+}
+
+.brand-board__quote p {
+  font-size: var(--t-large);
+  line-height: 1.45;
+  color: var(--h-bg);
+}
+
+/* ---------------------------------------------------------------- Logo */
+.brand-stage {
+  display: grid;
+  place-items: center;
+  min-height: 15rem;
+  padding: 1.5rem;
+  background: var(--h-paper);
+  border: 1px solid var(--h-line);
+}
+
+.brand-stage--band {
+  background: var(--h-band);
+}
+
+.brand-logos,
+.brand-marks,
+.brand-posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--h-gap);
+}
+
+.brand-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--h-gap);
+  margin-top: var(--h-gap);
+}
+
+/* --------------------------------------------------------------- Color */
+.brand-palette + .brand-palette {
+  margin-top: 2rem;
+}
+
+.home .brand-palette h3 {
+  margin: 0 0 0.75rem;
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Each swatch is as wide as the color's share of a page. */
+.brand-palette ul {
+  display: flex;
+  border: 1px solid var(--h-line);
+}
+
+.brand-palette li {
+  flex: var(--size) 1 6.4rem;
+  min-width: 0;
+}
+
+.brand-palette button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  width: 100%;
+  height: 11rem;
+  padding: 1rem;
+  text-align: left;
+  background: var(--swatch);
+  border: 0;
+  cursor: pointer;
+}
+
+.brand-palette button span {
+  font-size: var(--t-small);
+  line-height: 1.35;
+  color: var(--on);
+}
+
+.brand-palette button:hover [data-code] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.brand-palette button:focus-visible {
+  outline: 2px solid var(--on);
+  outline-offset: -6px;
+}
+
+/* ---------------------------------------------------------------- Type */
+.brand-fonts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--h-gap);
+}
+
+.brand-fonts .brand-glyphs {
+  font-size: clamp(4.5rem, 12vw, 9rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--h-ink);
+}
+
+.brand-fonts .brand-glyphs.home-zh {
+  font-size: clamp(3.4rem, 10vw, 7.6rem);
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: 0;
+  color: var(--h-red);
+}
+
+.brand-sizes {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.brand-sizes > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--h-line);
+}
+
+.brand-sizes dt {
+  font-size: var(--t-small);
+  font-weight: 400;
+  color: var(--h-soft);
+}
+
+.brand-sizes dd {
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------- Marks & pictures */
+.brand-art {
+  overflow: hidden;
+  aspect-ratio: 8 / 5;
+  background: var(--h-paper);
+  border: 1px solid var(--h-line);
+}
+
+.brand-art--resonance {
+  background: var(--h-band);
+}
+
+.brand-art svg,
+.brand-poster__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* --------------------------------------------------------------- Moods */
+.brand-poster {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  padding: clamp(1.2rem, 2.2vw, 1.8rem);
+  background: var(--h-paper);
+}
+
+.brand-poster__art {
+  flex: 1;
+  min-height: 0;
+  margin: calc(-1 * clamp(1.2rem, 2.2vw, 1.8rem));
+  margin-bottom: 0.6rem;
+}
+
+.brand-poster .brand-poster__title {
+  font-size: var(--t-head);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--h-ink);
+}
+
+.brand-poster .brand-poster__line {
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--h-ink);
+}
+
+.brand-poster--warm {
+  background: var(--h-bg);
+}
+
+.brand-poster--loud {
+  justify-content: space-between;
+  background: var(--seal);
+}
+
+.brand-poster--loud .brand-poster__title {
+  font-size: clamp(3rem, 6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.brand-poster--loud .brand-poster__line {
+  color: #fff;
+}
+
+/* --------------------------------------------------------------- Voice */
+.home .brand-lines li {
+  padding: 0.9rem 0;
+  font-size: var(--t-head);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  border-top: 1px solid var(--h-line);
+}
+
+.brand-edits {
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-collapse: collapse;
+}
+
+.brand-edits th,
+.brand-edits td {
+  width: 50%;
+  padding: 1.05rem 1.5rem 1.05rem 0;
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: baseline;
+  color: var(--h-ink);
+  border-bottom: 1px solid var(--h-line);
+}
+
+.brand-edits th {
+  font-size: var(--t-small);
+  color: var(--h-soft);
+  border-bottom-color: var(--h-ink);
+}
+
+.brand-edits s {
+  color: var(--h-soft);
+  text-decoration-color: var(--h-red);
+}
+
+/* -------------------------------------------------------------- In use */
+.brand-use {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(2rem, 3vw, 2.5rem) var(--h-gap);
+}
+
+.brand-use__slide {
+  grid-column: span 8;
+}
+
+.brand-use__post {
+  grid-column: span 4;
+}
+
+.brand-use__card {
+  grid-column: span 7;
+}
+
+.brand-use__essay {
+  grid-column: span 5;
+}
+
+.brand-slide {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 9;
+  padding: clamp(1.2rem, 4vw, 3rem);
+  background: var(--h-paper);
+  border: 1px solid var(--h-line);
+
+  --seal-size: clamp(0.8rem, 1.6vw, 1.3rem);
+}
+
+.brand-slide p {
+  max-width: 11em;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.brand-slide .brand-seal {
+  position: absolute;
+  top: clamp(1.2rem, 4vw, 3rem);
+  left: clamp(1.2rem, 4vw, 3rem);
+}
+
+.brand-slide .brand-slide__page {
+  position: absolute;
+  right: clamp(1.2rem, 4vw, 3rem);
+  bottom: clamp(1.2rem, 4vw, 3rem);
+  font-size: var(--t-small);
+  line-height: 1;
+  color: var(--h-soft);
+}
+
+.brand-post {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 1;
+  padding: clamp(1.2rem, 2.2vw, 1.8rem);
+  background: var(--seal);
+}
+
+.brand-post p {
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.brand-post span {
+  font-size: var(--t-small);
+  color: #fff;
+}
+
+.brand-use__card .brand-stage {
+  min-height: clamp(17rem, 34vw, 27rem);
+}
+
+.brand-calling {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min(100%, 23rem);
+  aspect-ratio: 7 / 4;
+  padding: 1.4rem;
+  background: var(--h-paper);
+
+  --seal-size: 1rem;
+}
+
+.brand-calling .brand-seal {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+}
+
+.brand-calling p {
+  font-size: var(--t-small);
+  line-height: 1.55;
+  color: var(--h-soft);
+}
+
+.brand-calling .brand-calling__name {
+  margin-bottom: 0.3rem;
+  font-size: var(--t-large);
+  line-height: 1.2;
+  color: var(--h-ink);
+}
+
+.brand-essay {
+  background: var(--h-paper);
+  border: 1px solid var(--h-line);
+}
+
+.home.brand .brand-essay .home-card__meta {
+  margin-bottom: 0.8rem;
+}
+
+.home.brand .brand-essay .home-card__q {
+  margin-top: 0.8rem;
+}
+
+/* --------------------------------------------------------------- Small */
+@media (max-width: 860px) {
+  .brand-intro,
+  .brand-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brand-board .brand-board__name,
+  .brand-board .brand-board__art,
+  .brand-board .brand-board__quote {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .brand-board .brand-board__seal {
+    grid-column: span 6;
+  }
+
+  .brand-board .brand-board__shout {
+    grid-column: span 6;
+    grid-row: auto;
+  }
+
+  .brand-board .brand-board__photo {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 20rem;
+  }
+
+  .brand-use > figure {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-logos,
+  .brand-marks,
+  .brand-posters,
+  .brand-fonts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Stacked, each swatch is a full-width stripe. */
+  .brand-palette ul {
+    flex-direction: column;
+  }
+
+  .brand-palette li {
+    flex: none;
+  }
+
+  .brand-palette button {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: calc(2.6rem + var(--size) * 0.9rem);
+    padding: 0.7rem 1rem;
+  }
+
+  .brand-sizes > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+}

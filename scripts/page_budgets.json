@@ -46,6 +46,13 @@
       "images": 0
     },
     {
+      "match": "/brand/",
+      "html": 12288,
+      "css": 27904,
+      "js": 12544,
+      "images": 54784
+    },
+    {
       "match": "/tree/",
       "html": 15872,
       "css": 24832,
