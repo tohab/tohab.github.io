@@ -12,7 +12,7 @@
     "@eslint/js": "^9.39.5",
     "@shopify/prettier-plugin-liquid": "1.4.0",
     "axe-core": "^4.14.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "lighthouse": "^13.9.1",
     "prettier": "3.1.1",
