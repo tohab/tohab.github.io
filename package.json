@@ -9,7 +9,7 @@
     "check": "bin/check"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
+    "@eslint/js": "^10.0.1",
     "@shopify/prettier-plugin-liquid": "1.4.0",
     "axe-core": "^4.14.1",
     "eslint": "^9.39.5",
